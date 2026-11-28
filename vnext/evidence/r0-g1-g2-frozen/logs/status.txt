@@ -1,0 +1,16 @@
+typecheck 0
+check:scope 0
+test 1
+whitespace 0
+test:runtime 0
+test:r0:runtime 0
+test:r0:browser 1
+test:final-browser 0
+test:rc1:browser 0
+test:services:browser 0
+test:rm1:browser 0
+test:browser 0
+test:capacity:browser 0
+g2-focused 1
+r0-browser-rerun 1
+browser-tenant-diagnostic 0

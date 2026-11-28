@@ -1,0 +1,41 @@
+✖ G2 idle/name/service/human states do not gain date navigation (1439.175133ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1554.406844
+
+✖ failing tests:
+
+test at dist/test/l2-r0-flows.test.js:342:1
+✖ G2 idle/name/service/human states do not gain date navigation (1439.175133ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '3' !== 3
+  
+      at TestContext.<anonymous> (file:///workspace/work/nukmiris/vnext/dist/test/l2-r0-flows.test.js:350:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '3',
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+Focused exit code: 1
+{"idle":"MENU","nameBefore":"NAME_REQUIRED","nameAfter":"NAME_REQUIRED","human":"HUMAN_HANDOFF","before":{"revision":"2","replyCount":2,"supportCount":1},"after":{"revision":"3","replyCount":2,"supportCount":2,"lastReply":"HUMAN_HANDOFF"},"serviceBefore":"SERVICES","serviceAfter":"SERVICES","menuExit":"MENU","operations":0}
+✔ Observe idle, name entry and human support routing in frozen candidate (1891.259355ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2020.68656
+Focused exit code: 0

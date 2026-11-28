@@ -1,0 +1,11 @@
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"browserTenantSwitchDiagnostic":{"transition":{"oldCalendar":1,"oldConversation":true},"settled":{"calendar":0,"oldConversation":false},"serverState":{"businessId":"synthetic-b","calendar":0,"inputs":0},"controlledNewStateDelayMs":700}}
+✔ R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation (23361.128589ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26371.162253

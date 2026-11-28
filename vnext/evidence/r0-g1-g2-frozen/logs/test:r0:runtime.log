@@ -1,0 +1,25 @@
+
+> nukmiris-wp1-synthetic-core@0.0.0 test:r0:runtime
+> npm run build && node --test --test-concurrency=1 local/r0-parity.test.mjs
+
+
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"r0ParityTcp":"PASS","naturalIntent":"BOOK_CONTEXT_MOVE_CANCEL","clarification":"DURABLE_OPAQUE_RESTART","typedDateNavigation":"BOOK_AND_MOVE","identity":"ORIGINAL_EVENT_EMPLOYEE","tenantIsolation":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timeZone":"UTC","nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ G1/G2 TCP/UTC natural booking, durable clarification crash/restart, exact MOVE date navigation and cancellation (10815.224377ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"r0NewCustomer":"PASS","nameTiming":"AFTER_SLOT","restart":"IDENTITY_REUSED_NO_RENAME","nativeWindows":"NOT_EXECUTED"}
+✔ G1 TCP new customer gives name after slot; known identity reused after process restart (9011.586326ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"r0Unknown":"HELD_NO_RETRY","processCrashRestart":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT_EXECUTED"}
+✔ G1/G2 TCP UNKNOWN protects original identity across natural requests, navigation and actual process death (8181.663101ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28119.101665
