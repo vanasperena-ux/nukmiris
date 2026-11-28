@@ -4,7 +4,7 @@ import {bookingHorizonDays,searchAvailability,recheckSlot,type AvailabilityConfi
 import {object,type ObjectValue} from '../domain/protocol.js';
 import {serviceSnapshot,type Catalog} from './service-catalog.js';
 import {shortDate} from '../domain/short-date.js';
-export interface OracleView {text:string;choices:{id:string;title:string}[];outcome:'OFFER'|'DATES'|'NAME_REQUIRED'|'BOOK_REQUEST'|'HUMAN_HANDOFF'|'MENU'|'SERVICES'|'MANAGE'|'APPOINTMENTS'|'MANAGEMENT_HELD';slot?:Slot;viewRevision:number;expiresAt:string;presentation:'TEXT'|'REPLY_BUTTONS'|'LIST';precedingTexts?:string[]}
+export interface OracleView {text:string;choices:{id:string;title:string}[];outcome:'OFFER'|'DATES'|'NAME_REQUIRED'|'BOOK_REQUEST'|'HUMAN_HANDOFF'|'MENU'|'SERVICES'|'MANAGE'|'APPOINTMENTS'|'MANAGEMENT_HELD'|'INTENT_CLARIFICATION';slot?:Slot;viewRevision:number;expiresAt:string;presentation:'TEXT'|'REPLY_BUTTONS'|'LIST';precedingTexts?:string[]}
 export const DATE_PROMPT='¿Para qué día te gustaría tu cita? Puedes escribir, por ejemplo: 13 oct, 13/10 o próximo lunes.';
 export class AvailabilityOracle {
  private slots:Slot[]=[];private revision=0;private allowed=new Map<string,{kind:string;value:string}>();private human=false;private selected:Slot|undefined;
@@ -18,7 +18,7 @@ export class AvailabilityOracle {
  }
  private day(slot:Slot):string{return DateTime.fromISO(slot.startAt).setZone(this.config.timeZone).toISODate()!;}
  private view(text:string,kind:OracleView['outcome'],choices:{kind:string;value:string;title:string}[],slot?:Slot):OracleView{
-  this.revision++;this.expiresAt=Date.parse(this.now())+900000;this.allowed.clear();const buttons=choices.map(x=>{const id=`${this.config.businessId}:${this.revision}:${x.kind}:${x.value}`;this.allowed.set(id,x);return {id,title:x.title};});return {text,choices:buttons,outcome:kind,viewRevision:this.revision,expiresAt:new Date(this.expiresAt).toISOString(),presentation:kind==='DATES'||(kind==='SERVICES'&&buttons.length>0)?'LIST':buttons.length?'REPLY_BUTTONS':'TEXT',...(slot?{slot}:{})};
+  this.revision++;this.expiresAt=Date.parse(this.now())+900000;this.allowed.clear();const buttons=choices.map(x=>{const id=`${this.config.businessId}:${this.revision}:${x.kind}:${x.value}`;this.allowed.set(id,x);return {id,title:x.title};});return {text,choices:buttons,outcome:kind,viewRevision:this.revision,expiresAt:new Date(this.expiresAt).toISOString(),presentation:(kind==='DATES'||kind==='SERVICES')&&buttons.length>0?'LIST':buttons.length?'REPLY_BUTTONS':'TEXT',...(slot?{slot}:{})};
  }
  private timesOrSuggestions(more=false):OracleView{
   if(!this.slots.length)return this.view(this.selectedDate?'No hay horarios disponibles para este día. Elige otra fecha o escríbela.':'No encontré horarios disponibles por ahora. Puedes llamar al negocio para consultar más opciones.','OFFER',this.selectedDate?[{kind:'dates',value:'0',title:'Elegir otra fecha'}]:[]);
@@ -54,12 +54,18 @@ export class AvailabilityOracle {
   if(action.kind==='human')return this.humano();
   if(action.kind==='more'){this.slots=await searchAvailability(this.config,this.reader,this.now());return this.timesOrSuggestions(true);}
   if(action.kind==='times'){this.slots=await searchAvailability(this.config,this.reader,this.now(),{date:this.selectedDate!});this.timePage=Number(action.value);return this.timesOrSuggestions();}
-  if(action.kind==='dates'){this.slots=await searchAvailability(this.config,this.reader,this.now());this.selectedDate=undefined;this.datePages=[this.slots];this.datePage=0;return this.dates();}
+  if(action.kind==='dates')return this.openDateSelection();
   if(action.kind==='days'){const page=Number(action.value);this.datePages[page]=await searchAvailability(this.config,this.reader,this.now(),page?{afterDate:this.day(this.datePages[page-1]!.at(-1)!)}:{});this.datePage=page;this.slots=this.datePages[page]!;return this.dates();}
   if(action.kind==='date')return this.date(action.value);
   if(action.kind!=='slot')throw Error('oracle_action_kind');
   const slot=this.slots[Number(action.value)];if(!slot)throw Error('oracle_slot_missing');this.selected={...await recheckSlot(this.config,this.reader,this.now(),slot),...(this.catalog?{serviceSnapshot:serviceSnapshot(this.catalog.services.find(s=>s.id===this.serviceId)!)}:{})};
   return this.view(knownCustomer?'':'Para reservar este horario, indícanos tu nombre completo.',knownCustomer?'BOOK_REQUEST':'NAME_REQUIRED',[],this.selected);
+ }
+ /** Called only after the application's durable, unexpired OFFER/DATES claim.
+  * Button and typed navigation share this fresh read; no hidden action ID is forged. */
+ async openDateSelection():Promise<OracleView>{
+  if(this.human||this.selected||Date.parse(this.now())>=this.expiresAt)throw Error('oracle_stale_or_foreign_action');
+  this.slots=await searchAvailability(this.config,this.reader,this.now());this.selectedDate=undefined;this.timePage=0;this.datePages=[this.slots];this.datePage=0;return this.dates();
  }
  async date(date:string):Promise<OracleView>{if(this.human)return this.ordinary();if(this.catalog&&!this.serviceId)return this.services();this.slots=await searchAvailability(this.config,this.reader,this.now(),{date});if(this.catalog){const svc=this.catalog.services.find(s=>s.id===this.serviceId)!;this.slots=this.slots.map(slot=>({...slot,serviceSnapshot:serviceSnapshot(svc)}));}this.selectedDate=date;this.timePage=0;return this.timesOrSuggestions();}
  /** Oracle expectation only; actual name validation and durable state are L2. */

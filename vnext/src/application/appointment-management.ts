@@ -13,6 +13,17 @@ export interface ManagementState {mode:'CHOOSE'|'MOVE'|'CANCEL';page:number;appo
 export async function upcomingAppointments(db:UnitOfWork,business:string,subject:string):Promise<ManagedAppointment[]>{
  return db.tx(business,async client=>(await client.query(`SELECT a.id,a.revision::int,a.customer_id AS "customerId",a.calendar_id AS "calendarId",a.resource_id AS "resourceId",a.event_id AS "eventId",a.start_at AS "startAt",a.end_at AS "endAt",a.buffer_minutes AS "bufferMinutes",cs.snapshot AS service,EXISTS(SELECT 1 FROM core.mutation_guard g WHERE g.business_id=a.business_id AND g.appointment_id=a.id) held FROM core.appointment a JOIN core.customer c ON c.business_id=a.business_id AND c.id=a.customer_id LEFT JOIN core.appointment_service cs ON cs.business_id=a.business_id AND cs.appointment_id=a.id WHERE a.business_id=$1 AND c.subject=$2 AND a.state='ACTIVE' AND a.start_at>core.local_now($1) ORDER BY a.start_at,a.id`,[business,subject])).rows as ManagedAppointment[]);
 }
+/** Context for bounded nonattendance recognition; no target is selected.
+ * Include guarded pending work as held, even when it is not an ACTIVE booking. */
+export async function appointmentIntentContext(db:UnitOfWork,business:string,subject:string):Promise<{hasUpcomingAppointment:boolean;held:boolean}>{
+ return db.tx(business,async client=>(await client.query<{hasUpcomingAppointment:boolean;held:boolean}>(`SELECT
+  EXISTS(SELECT 1 FROM core.appointment a JOIN core.customer c ON c.business_id=a.business_id AND c.id=a.customer_id
+   WHERE a.business_id=$1 AND c.subject=$2 AND a.state='ACTIVE' AND a.start_at>core.local_now($1)) AS "hasUpcomingAppointment",
+  EXISTS(SELECT 1 FROM core.mutation_guard g JOIN core.appointment a ON a.business_id=g.business_id AND a.id=g.appointment_id
+   JOIN core.customer c ON c.business_id=a.business_id AND c.id=a.customer_id
+   WHERE g.business_id=$1 AND c.subject=$2 AND (a.start_at>core.local_now($1)
+    OR EXISTS(SELECT 1 FROM core.protection p WHERE p.business_id=a.business_id AND p.appointment_id=a.id AND upper(p.protected_range)>core.local_now($1)))) AS held`,[business,subject])).rows[0]!);
+}
 export function managementView(business:string,revision:number,now:string,text:string,choices:{kind:string;value:string;title:string}[],outcome:OracleView['outcome']='MANAGE'):OracleView{
  return {text,choices:choices.map(c=>({id:`${business}:${revision}:${c.kind}:${c.value}`,title:c.title})),outcome,viewRevision:revision,expiresAt:new Date(Date.parse(now)+900000).toISOString(),presentation:outcome==='APPOINTMENTS'&&choices.length?'LIST':choices.length?'REPLY_BUTTONS':'TEXT'};
 }

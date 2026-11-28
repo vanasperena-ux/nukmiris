@@ -1,6 +1,6 @@
 import {DateTime} from 'luxon';
 import {LocalReminders} from './local-reminders.js';
-import {upcomingAppointments,managementMenu,managementView,appointmentPicker,rescheduleContext,managementIntent,type ManagedAppointment,type ManagementState} from './appointment-management.js';
+import {appointmentIntentContext,upcomingAppointments,managementMenu,managementView,appointmentPicker,rescheduleContext,managementIntent,type ManagedAppointment,type ManagementState} from './appointment-management.js';
 import type {ServiceCatalog,Catalog} from './service-catalog.js';
 import {randomUUID,randomInt} from 'node:crypto';
 import {AvailabilityOracle,type OracleView} from './availability-oracle.js';
@@ -14,6 +14,7 @@ import {PlanConflictError,ConversationHeldError} from './plan-conflict.js';
 import {bookingHorizonDays,AvailabilityHeldError,recheckSlot,eligibleSlotResources,type AvailabilityConfig,type SyntheticCalendarReader} from '../domain/availability.js';
 import {parseAppointmentDate,explainDate} from '../domain/appointment-date.js';
 import {normalizedText,ordinaryDecision,localRoutingDecision} from '../domain/classification.js';
+import {recognizeAppointmentIntent,acceptsNaturalIntent,typedDateNavigation,INTENT_ORDER,INTENT_TITLES,intentClarificationText,type AppointmentIntent} from '../domain/appointment-intent.js';
 import {bookingCustomerName,NAME_REPROMPT} from '../domain/customer-name.js';
 import {appointmentOverview,delayedConfirmationOverview,appointmentSummaryMode} from '../domain/appointment-summary.js';
 import {whatsappMessages} from '../domain/whatsapp-presentation.js';
@@ -107,6 +108,10 @@ export class InteractiveBooking {
   const recover=async(prefix:string)=>management?.mode==='MOVE'||management?.mode==='CANCEL'?pick(management.mode,0,prefix):chooseMode();
   const held=async(target:ManagedAppointment,reason:string)=>{const mode=management?.mode==='CANCEL'?'CANCEL':'MOVE';management={mode,page:0,appointments:[target]};await this.attention(s,'rc1/'+target.id+'/'+target.revision+'/'+catalog?.revision,reason,{appointmentId:target.id});return managementView(b,c.revision+1,now,'No pude ofrecer un cambio seguro para esta cita. El negocio debe verificarla; no se confirmó ningún cambio de esta solicitud.',[{kind:'rc1mode',value:mode,title:'Elegir otra cita'},{kind:'human',value:'0',title:'Hablar con alguien'}],'MANAGEMENT_HELD');};
   const ensureSelected=async()=>{if(!management?.selected||!catalog)return true;const target=management.selected,current=(await upcomingAppointments(s.reducer,b,c.subject)).find(a=>a.id===target.id);if(!current||digest(object(current))!==digest(object(target))){view=await recover('La cita ya no está disponible. Elige de nuevo.');return false;}if(!rescheduleContext(catalogScope(baseScope,catalog).config,catalog,current)){view=await held(current,current.held?'RC1_OPERATION_HELD':'RC1_EMPLOYEE_INELIGIBLE');return false;}return true;};
+  const routeIntent=async(intent:AppointmentIntent):Promise<OracleView>=>{
+   reset();if(intent==='BOOK')return oracle.open(true);
+   return catalog?pick(intent==='RESCHEDULE'?'MOVE':'CANCEL'):oracle.management();
+  };
   const operation=await s.reducer.tx(b,async db=>(await db.query<{plan:ObjectValue}>('SELECT plan FROM core.operation WHERE business_id=$1 AND input_id=$2',[b,inputId])).rows[0]);
   if(operation){book=await s.archive.lookup(`operation/${b}/${inputId}`)??undefined;if(!book)throw Error('operation_custody_missing');if(operation.plan['management']){const m=object(operation.plan['management']);management={mode:m['kind'] as 'MOVE'|'CANCEL',page:0,appointments:[],selected:m['appointment'] as unknown as ManagedAppointment};}}
   else try{
@@ -131,11 +136,30 @@ export class InteractiveBooking {
    })){}
    else if(c.payload.kind==='TEXT'&&['cita','agendar','reservar','horarios'].includes(n)){reset();view=await oracle.open(true);}
    else if(c.payload.kind==='TEXT'&&['reagendar','cancelar'].includes(n))view=catalog?await pick(n==='reagendar'?'MOVE':'CANCEL'):oracle.management();
-   else if(c.error||((c.payload.kind==='ACTION'||basis['outcome']==='NAME_REQUIRED')&&Date.parse(c.expiresAt)<=Date.parse(now))){if(management)view=await recover('Esa opción venció o ya fue utilizada. Elige de nuevo.');else{oracle.menu();view=await oracle.open();view.text='Esa opción venció o ya fue utilizada. Elige un horario de nuevo.\n\n'+view.text;}}
-   else if(catalog&&(c.payload.kind==='ACTION'||basis['outcome']==='NAME_REQUIRED')&&Number(object(basis['oracle']??{})['catalogRevision'])!==catalog.revision){if(management)view=await recover('Los servicios o el equipo cambiaron. Elige de nuevo.');else{oracle.menu();view=await oracle.open();view.text='Los servicios o el equipo cambiaron. Elige de nuevo.\n\n'+view.text;}}
+   else if(c.payload.kind==='TEXT'&&acceptsNaturalIntent(basis['outcome'])){
+    let recognition=recognizeAppointmentIntent(c.payload.value);
+    if(recognition.needsAppointmentContext){
+     let context:{hasUpcomingAppointment:boolean;held:boolean}|undefined;
+     try{await this.faults.hit('intent.beforeContextLookup');context=await appointmentIntentContext(s.reducer,b,c.subject);}catch{/* Absence is never inferred from a failed read. */}
+     await this.faults.hit('intent.afterContextLookup');
+     if(!context||context.held){
+      await this.attention(s,'intent-context/'+inputId,'INTENT_CONTEXT_HELD',{reason:context?'APPOINTMENT_PROTECTED':'LOOKUP_FAILED'});
+      reset();view=managementView(b,c.revision+1,now,'No pude consultar tus citas en este momento. Intenta más tarde. Escribe "menu" para volver al menú principal.',[{kind:'human',value:'0',title:'Hablar con alguien'}],'MANAGEMENT_HELD');
+     }else recognition=recognizeAppointmentIntent(c.payload.value,{hasUpcomingAppointment:context.hasUpcomingAppointment});
+    }
+    if(!view){
+     if(recognition.intent==='AMBIGUOUS'){
+      reset();view=managementView(b,c.revision+1,now,intentClarificationText(recognition),INTENT_ORDER.filter(intent=>recognition.options?.includes(intent)).map(intent=>({kind:'intent',value:intent,title:INTENT_TITLES[intent]})),'INTENT_CLARIFICATION');
+     }else if(recognition.intent==='BOOK'||recognition.intent==='RESCHEDULE'||recognition.intent==='CANCEL')view=await routeIntent(recognition.intent);
+     else{reset();view=oracle.menu();}
+    }
+   }
+   else if(c.error||((c.payload.kind==='ACTION'||basis['outcome']==='NAME_REQUIRED')&&Date.parse(c.expiresAt)<=Date.parse(now))){if(basis['outcome']==='INTENT_CLARIFICATION'){reset();view=managementView(b,c.revision+1,now,'Esta opción ya no está vigente. Escribe "menu" para volver al menú principal.',[],'INTENT_CLARIFICATION');}else if(management)view=await recover('Esa opción venció o ya fue utilizada. Elige de nuevo.');else{oracle.menu();view=await oracle.open();view.text='Esa opción venció o ya fue utilizada. Elige un horario de nuevo.\n\n'+view.text;}}
+   else if(catalog&&basis['outcome']!=='INTENT_CLARIFICATION'&&(c.payload.kind==='ACTION'||basis['outcome']==='NAME_REQUIRED')&&Number(object(basis['oracle']??{})['catalogRevision'])!==catalog.revision){if(management)view=await recover('Los servicios o el equipo cambiaron. Elige de nuevo.');else{oracle.menu();view=await oracle.open();view.text='Los servicios o el equipo cambiaron. Elige de nuevo.\n\n'+view.text;}}
    else if(c.payload.kind==='ACTION'){
     const [, ,kind,value]=c.action.split(':');
-    if(catalog&&kind==='manage')view=chooseMode();
+    if(kind==='intent'&&basis['outcome']==='INTENT_CLARIFICATION'&&INTENT_ORDER.includes(value as AppointmentIntent))view=await routeIntent(value as AppointmentIntent);
+    else if(catalog&&kind==='manage')view=chooseMode();
     else if(catalog&&kind==='rc1mode'&&(value==='MOVE'||value==='CANCEL'))view=await pick(value);
     else if(catalog&&kind==='rc1page'&&management&&management.mode!=='CHOOSE')view=await pick(management.mode,Number(value));
     else if(catalog&&(kind==='rc1move'||kind==='rc1cancel')&&management&&management.mode!=='CHOOSE'){
@@ -152,6 +176,12 @@ export class InteractiveBooking {
     const name=bookingCustomerName(c.payload.value);
     if(!name){view={...previousView(),text:NAME_REPROMPT,choices:[]};}
     else{const identity=await s.archive.ensure(`local-name/${b}/${inputId}`,'LOCAL_CUSTOMER',{businessId:b,inputId,name},()=>({customerId:randomUUID()}));await s.reducer.tx(b,async db=>{await db.query('SELECT core.local_name($1,$2,$3,$4)',[b,inputId,name,identity.body['customerId']]);});view=await oracle.nameCaptured();}
+   }
+   else if(c.payload.kind==='TEXT'&&typedDateNavigation(c.payload.value,basis['outcome'])){
+    if(Date.parse(c.expiresAt)<=Date.parse(now)){
+     if(management)view=await recover('Esa opción venció o ya fue utilizada. Elige de nuevo.');
+     else{reset();view=oracle.menu();view.text='Esa opción venció o ya fue utilizada. Elige de nuevo.\n\n'+view.text;}
+    }else if(await ensureSelected())view=await oracle.openDateSelection();
    }
    else if(!['OFFER','DATES','SERVICES'].includes(String(basis['outcome']))){reset();view=oracle.menu();}
    else if(await ensureSelected()){const parsed=parseAppointmentDate(c.payload.value,{now,timeZone:s.config.timeZone,maxBookingHorizonDays:bookingHorizonDays(s.config)});if(parsed.success){view=await oracle.date(parsed.date!);if(view.choices.length===1&&parsed.fallback?.success)view=await oracle.date(parsed.fallback.date!);}else view={...previousView(),text:explainDate(c.payload.value,parsed,bookingHorizonDays(s.config))};}
