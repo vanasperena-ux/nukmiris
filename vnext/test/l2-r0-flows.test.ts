@@ -137,7 +137,17 @@ for(const days of [0,1,3])test('G2 '+days+' available dates use valid TEXT/list 
 });
 test('G2 idle/name/service/human states do not gain date navigation',async t=>{
  const s=await rc1Setup(t);assert.equal(s.last(await s.send('otra fecha'))['outcome'],'MENU');await s.choose(await s.send('cita','new-date-name'),0,'new-date-name');assert.equal(s.last(await s.send('otra fecha','new-date-name'))['outcome'],'NAME_REQUIRED');
- await s.send('humano');const before=await s.app.snapshot(s.b,s.subject);await s.send('elegir fecha');assert.equal((await s.app.snapshot(s.b,s.subject))['currentRevision'],Number(before['currentRevision'])+1);assert.equal(await count(s),0);
+ await s.send('humano');
+ const before=await s.app.snapshot(s.b,s.subject),after=await s.send('elegir fecha');
+ assert.equal(BigInt(text(after['currentRevision'])),BigInt(text(before['currentRevision']))+1n);
+ assert.deepEqual(after['replies'],before['replies']);
+ assert.equal(s.last(after)['outcome'],'HUMAN_HANDOFF');
+ assert.equal(Number(after['supportMessages']),Number(before['supportMessages'])+1);
+ assert.equal(await count(s),0);
+ await s.save('service',object(s.service()));
+ assert.equal(s.last(await s.send('cita','service-navigation'))['outcome'],'SERVICES');
+ assert.equal(s.last(await s.send('otra fecha','service-navigation'))['outcome'],'SERVICES');
+ assert.equal(await count(s),0);
 });
 test('G2 expired text navigation refuses old flow instead of publishing dates',async t=>{
  const s=await rc1Setup(t);await s.send('cita');s.f.clock.instant+=16*60000;const state=await s.send('otra fecha');assert.notEqual(s.last(state)['outcome'],'DATES');assert.match(text(s.last(state)['text']),/venció/);assert.equal(await count(s),0);
