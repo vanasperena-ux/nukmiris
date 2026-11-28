@@ -1,6 +1,6 @@
 # NukMiris — Release Roadmap
 
-**Planning version:** 1.5 (2026-11-16)
+**Planning version:** 1.5 (2026-11-28)
 **Status:** OWNER-APPROVED RELEASE ALLOCATION; **NOT IMPLEMENTATION AUTHORIZATION**
 **Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.15
 **Source decisions:** Owner release allocations (2026-11-16) and explicit parity-audit disposition (2026-11-28): G1/G2 authorized as bounded R0 corrections, legacy unattended local backup cadence/retention deliberately deferred to NM-070 R3. This v1.5 update does not authorize R3 deployment or R0 release closure.
