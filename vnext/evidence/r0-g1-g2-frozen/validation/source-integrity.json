@@ -1,0 +1,1385 @@
+{
+  "candidate": "58852041ed3b9b88350bd0a9cf126b03751244ab",
+  "files": [
+    {
+      "path": "backend/.env.example",
+      "gitBlob": "0507ecf0421209d850e61627c5d51bb42bfe2c90",
+      "bytes": 2008,
+      "sha256": "807e3f0c4f2a90f24a2a97ac454578cf3c08eae417400e8aa020ad8990e3a527"
+    },
+    {
+      "path": "backend/.nvmrc",
+      "gitBlob": "60ade1ae01e833a5c291c47883bf26fb031f7727",
+      "bytes": 8,
+      "sha256": "7e8a2fa94951112b894a3dbe3d05efef5e9263741fa49125f0a70f40fedab4cc"
+    },
+    {
+      "path": "backend/config/juanita.example.json",
+      "gitBlob": "b705c7eaee1b340ef39a7dabc32b822085869427",
+      "bytes": 324,
+      "sha256": "e058e9d9aa552a9f71500691c9ddf7436d146109eb4e7c9f4ac5cce8f6a146cd"
+    },
+    {
+      "path": "backend/lib/appointment-date.js",
+      "gitBlob": "7f939e161c1d2dd5296056ac41aa7ef1e61a1522",
+      "bytes": 6437,
+      "sha256": "0d2e414f981d95f72edf537de61e0b10dc55602757784c9ebfbe140dcfc5aab2"
+    },
+    {
+      "path": "backend/lib/appointment-management.js",
+      "gitBlob": "8ee83e3404975d34212f49c3c06f41c5a4cf4476",
+      "bytes": 18914,
+      "sha256": "ee629709a96c19324d91f5081ab7a770b36c6f287e80fbfbf9266b57c89cb473"
+    },
+    {
+      "path": "backend/lib/appointment-messages.js",
+      "gitBlob": "60f13eaaea55c057b718f23138301dfff6c266bb",
+      "bytes": 1918,
+      "sha256": "d30371035d3aea07e21870945a28ad76e0756f376b5de36a885b47f6fe338190"
+    },
+    {
+      "path": "backend/lib/appointment-reminders.js",
+      "gitBlob": "5a0f278ef19051c3aa8f154ec5d0f78bc49081ef",
+      "bytes": 31422,
+      "sha256": "57839a1c07f6bc7da61eb2ca520c1d7f7c76b7504cd71f33a611fd048fe59481"
+    },
+    {
+      "path": "backend/lib/availability-menu.js",
+      "gitBlob": "6a2b83c7844b86b90ad7a8214902bb443414f967",
+      "bytes": 9332,
+      "sha256": "82510ccd843a9931c4165bec77f8adc9e447eee8f0c300ce0c415c6e3464eb18"
+    },
+    {
+      "path": "backend/lib/availability-search.js",
+      "gitBlob": "8254da880ca6896d6ef7a98a44b1c0d6dd8fcc3b",
+      "bytes": 4571,
+      "sha256": "232ab119644a360813f8d6e7c0c503a94662381efe5a429a8ec254ca2db5922d"
+    },
+    {
+      "path": "backend/lib/availability.js",
+      "gitBlob": "8a98198f001102dd7b4f40bdf40831e132817cde",
+      "bytes": 5157,
+      "sha256": "a9f66e8b902675929e1a9456403aa2325fb8594d602f4992c039109d597528b5"
+    },
+    {
+      "path": "backend/lib/booking-oauth.js",
+      "gitBlob": "fd5d923645b680bb4c9a3b04e3df0928a8ebda72",
+      "bytes": 3557,
+      "sha256": "e562e3cb2921911f082f66164d9f3f7b5c5f573cec5c6d8214470c9daa20ad5f"
+    },
+    {
+      "path": "backend/lib/booking.js",
+      "gitBlob": "026655d60470cffbfa65e8f87b6dea2e1c940e68",
+      "bytes": 13189,
+      "sha256": "38d21c2a36bd35b04f6e6267388e25500aa3f6c09f73b4d5a578bb2095e3307f"
+    },
+    {
+      "path": "backend/lib/business-config.js",
+      "gitBlob": "14c7e963ab70686b1ed832fdb66219915b6b6220",
+      "bytes": 4231,
+      "sha256": "3a282fc70bcbc2895b6bc8422aa29e11c3b862461b0f19ff1bf03b05f735832d"
+    },
+    {
+      "path": "backend/lib/connection-checks.js",
+      "gitBlob": "5f8b01f9035f661bce1433504d61f397372787e5",
+      "bytes": 1274,
+      "sha256": "49ccbf10376bbd355ff96ffaa2db19fc40712c4a14989a5dcb0b713a9bbde03d"
+    },
+    {
+      "path": "backend/lib/database-backups.js",
+      "gitBlob": "ae2eb1c8e6bf412a0bb03776ca02f372cf434736",
+      "bytes": 5072,
+      "sha256": "d2099cf95e9c3852f4ad990b2d5c2df16bda002c70b64f17f89137e5aa0698d8"
+    },
+    {
+      "path": "backend/lib/google-calendar.js",
+      "gitBlob": "d9018a30dfcb4d009532516939bc990770ad8920",
+      "bytes": 5322,
+      "sha256": "6d40b16f1aad6f33e3189fa8c7848933b8eb6982c4988c5a23e7dd45f0367965"
+    },
+    {
+      "path": "backend/lib/intent-menu.js",
+      "gitBlob": "783db4568bbbbe276529a659fd3ba89cc3412a6c",
+      "bytes": 1513,
+      "sha256": "4e326ca611dd85ba388e5f2f1495339587d7fbdb30ae2bd6cc9c216cd34d8e5e"
+    },
+    {
+      "path": "backend/lib/intent-recognition.js",
+      "gitBlob": "091abb2fb23d803920fba7a5ed4fbbb6a9a553ef",
+      "bytes": 4515,
+      "sha256": "854f3694a5b52c02fc96847c49b62304ee4a190f1f7ffc763eead8278f65f589"
+    },
+    {
+      "path": "backend/lib/local-env.js",
+      "gitBlob": "87f2ffb293d06a38b4a8871f0e908fdaa7fadfd8",
+      "bytes": 236,
+      "sha256": "cafb394de5200f202b5ccc6db58ce698c907ea214fa4af13d78d5578e183839d"
+    },
+    {
+      "path": "backend/lib/management-menu.js",
+      "gitBlob": "cc40252d9984309ae8f0d318c7ea69f09bd92469",
+      "bytes": 10902,
+      "sha256": "e9b287aa693fd283024e0f8f65d5a306b9cc3e5fe33721aab40f24bf180d6fe8"
+    },
+    {
+      "path": "backend/lib/menu-messages.js",
+      "gitBlob": "b374320dd3e0e8967dc20c49ac2b4db0c2d07308",
+      "bytes": 211,
+      "sha256": "fbc742a8b3b6101ee8d3b8f3a99164e9eb1bd5377c815218dcae13d43cc43eb6"
+    },
+    {
+      "path": "backend/lib/meta-signature.js",
+      "gitBlob": "b2fb7cb0bc302797bd1f36ee41394860cf6fa78d",
+      "bytes": 530,
+      "sha256": "317d8870a6c5b8f82eeaf3dab36f713fa722b197f83dcf5d034efa6cdbf5bcc9"
+    },
+    {
+      "path": "backend/lib/reliable-delivery.js",
+      "gitBlob": "d377986ddc28177511195542309c82528df300c1",
+      "bytes": 21145,
+      "sha256": "c449b051b234843d30f7b7874d700b3f7b20c8da56ecbecb47ff4885f5925754"
+    },
+    {
+      "path": "backend/lib/reminder-menu.js",
+      "gitBlob": "34794459e2ce98eeb2b34b8c8a8f20085fd61bf1",
+      "bytes": 3243,
+      "sha256": "3f08e3c49f7f77f051e8a2ceff867a66fb369cd82b271d475b7238053085c9e2"
+    },
+    {
+      "path": "backend/lib/reminder-permissions.js",
+      "gitBlob": "4c389617b58194c68ad3d1351fcf0661039c2bed",
+      "bytes": 4314,
+      "sha256": "dfefad380f11f21892f8f1e542779bff099ac381907bdd56fac04945846319d8"
+    },
+    {
+      "path": "backend/lib/reminder-schedule.js",
+      "gitBlob": "cf4c64ee4cb2cf3f1d5c4b88984a619045ab0dce",
+      "bytes": 5012,
+      "sha256": "a506ab0e6d27c809a634507db2fdb8ed6f22b6d6f8bda7ef7200c20447c54e99"
+    },
+    {
+      "path": "backend/lib/reminder-templates.js",
+      "gitBlob": "6e4f0a28a6070fe3870b6f5bde2d31c281f8e521",
+      "bytes": 7806,
+      "sha256": "942de0c9a213d7d3a4d4f1fef133b501c46626cd9e4ace542eca4b74479fa192"
+    },
+    {
+      "path": "backend/lib/slot-label.js",
+      "gitBlob": "39c3a1d91593b0095404a5b181010b87654fed5d",
+      "bytes": 484,
+      "sha256": "83d72c215b16bd5a5ed1d47e8bc786767b233210fe9ce9943e0d0198e1882095"
+    },
+    {
+      "path": "backend/package-lock.json",
+      "gitBlob": "31e194d730549a97ad8517cc2221e9a710640405",
+      "bytes": 52021,
+      "sha256": "0bfc5375d27638cd7a92a59f00b30ce95b9a0e1bae6f3df25998e455a39b270b"
+    },
+    {
+      "path": "backend/package.json",
+      "gitBlob": "8928204ea6af5744a67d755871fce29b38bd4c54",
+      "bytes": 2817,
+      "sha256": "b05fa6a509d777155b2154a3ccbc45aa37bcb9440f8e0be32119dd93982375d9"
+    },
+    {
+      "path": "backend/scripts/configure-business.js",
+      "gitBlob": "97787bd28f40dd7ff5fd98e1b8272214454c8733",
+      "bytes": 2553,
+      "sha256": "0aa74992eaf31fe035be42d87e65d8137f0a3510c070fac5005639672919a07a"
+    },
+    {
+      "path": "backend/scripts/connections.js",
+      "gitBlob": "f0580dc612d2d70caca67c500abc21e5e5cb1140",
+      "bytes": 3397,
+      "sha256": "cbeda4f5d0f5b453a5854d1876f83e36911937f192cb1dc300f77511f895a179"
+    },
+    {
+      "path": "backend/scripts/database-backup.js",
+      "gitBlob": "8f855349bfa54471624c63f58a4ab1b30e4f41f4",
+      "bytes": 2502,
+      "sha256": "628e28e2a42ccdd8f8174374c6af06991ee473f21dd2876f25d2fb9d971a7c6c"
+    },
+    {
+      "path": "backend/scripts/google-connect.js",
+      "gitBlob": "045ce8e7c5510ef9f8b12861b0623d4d612abe71",
+      "bytes": 3915,
+      "sha256": "b3782679f734565b3f398e22e45ccdcda77e02eb0c0b721b20d6f36e54c42b9a"
+    },
+    {
+      "path": "backend/scripts/inspect-restart.cjs",
+      "gitBlob": "26baab648828c6bc6f6e76c87fbb62a33833cec3",
+      "bytes": 6988,
+      "sha256": "61419dc681b828207e8fbd3f68af4aa5a667a73446590b77f704e55e412b9b57"
+    },
+    {
+      "path": "backend/scripts/prepare-booking.js",
+      "gitBlob": "d807ba112f37b33a98e28f5f628638544d7c08c2",
+      "bytes": 1558,
+      "sha256": "874dfd615185aba804c46efa2e1f2e1e98bf88d94a5f22ec586defe34ea098d1"
+    },
+    {
+      "path": "backend/scripts/prepare-management.js",
+      "gitBlob": "c9679200e52301d8bf42864e6ab7ae8cd57eb153",
+      "bytes": 1514,
+      "sha256": "e90a461980d0c03d797b87486221ac6ee08c14f866f47a975b79d07b75d9f2bc"
+    },
+    {
+      "path": "backend/scripts/reconcile-booking.js",
+      "gitBlob": "2ab57cd4fa0ab918aa49226b3e195b528465885d",
+      "bytes": 2219,
+      "sha256": "00ccde1762753c6a4d82727aa5fb152bc3c480731af88090164ae354051c8a32"
+    },
+    {
+      "path": "backend/scripts/reconcile-management.js",
+      "gitBlob": "c80b035982743f2b2293d6050e3921cdc01a6bdb",
+      "bytes": 2270,
+      "sha256": "b0ba8718340a89edaed11447ed39be4c347cb560654652b6ea6d2990323caae9"
+    },
+    {
+      "path": "backend/scripts/reliability.js",
+      "gitBlob": "906f0d89aeab9a241810ebb5a5a34c503841cd5a",
+      "bytes": 4109,
+      "sha256": "22e768e99f89cef2cfdfb6b6f7d91ab2c810547a7d6ee80ae445fffeca7b0848"
+    },
+    {
+      "path": "backend/scripts/reminders.js",
+      "gitBlob": "4ca34878d2d1a35fffaa4c6002ff9edd9b23fba5",
+      "bytes": 7218,
+      "sha256": "7164654098a1bd79ba4fba434d7d0205e8cec1352b0544cd50c0d4e80cac5bac"
+    },
+    {
+      "path": "backend/test/appointment-date.test.cjs",
+      "gitBlob": "4e970d640e3d9b27e5bbc11934a988a6141a9225",
+      "bytes": 7577,
+      "sha256": "c7f6de0ad2a24efcff538c65ec291c53bd3bd4140f24ff1b441e1bf30559b1b3"
+    },
+    {
+      "path": "backend/test/availability-webhook.test.cjs",
+      "gitBlob": "6a39811fa082f46a690f0651ad81686267822dd6",
+      "bytes": 28239,
+      "sha256": "ce3393d4017639a429b095ab72c063a6bbd990071a4defa9fbe1cf9b14b35c5e"
+    },
+    {
+      "path": "backend/test/availability.test.cjs",
+      "gitBlob": "2839dd0536fa20aa835f460ab370f7baec11d6ee",
+      "bytes": 4528,
+      "sha256": "aa8f2d46d35f323e6d3890792857817b06a0237401cfc3baa6b8475a29caff73"
+    },
+    {
+      "path": "backend/test/backups.test.cjs",
+      "gitBlob": "e05485a8b5b800953163ffbf589dc665734fc01c",
+      "bytes": 7354,
+      "sha256": "0228ba5af27642b9b3307e2407990bfe25f1454ebb335b5967d90e07931c216d"
+    },
+    {
+      "path": "backend/test/booking-oauth.test.cjs",
+      "gitBlob": "d740305d4dace8068278e3d6575b9497b8a2c6b7",
+      "bytes": 3707,
+      "sha256": "e4fac582be7b119bb75cc69628ddab2c87b2a64b27910fc67f48b1e757b96faa"
+    },
+    {
+      "path": "backend/test/booking-webhook.test.cjs",
+      "gitBlob": "885d9d6a556526e86cdababbaf1bc36de5952b70",
+      "bytes": 26682,
+      "sha256": "19f1e5810e4077deb92ca8a63d161faa72410810782d0709bf68df0719291b71"
+    },
+    {
+      "path": "backend/test/booking.test.cjs",
+      "gitBlob": "a1188b86f32dc769d94809179e57c9ec1f92e073",
+      "bytes": 23892,
+      "sha256": "ba5e9640651b89bddaf36d7fac6d7f2676bade6c4059e10fa7ee990f3ebce190"
+    },
+    {
+      "path": "backend/test/connections.test.cjs",
+      "gitBlob": "22e1089ae585a5665fa8fffd72e431a25fe9a74a",
+      "bytes": 8778,
+      "sha256": "bbdb9ac84f8a1981743c6d3eeaf6eae204b08d617142e5d523b60c454c18128b"
+    },
+    {
+      "path": "backend/test/date-menu.test.cjs",
+      "gitBlob": "ec771a7620a657aeded28027f9b7da64e84f561a",
+      "bytes": 4051,
+      "sha256": "effa51c660d4ff167df96d15e347c03de4a38b2c48acf2c58324190bc70937b9"
+    },
+    {
+      "path": "backend/test/dynamic-availability.test.cjs",
+      "gitBlob": "c78896dedf5fd265db05b3e4550df6ee6895372b",
+      "bytes": 14399,
+      "sha256": "3d6e582621097a667c4166309a093fe0c97c180b1014b3c94e6a4687b860eb62"
+    },
+    {
+      "path": "backend/test/fixtures/schema.sql",
+      "gitBlob": "fcc74ba79588730614baac8b6dc0b126d6f995a8",
+      "bytes": 3695,
+      "sha256": "1721cfa2d0d7a9b52fd331a6b09cb7fc53a0cfc67567b7b677cfdc9edfc7f86a"
+    },
+    {
+      "path": "backend/test/helpers/compatibility-fixture.cjs",
+      "gitBlob": "ef53a243419aba947132d91e7c964d212924459d",
+      "bytes": 8839,
+      "sha256": "1fe9d3827fdb37d34117290cd9c16efada6620d2c8bc03bb50de1d4bf023c45a"
+    },
+    {
+      "path": "backend/test/helpers/compatibility-runtime.cjs",
+      "gitBlob": "7c3393f1bf05de2b66d3540046122b3ba9225acf",
+      "bytes": 6272,
+      "sha256": "25ebc8511f7fa669db9855a1eea401c4a09b93b5b4f0721779941b2a0359f2e9"
+    },
+    {
+      "path": "backend/test/helpers/database.cjs",
+      "gitBlob": "edd4ac6a3a6b06ca2ea3cc6ec35b1a793cce5d61",
+      "bytes": 967,
+      "sha256": "4adc89cbfdc931115d8ed4321c5b26dc089ecdac7bfb5c74c4cc236dc01c828a"
+    },
+    {
+      "path": "backend/test/helpers/management-fixture.cjs",
+      "gitBlob": "6c1c7f4a4b61ecbc4109d8f58694c9f0594b4c52",
+      "bytes": 6822,
+      "sha256": "8810b138978d82ab054da8051e23645159a279b7576cdf966b454bad6138dbe2"
+    },
+    {
+      "path": "backend/test/helpers/reconciliation-runtime.cjs",
+      "gitBlob": "c1a615910b55d656ec42e77807b149879b8ca596",
+      "bytes": 1975,
+      "sha256": "0fdac23d8eb087bcab94ce4e3df8f4a8ebd42b03332a84f286d51c50f8b064e2"
+    },
+    {
+      "path": "backend/test/helpers/recovery-runtime.cjs",
+      "gitBlob": "f4bc6b12008374ee3bba2c8afe537284eb055605",
+      "bytes": 5880,
+      "sha256": "0aec2daa7d34665409ab45d112dab6da40b6092d6979de82b5963d48c614732a"
+    },
+    {
+      "path": "backend/test/helpers/reminder-fixture.cjs",
+      "gitBlob": "7fffaaa32dfa7a54d96abaed18821691eb11c52e",
+      "bytes": 4861,
+      "sha256": "5016ac075364fbaf93c070572bd3c7118bd007893a0e160e554d060deebf9406"
+    },
+    {
+      "path": "backend/test/helpers/reminder-runtime.cjs",
+      "gitBlob": "aed512a71376ac2b5c8393962630b9cd71bcb89e",
+      "bytes": 2775,
+      "sha256": "244f16f22a38de7c5f34fd2d15dd83248e8eac4b800799a13008d73baee793fe"
+    },
+    {
+      "path": "backend/test/intent-recognition.test.cjs",
+      "gitBlob": "d951a8d112a4c58fde60e9b16cb34432dcc4bac9",
+      "bytes": 5023,
+      "sha256": "6a32b9e8e0e14eb2d0053de3cbc1504db65c8d68c70471cdb03ac8b3cde2524f"
+    },
+    {
+      "path": "backend/test/journal-compatibility.test.cjs",
+      "gitBlob": "a066b8708d5bfb6e73266a407c9627e7c979e5cf",
+      "bytes": 17941,
+      "sha256": "eb955e41b77f318f45675524cb63069cf4f97e7ed02b7afb1b14296780fbf8b5"
+    },
+    {
+      "path": "backend/test/legacy-compatibility.test.cjs",
+      "gitBlob": "b8156517ac2314022412ede631dd42a3755f5f41",
+      "bytes": 12405,
+      "sha256": "1cacc7cb0b7e4448b76cb98bced8716c475dcc6d65d5b5ce6793e2aefbf003dc"
+    },
+    {
+      "path": "backend/test/management-webhook.test.cjs",
+      "gitBlob": "9225b557e285b91871ddb358de81e84aa6bcb570",
+      "bytes": 33695,
+      "sha256": "b892f6d0109d0ceb49b85fafd1fe13f7624e429944ef6541559fbaeb7d9d38bc"
+    },
+    {
+      "path": "backend/test/management.test.cjs",
+      "gitBlob": "a31fa08d961fbd29857c0b948062923d6910f51a",
+      "bytes": 26672,
+      "sha256": "9fbbe592b33b6c570a4445187af4ebb4fca22bdb5368212240b704d59a7d531a"
+    },
+    {
+      "path": "backend/test/reconciliation-reminders.test.cjs",
+      "gitBlob": "25a06550779965497c9f6f416cc00e5e9dc00008",
+      "bytes": 18115,
+      "sha256": "2d81f4b1b156084d1fe393541e3944115b711f74b8b183a0cef9a9987ecd7b81"
+    },
+    {
+      "path": "backend/test/recovery-webhook.test.cjs",
+      "gitBlob": "649856f58b29ee39b30fbbdf51ba614c031ee591",
+      "bytes": 20721,
+      "sha256": "340766a7cfae90d57f64d86d642d96dc10dbff4f6e7f591fbd2013fbf485bc14"
+    },
+    {
+      "path": "backend/test/reliability.test.cjs",
+      "gitBlob": "70a620409ce110b9632d4da110dd406eb8395fd2",
+      "bytes": 15654,
+      "sha256": "4dd71266091f23780ae43816c9328e1d2fb56abd3a7c087533f339d900e93fb4"
+    },
+    {
+      "path": "backend/test/reminder-compliance.test.cjs",
+      "gitBlob": "905fd52cdd322a6b726f5aba7c5634d285dbab76",
+      "bytes": 18202,
+      "sha256": "1399f18e274d91dbada3756acbdc667886db3289097c1dd527186875e1e9d807"
+    },
+    {
+      "path": "backend/test/reminder-recovery.test.cjs",
+      "gitBlob": "552bf73f7ec2e4422a3d0896b9820aa5558a5e7d",
+      "bytes": 6782,
+      "sha256": "7e77f8ddd264ecc987603b4652a51a10d7d644ba6d4e2332559f61a4f8b66709"
+    },
+    {
+      "path": "backend/test/reminder-setup.test.cjs",
+      "gitBlob": "bc3d2ff6ea776c8de4e5e4e3bafb6c2d7ad2fff3",
+      "bytes": 10421,
+      "sha256": "268808a5c973685183d5d8de83960950802bb745a0f6d4c87a5904e52dc8d0cd"
+    },
+    {
+      "path": "backend/test/reminder-templates.test.cjs",
+      "gitBlob": "0a28b5c503ff99e695d1953043569042664dacdc",
+      "bytes": 8497,
+      "sha256": "d8620bdd300fe1ceea2f0a4c9705418fa45281eeb35c23d4780846bd97574b93"
+    },
+    {
+      "path": "backend/test/reminder-webhook.test.cjs",
+      "gitBlob": "9fb165dfac258849df07600bf9e31c0f7671dcd5",
+      "bytes": 14894,
+      "sha256": "ba10711cb00cc01e47568c961a1f98fddfe8961dd8e956efbf22fde01492d005"
+    },
+    {
+      "path": "backend/test/reminders.test.cjs",
+      "gitBlob": "111b4f809d44e5ffdcb3177dada4049d569adbea",
+      "bytes": 21575,
+      "sha256": "17f37a149ec0e0e956b175f7ce84bc4869b6abaca26f7a6283fa0d700b9be40a"
+    },
+    {
+      "path": "backend/test/restart-inspection.test.cjs",
+      "gitBlob": "a3e5592b68bd8513f7e53de2bdb13a429f13ea63",
+      "bytes": 6505,
+      "sha256": "081e85758e44fbdc39656ed8062075ed6510d723f17eef42ea26c06c249ac88d"
+    },
+    {
+      "path": "backend/test/slot-label.test.cjs",
+      "gitBlob": "afc057dd8d2ffeda5a18c419660d0d3bbd2fb39f",
+      "bytes": 8911,
+      "sha256": "07829f55cf7e36e5bcc5647335981eb48c52102c9856538c127e2fa8a61b0393"
+    },
+    {
+      "path": "backend/test/support-only.test.cjs",
+      "gitBlob": "8db00b46996ff2da8d9b12210a9bb23ed67bc35b",
+      "bytes": 21397,
+      "sha256": "39630eab6ea04b70defc87d57f0fc6beef02f7cf9c0e8004a8289b2368618a5c"
+    },
+    {
+      "path": "backend/whatsapp-webhook.js",
+      "gitBlob": "ad6e895d8d76ebecc1d5b29c162e320a1e097d82",
+      "bytes": 64135,
+      "sha256": "ffbde0e1e038ca13219147e00ce99ae2e8446eb8862e64b1da4c9f5ad278de54"
+    },
+    {
+      "path": "vnext/.gitignore",
+      "gitBlob": "3b25e0ffcf604f0a47a01b32634a33a008d9db17",
+      "bytes": 95,
+      "sha256": "09faf7f986b31e71634ea5c019f332fcb0fa19a811451bda604cce4b4d718050"
+    },
+    {
+      "path": "vnext/local/booking-worker.mjs",
+      "gitBlob": "68d8dae5cee074298b3c5cd0ac6a9815294977f9",
+      "bytes": 10382,
+      "sha256": "d201702849a425f1ac39d1da699b8bfb8fb2a1175c10b15c98ee1eb9d6531ce9"
+    },
+    {
+      "path": "vnext/local/browser-smoke.mjs",
+      "gitBlob": "c4c26283e134b7e9e566971e84b799dad1fcb492",
+      "bytes": 8463,
+      "sha256": "99280a201e70d68464934d1aa5721672d72572d2186c3384f7605347635a0708"
+    },
+    {
+      "path": "vnext/local/capacity-browser.mjs",
+      "gitBlob": "1fcce9de91259fd81f11365a4672f24ae7e8fb36",
+      "bytes": 6495,
+      "sha256": "746fee16b23c436e7c9492b5a6a2881456daf51605ae1d22450beff979ca17bb"
+    },
+    {
+      "path": "vnext/local/capacity-cli.mjs",
+      "gitBlob": "ddbb526ab77edb9ff3f53501cf02678bf53baf1a",
+      "bytes": 1657,
+      "sha256": "ca33c4ede970452e731e03947c79a335ba47afad8f68265d6705242c8ebd39e1"
+    },
+    {
+      "path": "vnext/local/capacity-fixture.mjs",
+      "gitBlob": "c69abd1722978e95ccb0de06394b131e3d149ce2",
+      "bytes": 13193,
+      "sha256": "e1de6341974de1f728254f121ab02042bc29dd6f725343f31c718c62add9cc58"
+    },
+    {
+      "path": "vnext/local/capacity-test-support.mjs",
+      "gitBlob": "f1182ca162625cd5018d8e2a438609ad61fb3c7c",
+      "bytes": 3596,
+      "sha256": "009a134c51e7a2d2b3ef338c17829d8d0849dd0124cdeef0fa0cbc3c99d65b2a"
+    },
+    {
+      "path": "vnext/local/capacity-web/app.css",
+      "gitBlob": "9f70d6383ad3e775b66b45833bcbd8232f25dbd5",
+      "bytes": 1039,
+      "sha256": "ae3248a4134c5e36d293f2e34e4fb850026ecfdee3689cdd7302ae4557fb0600"
+    },
+    {
+      "path": "vnext/local/capacity-web/app.js",
+      "gitBlob": "96352ba471f11315629b6c5f8d8f981e75a99045",
+      "bytes": 5218,
+      "sha256": "65464f721d8c7132afb4428ff9907f078f895bee8a46660a7c145e1d4889dfc2"
+    },
+    {
+      "path": "vnext/local/capacity-web/index.html",
+      "gitBlob": "74b3c39d6bafc5b5421ad22738aa0b66b6da3c1e",
+      "bytes": 1833,
+      "sha256": "4860fd47a44a5948a4662c044168945c4edf53407327af4a34a6235e9d53053d"
+    },
+    {
+      "path": "vnext/local/capacity.test.mjs",
+      "gitBlob": "a0e18234e7bf1b8e7f7972232b1fbadee692f71d",
+      "bytes": 8480,
+      "sha256": "3b94b1ae8bb2fdf4507d69af6aa86b30b9b2f4da887f1684250eb9b7cccc7ee9"
+    },
+    {
+      "path": "vnext/local/child.mjs",
+      "gitBlob": "46066e20653ae1dff7e6291725cf922a03181bf0",
+      "bytes": 1504,
+      "sha256": "2ba63ad383a44d821fc8e5dd517bc8391af5090d0d336cdbfaac03f72f1b3926"
+    },
+    {
+      "path": "vnext/local/cli.mjs",
+      "gitBlob": "d5341b7302dc74c1e56153df4570f77e85b74aa0",
+      "bytes": 2313,
+      "sha256": "14f7ad7ccc46dcf6c76b06b730905b46809e846399368ed256506e641d5babb8"
+    },
+    {
+      "path": "vnext/local/coherent-backup.mjs",
+      "gitBlob": "bdf36ff99f5f475804c0731498da8f52969a84a6",
+      "bytes": 6046,
+      "sha256": "4730f9e341b6382e5a4e9a7ff5dc6d01cc868bc6165856efd893ec693b875069"
+    },
+    {
+      "path": "vnext/local/command-lock.mjs",
+      "gitBlob": "22daabdb19f51daed925c354a059dc0f0f4a9792",
+      "bytes": 6535,
+      "sha256": "26c10013da24f0a53a300f0d306c68277a7842c63e1d825dd3b7e9ab5df5a3bb"
+    },
+    {
+      "path": "vnext/local/command-lock.test.mjs",
+      "gitBlob": "fc159bee5b5e0a48ad0b02924a0c010651ccc07c",
+      "bytes": 7234,
+      "sha256": "dc1ad51690d0f37828b3a60c74e6cecc0e2604e58dda5f6fb73c67b1d61a14a3"
+    },
+    {
+      "path": "vnext/local/custody.mjs",
+      "gitBlob": "e7c9c5b0df1f20e22f1912c257c1260e0580c4f2",
+      "bytes": 3541,
+      "sha256": "d9d24988e8ed00142a5eca4c93e37c214e4cd631f17206bfeee5f37cd3f619ed"
+    },
+    {
+      "path": "vnext/local/final-browser.mjs",
+      "gitBlob": "3d0559996926ecc68cba71e6f881976684e71c58",
+      "bytes": 6895,
+      "sha256": "22d2e8c7c07aa379801bc9f6cd9a2b0bdd4843ad1c2f4abd977a86812545f675"
+    },
+    {
+      "path": "vnext/local/final-functional.test.mjs",
+      "gitBlob": "f9b3b360130d335f513b674e5c88cbe108408e56",
+      "bytes": 6452,
+      "sha256": "92059f94437d55462d1858421115a533a49d86b5c788a080650a9413738db7cc"
+    },
+    {
+      "path": "vnext/local/fixture.mjs",
+      "gitBlob": "68d55880002c53759f224f7fede3c64b89bc8cf2",
+      "bytes": 12425,
+      "sha256": "90ac1b0dd696ff943f186b6c6ccc52db2828cf44185f02e14736c567b513eb3f"
+    },
+    {
+      "path": "vnext/local/health-worker.mjs",
+      "gitBlob": "807d6c76604d70ae2a7a9ed0fb2d55608fb77413",
+      "bytes": 2197,
+      "sha256": "e02eaa0cb462085240335f315470adeb28e7bd2213f8d17a4d1f417ffdb16ae0"
+    },
+    {
+      "path": "vnext/local/interactive-profile.mjs",
+      "gitBlob": "b116cf804eaf8e2bdb3fe49352e9830cdef93fcc",
+      "bytes": 6266,
+      "sha256": "73817f9f073ebd2f7a65fd486fe32574ac2eb9c565fa73ec4e67cc9d954e1647"
+    },
+    {
+      "path": "vnext/local/interactive.test.mjs",
+      "gitBlob": "f8966b17df93a9903bb82607a223dbf4d8426fe4",
+      "bytes": 17279,
+      "sha256": "392c70a1df50d1f15347826e01106ef7d92f6c3f0f11089daf3dc62d9407c5c0"
+    },
+    {
+      "path": "vnext/local/lock-worker.mjs",
+      "gitBlob": "58e1a8c2406b0d23041efea2c557f7bd89520189",
+      "bytes": 466,
+      "sha256": "bedad3467c2cb79417dd3db2f8ca4ab0d6462600072aba9dcf1572ac95b5798b"
+    },
+    {
+      "path": "vnext/local/platform.mjs",
+      "gitBlob": "9586d7fe846310eab51053b1d7b7dc6231f33ede",
+      "bytes": 5797,
+      "sha256": "ee1cd24c9cd467c8fc14f8d9fc8ce966b1f866702e57557314d578d265620bf4"
+    },
+    {
+      "path": "vnext/local/platform.test.mjs",
+      "gitBlob": "ce0a600e05ed56819e748f9c410e96107f924338",
+      "bytes": 5992,
+      "sha256": "0b7f5469ad1318a631dd782216ccd786805d26881ad6c519a4127d3058b64b3c"
+    },
+    {
+      "path": "vnext/local/r0-parity-browser.mjs",
+      "gitBlob": "e474a41e398fc4620ba5b9b81bf1411b68a6640d",
+      "bytes": 7634,
+      "sha256": "3981749b7d7ab9f106b285ed3a16102f58725ccabc80497c0ba0c0d0ebf16fe2"
+    },
+    {
+      "path": "vnext/local/r0-parity.test.mjs",
+      "gitBlob": "867335480227e5ba1628d307be8f74668eec9a09",
+      "bytes": 6607,
+      "sha256": "06db644921c445b6178791f19123d7c5b1be388509a84d7a251242909a8bfc4b"
+    },
+    {
+      "path": "vnext/local/rc1-browser.mjs",
+      "gitBlob": "d17b1524273d2037ae48ce8a9311e0ad79802ca3",
+      "bytes": 7751,
+      "sha256": "dadeae54b94c50cfbf593bf850ad58c4ff5bd30cdf9031e807973bc94a8f17c5"
+    },
+    {
+      "path": "vnext/local/rc1.test.mjs",
+      "gitBlob": "fc390ebcffec451fcffde406dd4165dccdacb552",
+      "bytes": 11204,
+      "sha256": "6fc4ecb20e5cbb8fe2b7713e2bd6d4b0c007c360d9b394f824556ea829d721ba"
+    },
+    {
+      "path": "vnext/local/reminders-browser.mjs",
+      "gitBlob": "7dbb9387a233eabc3b04117f69281039e69f807a",
+      "bytes": 7856,
+      "sha256": "7b4fd5e091aa9c1cb4613dce8de1fb49fc5587bf611a6bf4027894648049efc4"
+    },
+    {
+      "path": "vnext/local/reminders.test.mjs",
+      "gitBlob": "3e441bb19ee9da76144ad710446353b3fe416e47",
+      "bytes": 7216,
+      "sha256": "20a8e53f38fe3d0318f3ece87003cb876ff1f61212d87b12aa01b04848b95694"
+    },
+    {
+      "path": "vnext/local/runtime.mjs",
+      "gitBlob": "62a1f424a5cf64a57bc630792401e734b89f46ee",
+      "bytes": 4221,
+      "sha256": "ac572ba8c4289c8e1bc0352fefaceecee7d1e9b23ef5bcd14f081adc7a7ab555"
+    },
+    {
+      "path": "vnext/local/runtime.test.mjs",
+      "gitBlob": "70432416f48b4e286e4364de447c874cdce7f7bc",
+      "bytes": 10047,
+      "sha256": "45d0eba7dbf98bc4a108852a603a76b2558029ad3d6c182ddf61aa96b0343885"
+    },
+    {
+      "path": "vnext/local/services-browser.mjs",
+      "gitBlob": "6285d5e343274a67e84f4d58a05f88ea70117fcc",
+      "bytes": 9631,
+      "sha256": "26037274cf7bda87f0cde0f43de513c6475808e4757ce1acc8c71e69b03d12ca"
+    },
+    {
+      "path": "vnext/local/services-n1.test.mjs",
+      "gitBlob": "9b9c96657fab20555efa9faa89dfe3eee1fdbfa8",
+      "bytes": 6990,
+      "sha256": "5141064441110d92993ab66ea4eb04917b4dbbbc034a9af063d2ef75a45008ce"
+    },
+    {
+      "path": "vnext/local/services.test.mjs",
+      "gitBlob": "00fcd390e936c3e6ee4f467c58ddf6c59ed8d069",
+      "bytes": 6763,
+      "sha256": "4d6be849f74c4bfe3c23c5e0fc01b0061e6c0d6736ee84fe3f7eda5bcf18aad7"
+    },
+    {
+      "path": "vnext/local/smoke.mjs",
+      "gitBlob": "e3a8d3f9c0f70112e83b21d4cb3b58511ffdf1f7",
+      "bytes": 4997,
+      "sha256": "f2da506d5e4b0bba01d66885cf0690f7d80797eb91693ee009b1f9dd49421e04"
+    },
+    {
+      "path": "vnext/local/test-fixture.mjs",
+      "gitBlob": "42a9a7d66c41dea66cd43f652b54615cee073622",
+      "bytes": 2248,
+      "sha256": "04d1ce2d5ec2064489ac1bb4fd2bc8d19d3e83572d2a370c87aba1cec905946e"
+    },
+    {
+      "path": "vnext/local/upgrade.mjs",
+      "gitBlob": "00813b0a6d1fe4609b7d68840e8e60b5f6cb9031",
+      "bytes": 2166,
+      "sha256": "6243f4de9bd8f77fb2ed9764fcb8990fe4dda675d6d8090d6b72050c75520db8"
+    },
+    {
+      "path": "vnext/local/web/app.css",
+      "gitBlob": "b2d112ddd5da214ab1ef536f03cc539a2181dbb2",
+      "bytes": 5204,
+      "sha256": "178bfdf9f04f29bed2a631b9218f849648bb0dfe7bceedd1044c85949c345161"
+    },
+    {
+      "path": "vnext/local/web/app.js",
+      "gitBlob": "43555257cd88ea8cf0e7cd07f2b1813959918e3d",
+      "bytes": 9153,
+      "sha256": "37b8d2b0cfcac392468a2653b8d585ce442540a811e54d9cc16f1393e8a5c984"
+    },
+    {
+      "path": "vnext/local/web/index.html",
+      "gitBlob": "bd362e5048b3b865ff5a8605ef93009171d6062b",
+      "bytes": 2869,
+      "sha256": "f202dffc422b227a0f6225c6111eaf70a312b1fd2a0fd65c0e148bdfd06317b6"
+    },
+    {
+      "path": "vnext/local/web/owner.css",
+      "gitBlob": "67382de2402eab144faca4dbffe5458b79a2f75c",
+      "bytes": 2866,
+      "sha256": "432a8a8a43076fc2ea7cb1008c4259c50cfff1cecca002d661c70678dc958fd5"
+    },
+    {
+      "path": "vnext/local/web/owner.html",
+      "gitBlob": "38b85df25ac7c192132f5b88def4a7018b9ac38a",
+      "bytes": 5530,
+      "sha256": "26cc8aa777dca3ecac8b7ab4dbe5533186a8fb15b4cbfb29c7ca4bb8226a3262"
+    },
+    {
+      "path": "vnext/local/web/owner.js",
+      "gitBlob": "9820008606499bbf6696426d61b3f3ebaf20e51b",
+      "bytes": 20248,
+      "sha256": "34c1fe669cb0893f586c4fef9e453eac3459827f5fc4bcee655e1b384ec30f47"
+    },
+    {
+      "path": "vnext/package-lock.json",
+      "gitBlob": "6c05cf0c4f447c75b6ddcdc43ff6b96047c63447",
+      "bytes": 8103,
+      "sha256": "08b21f97a1272051a1dbeb22a15dc24c0f7dfc7fa63a137439794966e30a88b3"
+    },
+    {
+      "path": "vnext/package.json",
+      "gitBlob": "f6580ea00813ddf255685077117b0d5077d6b44c",
+      "bytes": 4313,
+      "sha256": "dba6c27f1047878c0d612a7acc92b095515619a6c7d203250a38dba29589984c"
+    },
+    {
+      "path": "vnext/scripts/archive-capacity.mjs",
+      "gitBlob": "37921fe03af5733669111028cc853bb0a1fb820d",
+      "bytes": 5885,
+      "sha256": "b83fce1e59aa6b29c2ae498f73f0deb69c4b69499ea2f0b3e03b5847992da1ae"
+    },
+    {
+      "path": "vnext/scripts/availability-transcript.mjs",
+      "gitBlob": "c08c77585fba3b7389addc56a262f48da5f31fa8",
+      "bytes": 771,
+      "sha256": "13734d8ef995b709cbbcde5df63d9e0fc965080ba687e64bb195cc1c6b0acaae"
+    },
+    {
+      "path": "vnext/scripts/check-scope.mjs",
+      "gitBlob": "d172b8dcae6f4537b55867a1144542d975102f2a",
+      "bytes": 1285,
+      "sha256": "57a33f15c318080f026fea6a6946dc28a67062accffe879f7eace6175a32df27"
+    },
+    {
+      "path": "vnext/scripts/run-tests.mjs",
+      "gitBlob": "a9cf1d287a55e9a865a1a91a5a106f367fbb6a58",
+      "bytes": 2206,
+      "sha256": "8cb0e9ad32f23b8451b3eccd8968cb96cd55075d69cadb5778a9847ce3a07803"
+    },
+    {
+      "path": "vnext/src/application/admission-custody.ts",
+      "gitBlob": "fbdf7171fb19ca2535d0a3f26e84bec1e1b5a173",
+      "bytes": 1206,
+      "sha256": "acd8ae30e28fd8846e2a0806d0fb2964d3ad72e24c77045afa3efaa10db2f804"
+    },
+    {
+      "path": "vnext/src/application/admit-input.ts",
+      "gitBlob": "3ff012b5240dcca3d16e25de97af4b407f0b80c8",
+      "bytes": 7686,
+      "sha256": "427467318a0238bf9cb776498df84f4b685765ba31d3773545815060e739e04f"
+    },
+    {
+      "path": "vnext/src/application/appointment-management.ts",
+      "gitBlob": "b921f7fbd6d3d07a2d6b80d63db17269a37adee8",
+      "bytes": 6089,
+      "sha256": "1b2fa7c012b7682c42a09f11b8eeed59bc62ce41b31cb2b8a592efe945b79ae3"
+    },
+    {
+      "path": "vnext/src/application/archive-policy.ts",
+      "gitBlob": "2c6ed92f01208873cc446e0e757b0cc3d4d127ef",
+      "bytes": 1816,
+      "sha256": "d8f1477ec1c416f7b587576611718e6f9534020e1d1f0776eb3559dd2977b489"
+    },
+    {
+      "path": "vnext/src/application/availability-oracle.ts",
+      "gitBlob": "3f59ab75a6bae18ca0670129841f7a00e18610eb",
+      "bytes": 11817,
+      "sha256": "f2998d20b994672a9e00bf8c0397ad051b713b153ac886412d7bbb30e2dd91a6"
+    },
+    {
+      "path": "vnext/src/application/booking-composition.ts",
+      "gitBlob": "4fd89548ec57bc4136aa7597acaf13e3c4052b62",
+      "bytes": 6600,
+      "sha256": "56218d4f76be57ec7e57c0048c52c92e50eb26901765a602b5ea9db40ac4d67c"
+    },
+    {
+      "path": "vnext/src/application/dispatch-once.ts",
+      "gitBlob": "d23040990a20f0e5d8bb223e56983fcd8f5578d8",
+      "bytes": 4049,
+      "sha256": "357f0950aa9ac7142188aa17312e9bdaccd01d4f7edc531294212739c2db726c"
+    },
+    {
+      "path": "vnext/src/application/interactive-booking.ts",
+      "gitBlob": "8feacfdc4c2bf09117c3f5b9bfe64862664e63ac",
+      "bytes": 45459,
+      "sha256": "4cbf9e16115504f4554e196bcf0f139f6ee8eba080434468e67690107c3a87b1"
+    },
+    {
+      "path": "vnext/src/application/local-reminders.ts",
+      "gitBlob": "f071db9c7a4e932ad1b21ee30e037cc0709926e7",
+      "bytes": 14220,
+      "sha256": "d8be016805cdea2433cbe56b11cfd1e3afb0987add0ddeb0b8d227a56b349d7a"
+    },
+    {
+      "path": "vnext/src/application/plan-conflict.ts",
+      "gitBlob": "c7154b2337694c38ac363dbba3269f5d9f5def09",
+      "bytes": 1289,
+      "sha256": "cea7badc6ef09155459b218775e78f7a87c708b14ddec5ad34c23ccd688b73bf"
+    },
+    {
+      "path": "vnext/src/application/prepare-operation.ts",
+      "gitBlob": "28f2c181efcd99a7a2496169e3ef77d3ec38f41a",
+      "bytes": 10800,
+      "sha256": "ff6cf9ad3b422a8c12168d018957013fec09d0f5e288b3c5c778627b2df37899"
+    },
+    {
+      "path": "vnext/src/application/record-result.ts",
+      "gitBlob": "d288916874e163d24d30578a137c9a556cb33d45",
+      "bytes": 759,
+      "sha256": "37965413cc3bb5c816ab2385df3fa09415a50f749081ccbc16de5112311f8c1f"
+    },
+    {
+      "path": "vnext/src/application/recover-expired.ts",
+      "gitBlob": "541f7e98a44116c6618014f934925460ba08a96c",
+      "bytes": 3117,
+      "sha256": "09671efe2facf7c339b88402448672f353cc237d96da384b7ca71d38014243b0"
+    },
+    {
+      "path": "vnext/src/application/reduce-input.ts",
+      "gitBlob": "ab3d803cb142b5941f1c85ef89cd2152e7a8f2de",
+      "bytes": 5452,
+      "sha256": "f88dd10e37852bdebeaa8b3d603e0d749287c0188373ef293b5893c77299c2a2"
+    },
+    {
+      "path": "vnext/src/application/restore-inert.ts",
+      "gitBlob": "4417a8b4634e15faf03ec7cf0b8e8a227dbcb415",
+      "bytes": 1326,
+      "sha256": "cf44fadb6f486efdba0738e79b4cb0672047f2965555a32076572653b686c7b0"
+    },
+    {
+      "path": "vnext/src/application/service-catalog.ts",
+      "gitBlob": "43fe38217331c2fedade0d067302e5c08f046db0",
+      "bytes": 6919,
+      "sha256": "8fbc3327f016454ac22cef269c0c4fdbfae85b0e37922be73f2128bff1909b63"
+    },
+    {
+      "path": "vnext/src/application/set-business-status.ts",
+      "gitBlob": "04faa5f8664c9a3406c9c7d688b36c243edfdfc3",
+      "bytes": 1032,
+      "sha256": "361ac8058efd14c628b4c0d7f46d77723d0be50f3c78ac9ce6898130aa539f82"
+    },
+    {
+      "path": "vnext/src/domain/appointment-date.ts",
+      "gitBlob": "527f3d23fded58e1d82c572163a52104fe7bfed9",
+      "bytes": 8989,
+      "sha256": "57be26d049c05f2d0a814db787c0170a3778a0ced4c27177065c42ac4cc3d9af"
+    },
+    {
+      "path": "vnext/src/domain/appointment-intent.ts",
+      "gitBlob": "952630f40df6609259516fca08c6e3594978fb12",
+      "bytes": 5680,
+      "sha256": "12bb4bd3aa337e18d2b1a68b9cea9f9bb8c135a507b157adca38f303196a0892"
+    },
+    {
+      "path": "vnext/src/domain/appointment-summary.ts",
+      "gitBlob": "05329cc8b90c38102c52e4130584c1ecf5652d02",
+      "bytes": 1894,
+      "sha256": "a1f4e9af9508b6247004f5e5234b4033ed7883d954e2f15298f4d67480b7cecb"
+    },
+    {
+      "path": "vnext/src/domain/availability.ts",
+      "gitBlob": "d401d631c3c515b7e0b778ecab6b7c45a2027bf0",
+      "bytes": 11262,
+      "sha256": "64e7e9d6208da8ad476088c2a3dfd7402ab8998bb6272207c9cfe2b5d2bb5afc"
+    },
+    {
+      "path": "vnext/src/domain/classification.ts",
+      "gitBlob": "0db5c3b6c656566b71ef83d9b2d9162309cec1b5",
+      "bytes": 1971,
+      "sha256": "c80c5c985b9ae98dcad529292cf86c01582ff69f79e5d394aa541a5ab9eb65b9"
+    },
+    {
+      "path": "vnext/src/domain/customer-name.ts",
+      "gitBlob": "f472e7c6a1deaf2721cd096dea66b3dcb1fc7f5e",
+      "bytes": 3526,
+      "sha256": "a911f1659f21304de5d26ff075f411fa5e0e03c813b12fb23d1b99b674980032"
+    },
+    {
+      "path": "vnext/src/domain/protocol.ts",
+      "gitBlob": "732310877560e5cdc408c1d78cbd13f9bcd69327",
+      "bytes": 2408,
+      "sha256": "19e2a34e2b8eb575d17041a00d957aaf376b9794a027081b867dc81789acb09c"
+    },
+    {
+      "path": "vnext/src/domain/short-date.ts",
+      "gitBlob": "018f7129cd18febb747822c05d9f13279d691ae6",
+      "bytes": 660,
+      "sha256": "8f6282b8a73c14b0895429c6d33f2f8e418e97a726a9310133f846678eb18d60"
+    },
+    {
+      "path": "vnext/src/domain/tenant.ts",
+      "gitBlob": "13b1e109a3ad9617e3fc946e421b488129bd9e21",
+      "bytes": 1143,
+      "sha256": "644f21fdee7a995f603310571164e77ce49b1b0aabb61aa918e05c73822d304c"
+    },
+    {
+      "path": "vnext/src/domain/whatsapp-presentation.ts",
+      "gitBlob": "e363d3f111543cf7ab59dc625650e13aa250f7e9",
+      "bytes": 2309,
+      "sha256": "ad790506501328a6be39e0e057a9d06b890679bb36d8306730cee26cfa05d671"
+    },
+    {
+      "path": "vnext/src/infrastructure/archive/authenticated-tree.ts",
+      "gitBlob": "e78e49c8f2339f6d297b2686ecf8371946c20547",
+      "bytes": 3972,
+      "sha256": "a58c467550063a18ae75823de33c6b957da26b0887d83f24ab1d4bf2c2ca92a3"
+    },
+    {
+      "path": "vnext/src/infrastructure/archive/availability.ts",
+      "gitBlob": "8504f265b664508db872e0d6b0f4f24f99bcb4b9",
+      "bytes": 3085,
+      "sha256": "55d2476a39b03eeeecf4c9b08e797d648d36c720056f90da66c888260911ce45"
+    },
+    {
+      "path": "vnext/src/infrastructure/archive/indexed-archive.ts",
+      "gitBlob": "1b0fbcc4678404cac8ddda0bed480af8947ba24a",
+      "bytes": 21775,
+      "sha256": "7f167a3eda4cd9d348128e61043e2a70ad0c64d70f43f1269fd30223a3d62ee7"
+    },
+    {
+      "path": "vnext/src/infrastructure/archive/protocol.ts",
+      "gitBlob": "5c8aafe9a76c3c33ff73257033e346fd80db9641",
+      "bytes": 2225,
+      "sha256": "978b476a22272c5f4945c9e16a3b3c4888b650e7df85296af17ce5ac5781baea"
+    },
+    {
+      "path": "vnext/src/infrastructure/meta-signature.ts",
+      "gitBlob": "6bd8251ed4d6e4b0e5496bb600860a2a5305208d",
+      "bytes": 535,
+      "sha256": "61aec290ad429cf9dc3f6f5fd2b951955047c90a8d786141c6ed396b217abb96"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/001-foundation.sql",
+      "gitBlob": "4a515fb5821e7e7e4865a175b17e798797ebb1a7",
+      "bytes": 21618,
+      "sha256": "b1065dccf73ded6f3b91d962c3d2a1585d10a75a672c90f71e67f22be9000468"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/002-execution.sql",
+      "gitBlob": "2e9cb3a44b3cd72c7c1536da85c7eaae081f2907",
+      "bytes": 31816,
+      "sha256": "c00e59c115fcdd6441038d75274079f1eecfd8f9d0a76ab3212966af89cf33f6"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/003-dispositions.sql",
+      "gitBlob": "539723391101348281c545b0b4629028c63e4e37",
+      "bytes": 8284,
+      "sha256": "33681aee587267609954b8058e2458c067d8f12f921fcfc65133584e82eed726"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/004-classification-and-ordering.sql",
+      "gitBlob": "333a583b95f5fde45e322162289a95a9c75c196d",
+      "bytes": 39738,
+      "sha256": "6c83c70c3bf49a97b1883b2769c142f893df151e6386622a82ceaa8cae03fc9e"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/005-conversation-progress.sql",
+      "gitBlob": "1c0ca68c77635163e514a76706b2485b9da4c61d",
+      "bytes": 18836,
+      "sha256": "8adbed6fac2ec4c21eca5d1f03c9e17d0861cdafa4258b58ed0f08d2312c6900"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/006-deadline-recovery.sql",
+      "gitBlob": "09a58c16174e8a3ecf751d03dc83f66f15bed90c",
+      "bytes": 5280,
+      "sha256": "165502801b70bb4f118386ac6066140d42e8f84c74a2407c2f62731d9dfb6cce"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/007-local-interactive.sql",
+      "gitBlob": "a06835c3f8ae056f70694262c8bf227b92c34ea2",
+      "bytes": 36690,
+      "sha256": "c627e62ec6db01b1fc5d1ff16a87b42b6836645ec594bd59e2d9d56e53d5e0a1"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/008-local-corrections.sql",
+      "gitBlob": "419fbfcb792f9515207d21c7359483966e0a6f6a",
+      "bytes": 6060,
+      "sha256": "f9a4014d628e74d4e4965bbdd43939e8df2848c1f49cae36cd14d507408f19fd"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/009-local-review-corrections.sql",
+      "gitBlob": "bf54c2e8243fa14b40732802b77b446f119fb4ae",
+      "bytes": 3601,
+      "sha256": "0d3ce4ab162572a41d5fc86be9a2cc7a61d4bc151ca597c9d9cd08780eeb3b4d"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/010-services-employees.sql",
+      "gitBlob": "3f8bc05ca950b8463f867fa7516d85aac2435eac",
+      "bytes": 13368,
+      "sha256": "c44540252b65eb9023a2355c26810beca7ca1819c8b0acea4d4a7a128210b2be"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/011-solo-qualification-creation-only.sql",
+      "gitBlob": "12487d6bf7a766b469578f72a219b7f21c5a536e",
+      "bytes": 5028,
+      "sha256": "5257e289f87acfa467a42d983f168f89a37b2a4bc63d3baaa01f4a649edaef9c"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/012-local-appointment-management.sql",
+      "gitBlob": "258e50a09c314c91e6d23c584ee67a7da71d4a1c",
+      "bytes": 19847,
+      "sha256": "21e81f83abe1dc1ec750e5c2a15ef111d5f4fb2e6a0d5a38ce230e23f1ff26ea"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/migrations/013-local-reminder-parity.sql",
+      "gitBlob": "75d42c4ffb9777d93ba9ba55d6d69680e21d5a31",
+      "bytes": 31474,
+      "sha256": "3e0a0178164144752fa0a41f6f0635d71ae3a5d0082eaf7525e0864c38886d45"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/roles.sql",
+      "gitBlob": "e4640a9bb9cb913310e4b44f65ba7e59840e2199",
+      "bytes": 6370,
+      "sha256": "108062d2163095dcb6c6186f829a82159d509132e3287ac719378494f3ac7ded"
+    },
+    {
+      "path": "vnext/src/infrastructure/postgres/unit-of-work.ts",
+      "gitBlob": "a52bc602dba3909c5fafbd140b0d3cb6075ba8c9",
+      "bytes": 2227,
+      "sha256": "9c526298ab9f56ef28e101546a736f84e79d4047a47cec617669b57f2e19e07c"
+    },
+    {
+      "path": "vnext/src/ports.ts",
+      "gitBlob": "8df31feacb3c8901e06cac362617015980d414bd",
+      "bytes": 1712,
+      "sha256": "830ea92da56ecf380915eb5248c844344c185f7b88a0badea869230e88fefc7a"
+    },
+    {
+      "path": "vnext/test/archive-concurrency.test.ts",
+      "gitBlob": "85d752c34c7371bb1f3710ba3ded4de9b1797441",
+      "bytes": 7783,
+      "sha256": "3b743b79afe8ac685ee4a171365c399f620ac22a731135acdcfac9f29303964d"
+    },
+    {
+      "path": "vnext/test/archive-integration.test.ts",
+      "gitBlob": "da0c4ac89c919265b40ac7dbf162272f4a8080b3",
+      "bytes": 6840,
+      "sha256": "8b5b60feb02c8df2ba929e630c0e2fbe233277a4a18f6ed7fabf60777a1819be"
+    },
+    {
+      "path": "vnext/test/archive-process.test.ts",
+      "gitBlob": "42204760ab9fa8145f5487368b6f1fa655af201e",
+      "bytes": 3997,
+      "sha256": "c11919fa048f363655d8cb3d57eb90dd496a51f03dc7bab1bcda3ff4efd6eba2"
+    },
+    {
+      "path": "vnext/test/archive-security-boundary.test.ts",
+      "gitBlob": "22a1b4601c15a6ab8449ff7c8c6dbe227f6ff790",
+      "bytes": 4456,
+      "sha256": "4e82343526652ec16663e53c5397ed69eb47cacb7114e83aac8e955380a73135"
+    },
+    {
+      "path": "vnext/test/archive.test.ts",
+      "gitBlob": "45d86ef3cbb688228af79b030afafeef98037d4a",
+      "bytes": 13555,
+      "sha256": "8b96a120bcfbe6189ba9ee474e6ae041b35b8f9f6fa54908fb8f4f78952691d0"
+    },
+    {
+      "path": "vnext/test/concurrent.test.ts",
+      "gitBlob": "fb3ba1bf0eff5488f48ed08ac20f8b8bab105648",
+      "bytes": 5280,
+      "sha256": "f91e4dbc7b24a3566f97206926d0ce3552f009caf6adba60ef83e6b77dcc3dad"
+    },
+    {
+      "path": "vnext/test/database.test.ts",
+      "gitBlob": "3f4cf530ddc307f10a824ea41823aa8b9a53716b",
+      "bytes": 8465,
+      "sha256": "b8a20ff559d9ad7ee8c84ad83dedd689a16de47416b21640daa25538b825f968"
+    },
+    {
+      "path": "vnext/test/dispatch.test.ts",
+      "gitBlob": "2c5a90fe212401cb52d503677d6606a95d692b70",
+      "bytes": 12970,
+      "sha256": "12235585b76d8ab444a2ce216738a5466f6575cc18e3e78eceb3cbdee63ba65b"
+    },
+    {
+      "path": "vnext/test/ingress.test.ts",
+      "gitBlob": "4931aefa3f654e858ad9af97df2868d5eb738c0e",
+      "bytes": 4819,
+      "sha256": "85286b77d2d8ebad463d42cab9fb92651031dfa45786c5eb432c1dcf7ac11deb"
+    },
+    {
+      "path": "vnext/test/l0b-archive-policy.test.ts",
+      "gitBlob": "c5a42833a4c627d8056c2714bbcd85e16c6d3a9d",
+      "bytes": 7132,
+      "sha256": "fbafa04797bf5ee4e1f7c47a8d58a55a8248584006de50e109652ffbfd5762a9"
+    },
+    {
+      "path": "vnext/test/l0b-classification.test.ts",
+      "gitBlob": "53328c74557ea4380202ba71a0bf35c35cbad623",
+      "bytes": 13204,
+      "sha256": "38b48cf9508fa2b4a2e2d6418e3ad893334ab13523d580ce5ab5909b84abaa94"
+    },
+    {
+      "path": "vnext/test/l0b-ordering.test.ts",
+      "gitBlob": "d28db5a58fbd812c2f33e2871444b94a0b90e93c",
+      "bytes": 13579,
+      "sha256": "78e56db6c990ba3776cba648513fb09c7c24a33c5e824380b2569272dd6205a2"
+    },
+    {
+      "path": "vnext/test/l1-availability.test.ts",
+      "gitBlob": "dd6109762157efc0ecb982c9ec98c58a955815d8",
+      "bytes": 10651,
+      "sha256": "c0ef57af512816f13625c95c4e409a99d569bb66e257e6d0bff87fdee273c9c6"
+    },
+    {
+      "path": "vnext/test/l1-contention.test.ts",
+      "gitBlob": "da019c6c58da53be3e7a0d6e7fadeeebef024a40",
+      "bytes": 3362,
+      "sha256": "8b38546ea24e6d0fe0fd9f2c18d41d1b5e31a097c8bc3878ab3a0c70e9fa4f84"
+    },
+    {
+      "path": "vnext/test/l2-composition.test.ts",
+      "gitBlob": "7a4c3650eecc390bdf44e4895ebfeab59906cc8b",
+      "bytes": 8241,
+      "sha256": "a85fbc87c743de419ed97273a41f9b0bb74b5098ba1338293b94a0c5289630f4"
+    },
+    {
+      "path": "vnext/test/l2-corrections.test.ts",
+      "gitBlob": "ed8a8d4756e024e785ce798ae4c975711a3eb19b",
+      "bytes": 21677,
+      "sha256": "02b77d0b721cf3d5098ec355ac4dd50d315a2c6758da98cb9ee95c44f0a16d7a"
+    },
+    {
+      "path": "vnext/test/l2-date-parity.test.ts",
+      "gitBlob": "a7bc2718af3564eed05f69a298706980a334f339",
+      "bytes": 1647,
+      "sha256": "cf0df8d1c75816569ea5b1170e7c7ba35c2c533341f4c3026e0c33d67374b29a"
+    },
+    {
+      "path": "vnext/test/l2-deadline.test.ts",
+      "gitBlob": "30e31a3221f87b1c88ccbc642e80be8bcaa9c6d3",
+      "bytes": 8294,
+      "sha256": "793ad2cb9d5fb5d0f0dbc6eacc365a977be441abe3aa38a4a4b086958555e3a4"
+    },
+    {
+      "path": "vnext/test/l2-final-corrections.test.ts",
+      "gitBlob": "f023a499be7b53f74d87d9fcf0df0ab3e8116ba6",
+      "bytes": 17074,
+      "sha256": "635f05d0fefb0e6d7ab64aa06d5770b4da844bbe73a88f5255e08eb797b921ec"
+    },
+    {
+      "path": "vnext/test/l2-interactive.test.ts",
+      "gitBlob": "a9917294d0a8dec1073bf2caed52758fb611ec9d",
+      "bytes": 22458,
+      "sha256": "d8c3807a13ce426d4b83a67f8c372b86888883287bc9c67489f0285bff1de8fc"
+    },
+    {
+      "path": "vnext/test/l2-r0-flows.test.ts",
+      "gitBlob": "ee5c48cce689ebdff9722b58ab8495fc72fde08b",
+      "bytes": 21305,
+      "sha256": "634040e7e72a9b76f5c91db1e6b3c4f719a113f7c1f705708ef4fe954f511840"
+    },
+    {
+      "path": "vnext/test/l2-r0-intent-parity.test.ts",
+      "gitBlob": "ab0092150a68819d33cfac7a6de02f3ae7ab6a1c",
+      "bytes": 2337,
+      "sha256": "1c7d667767d1ec2e1e40f95c964583bca0447d9637c4f3c3d9ef9d8ff53c0e73"
+    },
+    {
+      "path": "vnext/test/l2-review-conditions.test.ts",
+      "gitBlob": "1aa8eeab857217ca8d5290a9cabdcd94830d3716",
+      "bytes": 24282,
+      "sha256": "a7a0f5cabfa80028fa01526bf09bd3fab3f643e2bc50db546335fe0712fd32ac"
+    },
+    {
+      "path": "vnext/test/l2-rm1-copy.test.ts",
+      "gitBlob": "6daa07f8bd73b9d326473b73b7e8bd636a149753",
+      "bytes": 9820,
+      "sha256": "34231c9f8793d79df79b2a9e23f1a550f926bc7147fa51326ce102cef3b94942"
+    },
+    {
+      "path": "vnext/test/l2-rm1-reminders.test.ts",
+      "gitBlob": "42a5d3e47845a4f89eb152d4cfce68acd7abfd26",
+      "bytes": 32769,
+      "sha256": "82b9ce1f1384c0b98c9631dc707af53dd5d752e7c7079fb1f69d12f7be9f0de4"
+    },
+    {
+      "path": "vnext/test/permission.test.ts",
+      "gitBlob": "17d684bc1720b5b0e48f15c6a72882f225f7537e",
+      "bytes": 6717,
+      "sha256": "23ebce53993cc6eddb24788afee5c27a7c00f3a7340c9afe0bd1a898c15f1a89"
+    },
+    {
+      "path": "vnext/test/process.test.ts",
+      "gitBlob": "a45945fc17b5bb87e75131d8dc8f2746b6aae3a0",
+      "bytes": 5126,
+      "sha256": "922ae27018638add0a69c6666c70d80c8b1c3c5dd43bbe65f2d16026ee4280da"
+    },
+    {
+      "path": "vnext/test/progress.test.ts",
+      "gitBlob": "b598684b5ffad3f7752078152c92e7d22ad13f8f",
+      "bytes": 14338,
+      "sha256": "02af60163a797896a1e956090d62b40292c33b0770dba9e558a1dc10e6abbfce"
+    },
+    {
+      "path": "vnext/test/rc1-customer-overlap.test.ts",
+      "gitBlob": "7f241cffe38301316ab8b7e2c1ee16a45ca52ab2",
+      "bytes": 15186,
+      "sha256": "cd1ed0c8db5aa03c6a4bc3b5a755fd7dc29f494c72ad8df2aaaae8ac64912704"
+    },
+    {
+      "path": "vnext/test/rc1-management.test.ts",
+      "gitBlob": "f98ddb5df654f980520834f48bfc52ff8c55e74f",
+      "bytes": 27439,
+      "sha256": "d6b5812253388476ddf6a705a6ef02f00ac18656ce768f1013d5b3ec0292faea"
+    },
+    {
+      "path": "vnext/test/remediation.test.ts",
+      "gitBlob": "f314e8e0feb121d22a3fc1f6b3e07ab6a4662d45",
+      "bytes": 25118,
+      "sha256": "978f39978489621431b8ea3cd40cf056e9a11e769e368f8196e9eb4d336ede38"
+    },
+    {
+      "path": "vnext/test/restore.test.ts",
+      "gitBlob": "b7a0607ec2a96a8266c31b394d4b5de13d5b33d5",
+      "bytes": 4973,
+      "sha256": "4fa7802df22b0c3dc0625c082edf616d90ed19dbe4192b7f7af2385caf848890"
+    },
+    {
+      "path": "vnext/test/review-conditions.test.ts",
+      "gitBlob": "d0a44114aaa49b74a45c2b4db20e13ec239f29f8",
+      "bytes": 12215,
+      "sha256": "1dbfcea1f3983d2372de040efa5a14dbf2cca0e2587dcd82699bde6a18bee726"
+    },
+    {
+      "path": "vnext/test/scheduler.test.ts",
+      "gitBlob": "92b3fe578f42c372d6072569a5225fc607263489",
+      "bytes": 4400,
+      "sha256": "c0a1f66c5f015934fe97a87474f5ea632bedda535550e85732eac365f6569099"
+    },
+    {
+      "path": "vnext/test/se1-services.test.ts",
+      "gitBlob": "51f64f8da7035d22e13fc12f8ea4ef760718a823",
+      "bytes": 22516,
+      "sha256": "70c894c4b833da1ae6c50d3c6979ecf13a3b381827d55c17e4f53b609569cb93"
+    },
+    {
+      "path": "vnext/test/support/archive-capacity-workflow.ts",
+      "gitBlob": "45c782d1ad569ec66efc0a3f8baa132106589ddf",
+      "bytes": 3921,
+      "sha256": "c24b7d870b756d177f3d7c761d3535c676e1039c1140a3f11612d2e825bfd507"
+    },
+    {
+      "path": "vnext/test/support/archive-driver.ts",
+      "gitBlob": "2cec50f061ca5aaa9a3437ec1a2d5b3538799fa7",
+      "bytes": 2338,
+      "sha256": "5fe799c24fba6e161120030119622f19b234d540b81279b880a59943c3d2c247"
+    },
+    {
+      "path": "vnext/test/support/archive-fixture.ts",
+      "gitBlob": "159509173406dbc8e3a9fa8e33476912085c544f",
+      "bytes": 4596,
+      "sha256": "488b884ffd0561556cdb25080003e17de2f2c3a5884ad6a0a2cf3712ed317d8e"
+    },
+    {
+      "path": "vnext/test/support/archive-worker.ts",
+      "gitBlob": "62e72f2ef746195ccf16743eb4a0c4644f4b0bc9",
+      "bytes": 2153,
+      "sha256": "cf0044c29533047bab1ed0ef623629e0bfe1f13579c04cab2dd14697b32193bf"
+    },
+    {
+      "path": "vnext/test/support/cleanup.ts",
+      "gitBlob": "4c9b5afa135f69ec4b9778494905ddad4f6780a7",
+      "bytes": 595,
+      "sha256": "dc44a8096802cb2bc0e7d98908b78884f76355e0e8170454c8615496c6650d81"
+    },
+    {
+      "path": "vnext/test/support/custody.ts",
+      "gitBlob": "dd5bc3cb59a38c283715ea96c02960dda4e35fa2",
+      "bytes": 338,
+      "sha256": "426a9be5dfe03ee0dc6f878aa9685f85735a28f3e260b005a9686e67b96b13c7"
+    },
+    {
+      "path": "vnext/test/support/fake-archive.ts",
+      "gitBlob": "a5dbffdfcb70d98ff5abd7c42db8bfa0c483536b",
+      "bytes": 7428,
+      "sha256": "c49797dfd9b3697b8be7a47bf74aa25f5e11a19ce51fa3aaf5fc51c15fa5b915"
+    },
+    {
+      "path": "vnext/test/support/fake-provider.ts",
+      "gitBlob": "22b138b3963d7f999aac6aa4a34c512a9add849f",
+      "bytes": 4536,
+      "sha256": "46b7e695eb148c990b4087d9a48e70f3a3cf40152f70204042de8462473bd686"
+    },
+    {
+      "path": "vnext/test/support/helpers.ts",
+      "gitBlob": "8850b1a758c8b308cdb7daae90c8fc671675bc06",
+      "bytes": 6826,
+      "sha256": "1d9cad2b7e26dd867b08b97eae0bd64bc4b903646836cd2b8a77b3536f961e82"
+    },
+    {
+      "path": "vnext/test/support/l0b.ts",
+      "gitBlob": "9e81058272cb8a9fdd6f63a4065a5f7d67df40f6",
+      "bytes": 2548,
+      "sha256": "f1a8418587323f20883e33a463a6716c1db22500a219067e538d6b3a5389ff82"
+    },
+    {
+      "path": "vnext/test/support/l1-calendar.ts",
+      "gitBlob": "5dccf7084e23eb2f1240582edeb7bcef39042f3d",
+      "bytes": 1421,
+      "sha256": "31808b81fc48399d46ae3fb45751b0051f9400074193e55e0f0c1cfda6669276"
+    },
+    {
+      "path": "vnext/test/support/postgres-fixture.ts",
+      "gitBlob": "6a0766f19a6edcc43aa01016346e6d3a672e1cc0",
+      "bytes": 10545,
+      "sha256": "49b3ebc223f44dc1ad8800a38eab374e5a2d0bef0bb6a0c3ddbdddce1326dad3"
+    },
+    {
+      "path": "vnext/test/support/process-driver.ts",
+      "gitBlob": "9796b55a5d77b5ab5253a1d48a3fbddd07b26d68",
+      "bytes": 1884,
+      "sha256": "6d3c5e01bcdf1d6ffb8cf31e577562b682bfb99e6c10f54b1f16a778375fdb56"
+    },
+    {
+      "path": "vnext/test/support/rc1-fixture.ts",
+      "gitBlob": "6651ded5ccb8eba820b4badc5867e1a12618c62b",
+      "bytes": 2927,
+      "sha256": "fde1259087af919cf160324a47824d9b04bc315458ff26df5f0d6d45e1aa5fb6"
+    },
+    {
+      "path": "vnext/test/support/scheduler.ts",
+      "gitBlob": "77ee685863602ff4f4a2a64ececdfebada32795a",
+      "bytes": 383,
+      "sha256": "f0b12cfe62829dc36556e58a2f1d11f9dd899ce1c3e828bf2dad947264e75cc5"
+    },
+    {
+      "path": "vnext/test/support/worker-process.ts",
+      "gitBlob": "79108ddf06142c1b84f1b135a0506d63352d5a9d",
+      "bytes": 3022,
+      "sha256": "90bebe728b2c8f6a3bf4fc9cc7f84e0c930417213b681783fca0abc5b806a274"
+    },
+    {
+      "path": "vnext/tsconfig.json",
+      "gitBlob": "50c109184f31d39b7351f2a88882bdf811af9ed9",
+      "bytes": 460,
+      "sha256": "615d1a161e93d572c48d092c4884b8b9ddff309a63634d04dd6ec9120cc82c37"
+    }
+  ]
+}

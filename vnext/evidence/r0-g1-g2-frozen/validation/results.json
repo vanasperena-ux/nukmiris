@@ -1,0 +1,441 @@
+[
+  {
+    "suite": "test",
+    "exit": 1,
+    "counts": {
+      "tests": 991,
+      "pass": 990,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "core.log",
+    "scenarioEvidence": [
+      {
+        "supportUnicodeProperty": {
+          "candidates": 7392,
+          "admissions": 14784,
+          "queuedPerPath": 7003,
+          "mismatches": 0,
+          "actualTriggers": [
+            "INSERT",
+            "DEFERRED_UPDATE"
+          ],
+          "allUnicodeNumericCodePoints": true,
+          "unicode": "17.0",
+          "platform": "linux"
+        }
+      }
+    ]
+  },
+  {
+    "suite": "test:runtime",
+    "exit": 0,
+    "counts": {
+      "tests": 56,
+      "pass": 54,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 2,
+      "todo": 0
+    },
+    "log": "test:runtime.log",
+    "scenarioEvidence": [
+      {
+        "finalFunctional": "PASS",
+        "platform": "linux",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "realHttp": true,
+        "existingBookings": 2,
+        "invalidNameEffects": 0,
+        "directCitaAgendarAll": true,
+        "menuBookingNoRepeat": true,
+        "humanEntryNoSummary": true,
+        "quietQueueRestart": true,
+        "validNameDirectBooking": true,
+        "stableRequestReplay": true,
+        "tenantIsolation": true,
+        "ownerProfileAccessed": false,
+        "nativeWindows": "NOT RUN"
+      },
+      {
+        "interactiveLocal": "PASS",
+        "platform": "linux",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "tcp": true,
+        "restart": true,
+        "coherentBackup": true,
+        "inertRestore": true,
+        "bookings": 2,
+        "realProviders": false,
+        "nativeWindows": "NOT RUN"
+      },
+      {
+        "additiveUpgrade": "PASS",
+        "platform": "linux",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "protectedUnknownPreserved": true,
+        "identityPreserved": true,
+        "coherentBackup": true,
+        "rollbackInert": true,
+        "realProviders": false
+      },
+      {
+        "r0ParityTcp": "PASS",
+        "naturalIntent": "BOOK_CONTEXT_MOVE_CANCEL",
+        "clarification": "DURABLE_OPAQUE_RESTART",
+        "typedDateNavigation": "BOOK_AND_MOVE",
+        "identity": "ORIGINAL_EVENT_EMPLOYEE",
+        "tenantIsolation": "PASS",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "timeZone": "UTC",
+        "nativeWindows": "NOT_EXECUTED",
+        "realProviders": false
+      },
+      {
+        "r0NewCustomer": "PASS",
+        "nameTiming": "AFTER_SLOT",
+        "restart": "IDENTITY_REUSED_NO_RENAME",
+        "nativeWindows": "NOT_EXECUTED"
+      },
+      {
+        "r0Unknown": "HELD_NO_RETRY",
+        "processCrashRestart": "PASS",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "nativeWindows": "NOT_EXECUTED"
+      },
+      {
+        "rc1Tcp": "PASS",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "timezone": "UTC",
+        "nativeWindows": "NOT_EXECUTED",
+        "sameAppointmentEmployeeEvent": true,
+        "provenHistory": 4,
+        "crashRestart": "PASS",
+        "coherentRestore": "INERT",
+        "realProviders": false
+      },
+      {
+        "rc1Unknown": "HELD",
+        "restart": "NO_RETRY",
+        "nativeWindows": "NOT_EXECUTED"
+      },
+      {
+        "rc1CustomerOverlap": "PASS",
+        "newThenKnown": true,
+        "sameCustomer": "NO_EXACT_PARTIAL_OR_BUFFER_OVERLAP",
+        "differentCustomers": "SAME_TIME_DISTINCT_EMPLOYEES",
+        "requestReplay": "ONE_IDENTITY",
+        "restart": "PASS",
+        "tenantIsolation": "PASS",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "nativeWindows": "NOT_EXECUTED",
+        "ownerProfileAccessed": false
+      },
+      {
+        "rm1Tcp": "PASS",
+        "stages": [
+          168,
+          24,
+          22,
+          2
+        ],
+        "delivery": "EXPLICIT_CORRELATED_SIMULATED_RECEIPT",
+        "attendance": "EXACT_ONCE",
+        "restart": "PERSISTENT_NO_DUPLICATE",
+        "backup": "COHERENT_INERT_RESTORE",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "timeZone": "UTC",
+        "nativeWindows": "NOT_EXECUTED",
+        "realProviders": false
+      },
+      {
+        "rm1Unknown": "HELD_NO_RETRY",
+        "processRestart": "PASS",
+        "nativeWindows": "NOT_EXECUTED"
+      },
+      {
+        "platform": "linux",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "tcp": true,
+        "utc": true,
+        "nativeWindows": "NOT RUN",
+        "generatedStatePublished": false
+      },
+      {
+        "N1Upgrade": "PASS",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "platform": "linux",
+        "nativeWindows": "NOT_EXECUTED",
+        "applied": [
+          "011-solo-qualification-creation-only.sql"
+        ],
+        "allCoreTablesPreserved": 52,
+        "functionIdentityOwnerAclPreserved": true,
+        "ddlRollback": "PASS",
+        "repeatUpgrade": "NO_OP",
+        "reapplyMigration": "NO_DATA_CHANGE",
+        "activeBooking": "PRESERVED",
+        "unknownBooking": "PROTECTED",
+        "automaticActivation": false
+      },
+      {
+        "servicesOwner": "PASS",
+        "nativeWindows": "NOT_EXECUTED",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "timezone": "UTC",
+        "bookings": 1,
+        "historySnapshot": "PRESERVED",
+        "restart": "PASS",
+        "coherentRestore": "INERT"
+      }
+    ]
+  },
+  {
+    "suite": "test:r0:runtime",
+    "exit": 0,
+    "counts": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "test:r0:runtime.log",
+    "scenarioEvidence": [
+      {
+        "r0ParityTcp": "PASS",
+        "naturalIntent": "BOOK_CONTEXT_MOVE_CANCEL",
+        "clarification": "DURABLE_OPAQUE_RESTART",
+        "typedDateNavigation": "BOOK_AND_MOVE",
+        "identity": "ORIGINAL_EVENT_EMPLOYEE",
+        "tenantIsolation": "PASS",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "timeZone": "UTC",
+        "nativeWindows": "NOT_EXECUTED",
+        "realProviders": false
+      },
+      {
+        "r0NewCustomer": "PASS",
+        "nameTiming": "AFTER_SLOT",
+        "restart": "IDENTITY_REUSED_NO_RENAME",
+        "nativeWindows": "NOT_EXECUTED"
+      },
+      {
+        "r0Unknown": "HELD_NO_RETRY",
+        "processCrashRestart": "PASS",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "nativeWindows": "NOT_EXECUTED"
+      }
+    ]
+  },
+  {
+    "suite": "test:r0:browser",
+    "exit": 1,
+    "counts": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "test:r0:browser.log",
+    "scenarioEvidence": []
+  },
+  {
+    "suite": "test:final-browser",
+    "exit": 0,
+    "counts": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "test:final-browser.log",
+    "scenarioEvidence": [
+      {
+        "finalBrowser": "PASS",
+        "platform": "linux",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "realBrowser": true,
+        "invalidNameNoBooking": true,
+        "nameClarification": true,
+        "validDirectBooking": true,
+        "twoUpcomingOnCitaAndAgendar": true,
+        "menuNavigationNoRepeat": true,
+        "dateContinuationNoRepeat": true,
+        "humanEntryNoSummary": true,
+        "quietSupport": true,
+        "menuExitRestoresAll": true,
+        "ownerProfileAccessed": false,
+        "ownerCapacityRetestRequired": false,
+        "nativeWindows": "NOT RUN"
+      }
+    ]
+  },
+  {
+    "suite": "test:rc1:browser",
+    "exit": 0,
+    "counts": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "test:rc1:browser.log",
+    "scenarioEvidence": [
+      {
+        "rc1Browser": "PASS",
+        "browser": "Chromium CDP",
+        "soleAppointmentSelection": "EXPLICIT",
+        "move": "DIRECT_SAME_EMPLOYEE",
+        "cancel": "DIRECT",
+        "history": "CREATE_MOVE_CANCEL",
+        "cancelledToggle": "OFF_DEFAULT_GREY_LAST_BOOKED_TIME",
+        "tenantIsolation": "PASS",
+        "mobile": "390px PASS",
+        "nativeWindows": "NOT_EXECUTED"
+      }
+    ]
+  },
+  {
+    "suite": "test:services:browser",
+    "exit": 0,
+    "counts": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "test:services:browser.log",
+    "scenarioEvidence": [
+      {
+        "browser": "Chromium CDP",
+        "ownerForms": "PASS",
+        "serviceSelection": "PASS",
+        "qualifiedEmployee": "Carolina",
+        "booking": "ONE_SERVICE_DIRECT_SELECTION",
+        "appointmentVisibility": "PASS",
+        "tenantIsolation": "PASS",
+        "mobile": "390px PASS",
+        "nativeWindows": "NOT_EXECUTED"
+      }
+    ]
+  },
+  {
+    "suite": "test:rm1:browser",
+    "exit": 0,
+    "counts": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "test:rm1:browser.log",
+    "scenarioEvidence": [
+      {
+        "rm1Browser": "PASS",
+        "copy": "NM068_MENU_AND_INITIAL_OFFER",
+        "controls": "EXPLICIT_PERMISSION_AND_DURABLE_CLOCK",
+        "stages": [
+          168,
+          24,
+          22,
+          2
+        ],
+        "receipt": "EXPLICIT_SIMULATED_DELIVERY",
+        "attendance": "EXACT_FOLLOWUP_BUTTON",
+        "tenantIsolation": "PASS",
+        "mobile": "390px PASS",
+        "nativeWindows": "NOT_EXECUTED",
+        "realProviders": false
+      }
+    ]
+  },
+  {
+    "suite": "test:browser",
+    "exit": 0,
+    "counts": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "test:browser.log",
+    "scenarioEvidence": [
+      {
+        "browser": "Chromium/Edge CDP",
+        "platform": "linux",
+        "knownBooking": "PASS",
+        "newNameAfterSlot": "PASS",
+        "directSelection": "PASS",
+        "calendarBookings": 2,
+        "businessIsolation": "PASS",
+        "loopbackOnly": true,
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "nativeWindows": "NOT RUN"
+      }
+    ]
+  },
+  {
+    "suite": "test:capacity:browser",
+    "exit": 0,
+    "counts": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "test:capacity:browser.log",
+    "scenarioEvidence": [
+      {
+        "capacityBrowser": "PASS",
+        "platform": "linux",
+        "node": "v24.22.3",
+        "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+        "realServerOffer": true,
+        "oldButtonStillClickable": true,
+        "targetAppointments": 2,
+        "employees": 2,
+        "durationMinutes": 60,
+        "bufferMinutes": 15,
+        "staleBookingRejected": true,
+        "c4Attempts": 0,
+        "c4Appointments": 0,
+        "replayAndCrashRestart": true,
+        "freshAlternativeOffsetMinutes": 90,
+        "businessIsolation": true,
+        "screenshots": 4,
+        "ownerBrowserAcceptance": "PENDING",
+        "nativeWindows": "NOT RUN"
+      }
+    ]
+  }
+]
