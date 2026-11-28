@@ -1,6 +1,6 @@
 # NukMiris — Feature & Improvement Register
 
-**Version:** 1.14  
+**Version:** 1.15  
 **Established:** 2026-10-27  
 **Product baseline:** v0.8.1; local vNext L2 owner walkthrough on Windows (tested source `3d8f82bb047e6ed937750b7ce6e81ecd23ab9f42`)  
 **Purpose:** Living backlog for functional features, UX improvements, compliance, reliability, and maintenance. This is a planning source, **not** proof that implementation has been independently tested.
@@ -14,6 +14,8 @@
 - **Feature IDs never change.** New features receive NM-029, NM-030, etc. Preserve audit history and implementation/version evidence.
 
 ## Summary
+
+- **R0 parity audit decision (2026-11-28):** G1 bounded Spanish natural-intent/clarification and G2 typed active-flow date navigation are **authorized for implementation now** in a separate scoped Draft PR, subject to Claude review and owner fresh-profile Windows acceptance. G3 automatic local backups are **explicitly deferred**: R0 accepts verified manual coherent backup and inert restore; future backup automation/retention and cloud recovery are tracked by **NM-070 (R3)**. This is a deliberate parity exception, not proof of automated backup parity.
 
 - **R0 staged legacy-parity gate:** after NM-068 and NM-069 pass owner Windows acceptance and independent review, audit the remaining accepted v0.8.1 behavior against vNext. Codex must verify each gap and propose targeted fixes; **no gap implementation is preauthorized** by this audit entry.
 
@@ -333,10 +335,26 @@ These are the **owner-approved target strings** for R0, not evidence that the ru
 
 **Audit deliverable:** matrix with legacy source/test, vNext source/test, implementation status, safety impact, recommended R0 remedy versus R3 deferral, complexity/risk, and whether owner approval is needed. Preserve original NM IDs. This section is a **future verification checkpoint, not a new implementation feature and not permission to begin it before NM-068/NM-069 acceptance**.
 
+## Owner disposition of v0.8.1 parity audit — 2026-11-28
+
+**Audit evidence:** [Draft PR #29](https://github.com/vanasperena-ux/nukmiris/pull/29), pinned audit report `67ad7b2108e0905f136a39bcd6ec1689457094c4`; tested and previously accepted RM-1 executable `6a25e295a7b05860d0cb8207c0b4c57731af74e7`. Audit-only G1/G2 examples are source-backed; do not misrepresent them as new runtime test results.
+
+**Owner-approved R0 implementation scope — G1 + G2 only:**
+- **G1:** Restore the accepted deterministic v0.8.1 Spanish natural BOOK/RESCHEDULE/CANCEL phrases and conservative negation/contrast, multi-intent clarification, context-aware nonattendance with owned-upcoming lookup, persisted signed/scoped displayed actions, 15-minute expiry, replay and restart safety. Integrate only at allowed idle/menu/completed-result/clarification boundaries. Preserve exact commands, NAME_REQUIRED and active picker precedence, human silence, booking/move/cancel authorization, UNKNOWN custody and later approved RC-1 exact-appointment selection. No AI/LLM, unsolicited date interpretation, automatic cancellation, new provider calls or general unknown-text escalation.
+- **G2:** Restore typed `otra fecha` / `elegir fecha` while actively browsing booking or exact-appointment reschedule only. Use existing date picker, actions and safety logic. Do not change idle/human/reminder behavior, accepted NM-068 Spanish copy or the availability engine.
+- **Execution gate:** a **new scoped Draft PR** based on accepted RM-1 executable, focused fault/concurrency and browser checks, independent Claude review and fresh disposable native Windows owner acceptance. Implementation is authorized for these two gaps only; no automatic merge, schema expansion, R0 closure or production activation. Nonblocking O1–O6 and other legacy findings remain out of scope absent separate approval.
+
+**Explicit owner-approved G3 deferral / R0 parity exception:** The accepted legacy v0.8.1 application automatically generated verified local backups on a 24-hour default cadence and kept up to seven recognized backups. vNext currently has verified **manual coherent backup plus separately inert restore**, but **does not have unattended scheduling or retention**. The owner accepts that difference for **R0 local synthetic** only, so it is **not a prerequisite to R0 closure**. Do not implement a periodic live-writer snapshot scheduler as part of G1/G2 or assert automatic backup parity. Future automated policy and production/cloud backup/retention/restore acceptance are tracked in NM-070 at R3.
+
+| ID | Status | Priority | Area | Feature / requirement | Acceptance criteria and safety boundary | Target release |
+|---|---|---|---|---|---|---|
+| NM-070 | OPEN — DEFERRED BY EXPLICIT OWNER DECISION (2026-11-28); NOT IMPLEMENTED | P0 for controlled production pilot | Automatic backups, retention and recovery | Define and implement an **automatic verified backup schedule and bounded retention policy** for deployed NukMiris, including consistent SQL, archives, outbound custody, permission/reminders, histories and private evidence. Legacy local default was daily with seven retained verified backups, but **the R3 cloud policy is to be designed and approved**, not assumed to reuse local timings/storage. | Specify cadence, retention, retention location and off-host protection, encrypted key/custody handling, cost, alerts, backup failure/corruption/disk-full behavior, non-destructive pruning only after a newer complete verified backup, restore to isolated inert state, recovery point/time objectives, restart/concurrency/UNKNOWN preservation and native test/restore drills. R0 accepts **manual coherent backup + inert restore only**; never treat it as automatic or production-ready. No live backup/cloud provisioning before explicit R3 approval. | R3 |
+
 ## Change log
 
 | Date | Change |
 |---|---|
+| 2026-11-28 | v1.15: owner approved R0 parity audit G1+G2 implementation as a bounded follow-up; explicitly waived automatic local backup scheduling for R0 and registered **NM-070 R3** for production automatic backups, retention, coherent restore and recovery validation. The owner did not authorize immediate R3 implementation or R0 release closure. |
 | 2026-11-16 | v1.14: owner approved staged R0 v0.8.1 parity audit **after** NM-068/NM-069 tests and independent review; Codex to verify and propose gaps, with implementation only after separate owner authorization. No change to current Codex scope or R1–R3 boundaries. |
 | 2026-11-16 | v1.13: owner assigned accepted legacy v0.8.1 reminder/attendance parity to R0 as NM-069 and expressly authorized a **synthetic-only Codex implementation now** alongside NM-068. Four stages 168/24/22/2 h; conditional 22 h delivery proof; no-response does not cancel; no live provider or R3 activation. Roadmap updated in tandem. |
 | 2026-11-16 | v1.12: placed the definitive 13 approved NM-068/CX target strings directly into the master Feature Register; owner's exact CX-008 override remains authoritative. R0, unimplemented. |
