@@ -1,9 +1,9 @@
 # NukMiris — Release Roadmap
 
-**Planning version:** 1.4 (2026-11-16)
+**Planning version:** 1.5 (2026-11-16)
 **Status:** OWNER-APPROVED RELEASE ALLOCATION; **NOT IMPLEMENTATION AUTHORIZATION**
-**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.14
-**Source decisions:** Owner release validations (2026-11-16), including R1 PWA, calendar import, start-time setting NM-067, R0 local reminder parity NM-069, and the post-NM-068/NM-069 legacy-parity acceptance gate. This v1.4 update does not authorize gap implementation or R3 deployment.
+**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.15
+**Source decisions:** Owner release allocations (2026-11-16) and explicit parity-audit disposition (2026-11-28): G1/G2 authorized as bounded R0 corrections, legacy unattended local backup cadence/retention deliberately deferred to NM-070 R3. This v1.5 update does not authorize R3 deployment or R0 release closure.
 
 ## Release governance
 
@@ -28,6 +28,8 @@
 **Acceptance gate:** Owner walks through known/new booking, 0/1/multiple appointments, immediate cancel/reschedule (only before appointment start), employee and customer overlap protection, menu/human support, replayed/stale actions, restart, service buffers, **four reminder stages, response/attendance status, 22-hour delivered-and-unanswered gating, opt-out, no-response preservation, reschedule/cancel suppression and reminder restart**, and no false confirmations. Native Windows test evidence and independent reviews as required.
 
 **Post-NM-068/NM-069 legacy parity gate (owner-approved sequence):** After owner Windows testing and independent review of **both** NM-068 and NM-069, request a separate Codex assessment of the accepted **v0.8.1 vs current vNext** functionality before declaring R0 complete. Cover deterministic conversational Spanish intent handling, the full 30/15/3/365 dynamic search policy, first-time customer name capture/identity reuse, durable inbound/outbound and uncertainty/restart behavior, and local backups/isolated restore. Reconcile any other accepted legacy features against existing NM IDs and SE-1/RC-1 evidence. Codex must produce a source/test-backed `VERIFIED / PARTIAL / MISSING / INTENTIONALLY DEFERRED` matrix and proposed targeted corrections. **Do not start this audit before NM-068/NM-069 acceptance; do not automatically implement gaps**. Owner reviews scope and authorizes any bounded R0 fix PR separately, followed by Claude review and native Windows acceptance. R0 closure and transition to R1 require explicit owner approval. Reference: [Feature Register v1.14](NUKMIRIS_FEATURE_REGISTER.md), section “R0 v0.8.1 parity audit — gated follow-up”.
+
+**R0 parity audit disposition (owner approved, 2026-11-28):** [Draft PR #29](https://github.com/vanasperena-ux/nukmiris/pull/29) identifies G1 missing accepted deterministic Spanish intent/clarification behavior and G2 missing typed `otra fecha` / `elegir fecha` navigation in active booking/MOVE. **Owner authorizes a separate, tightly scoped G1+G2 code correction now** based on RM-1 executable `6a25e295a7b05860d0cb8207c0b4c57731af74e7`, followed by Codex test evidence, Claude independent review and fresh native Windows acceptance. Do not bundle optional audit notes O1–O6 without explicit approval. **G3 disposition:** R0 deliberately accepts manual coherent backups and inert restore, without legacy automatic 24-hour local backup/keep-seven behavior. Unattended local backup scheduling is **not an R0 closure gate**; automated verified backups, safe retention, off-host storage and disaster-recovery policy move to **NM-070 in R3**, subject to separate production design/authorization. This is an explicit parity exception, not proof of automated local backup. Before R0 closure, separately reconcile NM-024/NM-025 and local availability timeout, and record owner release acceptance. No automatic merges or production actions.
 
 ## R1 — Services and installable mobile-first owner PWA
 
@@ -61,7 +63,7 @@
 
 **Outcome:** Real WhatsApp and Google Calendar supported safely in a limited pilot, on approved managed hosting; public informational pilot website available.
 
-**Feature targets (production integration/compliance; not R0 synthetic reminder parity NM-069):** NM-015, NM-017–021, NM-023, NM-026, NM-027, NM-030, NM-034, NM-039, NM-035 (live event mapping), NM-057 (live authorized Calendar contact import), NM-063.
+**Feature targets (production integration/compliance; not R0 synthetic reminder parity NM-069):** NM-015, NM-017–021, NM-023, NM-026, NM-027, NM-030, NM-034, NM-039, NM-035 (live event mapping), NM-057 (live authorized Calendar contact import), NM-063, **NM-070 (automatic backups, retention and recovery)**.
 
 **Dependencies / gates:**
 - Explicit GCP spend/region authorization, approved architecture/security/recovery, safe migration and deployment gates; no production cutover from this plan.
@@ -103,7 +105,7 @@
 ## Cross-release controls
 
 - R0 includes the **owner-authorized synthetic rebuild** of legacy reminders and attendance (NM-069); the R3 live-provider/compliance features remain gated. R1 and R2 may have synthetic prototype adapters even though R3 enables real provider accounts; production integration must not be implied by prototype acceptance.
-- R0 must not be marked complete solely from previous legacy `DONE (reported)` entries or old draft PR tests. Complete NM-068/NM-069 acceptance first, then the separate v0.8.1 parity audit and any owner-authorized R0 gap fixes before R0 release sign-off.
+- R0 must not be marked complete solely from previous legacy `DONE (reported)` entries or old draft PR tests. NM-068/NM-069 are accepted locally; complete owner-authorized G1/G2 parity fixes, independent technical/Windows acceptance and remaining R0 technical dispositions before explicit R0 sign-off. G3 automatic local backup parity is consciously waived for R0 and tracked as NM-070 R3.
 - Owner decisions recorded in Feature Register v1.7 remain binding, including no customer overlaps, owner lead time, reschedule/cancel eligibility cutoff at scheduled start, and employee continuity.
 - Preserve stable NM IDs and log future changes to release targets with rationale; update source register and roadmap together.
 - Every release transition requires owner confirmation; no implementation begins from this planning document alone.
