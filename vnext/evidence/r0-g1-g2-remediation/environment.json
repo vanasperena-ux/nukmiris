@@ -1,0 +1,21 @@
+{
+  "candidate": "8ac4b88c2c93e50b69a5972536f8b0609f77e234",
+  "tree": "5fbff27f37e9c09ae51f845899dc5a85e9464771",
+  "priorCandidate": "58852041ed3b9b88350bd0a9cf126b03751244ab",
+  "frozenEvidence": "4e10448655cd55339edcd97c60a9680febb7b7ca",
+  "os": "Linux x86_64",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "docker": "29.9.2 / 29.9.2",
+  "postgresFixture": {
+    "mode": "full",
+    "node": "v24.22.3",
+    "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+    "image": "postgres@sha256:839fbb5a4942a7758dd93e18b42ea5649807491a0545b5eeeb8f0b8bb11857a5",
+    "network": "container --network none; Unix socket only",
+    "independentReview": "NOT RUN"
+  },
+  "nativeWindows": "PENDING",
+  "providers": "isolated synthetic"
+}

@@ -1,0 +1,28 @@
+
+> nukmiris-wp1-synthetic-core@0.0.0 test:final-browser
+> npm run build && node local/final-browser.mjs /usr/bin/chromium
+
+
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+✖ Final corrections actual browser: name safety, summary trigger matrix and human-support entry (33243.165923ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36254.237557
+
+✖ failing tests:
+
+test at local/final-browser.mjs:9:1
+✖ Final corrections actual browser: name safety, summary trigger matrix and human-support entry (33243.165923ms)
+  Error: final_browser_timeout:document.querySelectorAll('.choices button:not(:disabled)').length===3 Conectado · solo datos sintéticos
+      at until (file:///workspace/work/nukmiris/vnext/local/final-browser.mjs:17:127)
+      at async TestContext.<anonymous> (file:///workspace/work/nukmiris/vnext/local/final-browser.mjs:27:360)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
