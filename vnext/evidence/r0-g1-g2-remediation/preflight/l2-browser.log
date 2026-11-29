@@ -1,0 +1,28 @@
+
+> nukmiris-wp1-synthetic-core@0.0.0 test:browser
+> npm run build && node local/browser-smoke.mjs /usr/bin/chromium
+
+
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+✖ L2 real browser: known/new customer direct booking, calendar and isolated business selector (26790.519581ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29792.805695
+
+✖ failing tests:
+
+test at local/browser-smoke.mjs:10:1
+✖ L2 real browser: known/new customer direct booking, calendar and isolated business selector (26790.519581ms)
+  Error: browser condition timed out: document.querySelectorAll('.choices button:not(:disabled)').length===3 status=Conectado · solo datos sintéticos
+      at until (file:///workspace/work/nukmiris/vnext/local/browser-smoke.mjs:20:127)
+      at async TestContext.<anonymous> (file:///workspace/work/nukmiris/vnext/local/browser-smoke.mjs:28:221)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

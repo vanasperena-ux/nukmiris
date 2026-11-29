@@ -1,0 +1,20 @@
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+✖ Final corrections actual browser: name safety, summary trigger matrix and human-support entry (32508.590825ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35502.398355
+
+✖ failing tests:
+
+test at ../../final-browser-diagnostic.mjs:9:1
+✖ Final corrections actual browser: name safety, summary trigger matrix and human-support entry (32508.590825ms)
+  Error: final_browser_timeout:document.querySelectorAll('.choices button:not(:disabled)').length===3 {"status":"Conectado · solo datos sintéticos","last":"¿Qué hora prefieres para el sábado 28 de noviembre 2026?\n\nSelecciona el horario que prefieres. Para cambiar de día, escribe otra fecha.","choices":["sáb 28 nov 13:30","Elegir otra fecha"],"calendar":["2026-11-28T18:00:00.000Z","2026-11-28T21:00:00.000Z"],"now":"2026-11-28T17:38:42.327Z"}
+      at until (file:///workspace/work/final-browser-diagnostic.mjs:17:127)
+      at async TestContext.<anonymous> (file:///workspace/work/final-browser-diagnostic.mjs:31:360)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
