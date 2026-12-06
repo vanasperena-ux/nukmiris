@@ -12,6 +12,8 @@ async function pick(c,state,expected,index=0){return workflow(c,last(state).choi
 
 test('G1/G2 TCP/UTC natural booking, durable clarification crash/restart, exact MOVE date navigation and cancellation',{timeout:300000},async t=>{
  const {s,running}=await localFixture(t);let c=await httpClient(s,running);
+ const acknowledgement=await workflow(c,'da mi permiso','MANAGE');
+ assert.equal(last(acknowledgement).choices.length,0);
  let state=await workflow(c,'Hola, quiero una cita','OFFER');state=await workflow(c,'otra fecha','DATES');state=await pick(c,state,'OFFER');state=await pick(c,state,'CONFIRMED');assert.equal(state.appointments.length,1);
  const before=state.appointments[0];state=await workflow(c,'Quiero cancelar mi cita y hacer otra','INTENT_CLARIFICATION');
  assert.equal(last(state).text,'¿Qué quieres hacer primero?');assert.deepEqual(last(state).choices.map(x=>x.title),['Agendar una cita','Cancelar mi cita']);const ids=last(state).choices.map(x=>x.id);

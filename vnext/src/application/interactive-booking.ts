@@ -112,6 +112,16 @@ export class InteractiveBooking {
    reset();if(intent==='BOOK')return oracle.open(true);
    return catalog?pick(intent==='RESCHEDULE'?'MOVE':'CANCEL'):oracle.management();
   };
+  // local_claim has already checked the conversation head. Only explicitly
+  // completed informational replies may extend the existing intent boundary.
+  const displayedChoices=(basis['view'] as OracleView|null|undefined)?.choices;
+  const informationalIdle=basis['naturalIntentIdle']===true&&displayedChoices?.length===0;
+  let naturalIntentIdle=false;
+  const acknowledge=(message:string,completed:boolean)=>{
+   const outcome=basis['outcome'];
+   naturalIntentIdle=completed&&(informationalIdle||(outcome!=='INTENT_CLARIFICATION'&&acceptsNaturalIntent(outcome)));
+   return managementView(b,c.revision+1,now,message,[]);
+  };
   const operation=await s.reducer.tx(b,async db=>(await db.query<{plan:ObjectValue}>('SELECT plan FROM core.operation WHERE business_id=$1 AND input_id=$2',[b,inputId])).rows[0]);
   if(operation){book=await s.archive.lookup(`operation/${b}/${inputId}`)??undefined;if(!book)throw Error('operation_custody_missing');if(operation.plan['management']){const m=object(operation.plan['management']);management={mode:m['kind'] as 'MOVE'|'CANCEL',page:0,appointments:[],selected:m['appointment'] as unknown as ManagedAppointment};}}
   else try{
@@ -121,30 +131,32 @@ export class InteractiveBooking {
    else if(s.operator&&c.payload.kind==='TEXT'&&(n==='da mi permiso'||isWithdrawal(c.payload.value))){
     const service=this.ownerReminders(b)!;let response='No recibirás recordatorios de este negocio. Tu cita sigue reservada.';
     if(n==='da mi permiso'){try{await service.grant(inputId,c.subject,'CUSTOMER_REAUTHORIZATION','da mi permiso');response='Tu permiso para recibir recordatorios de este negocio quedó registrado.';}catch{response='No pude registrar tu permiso. No activamos recordatorios; consulta al negocio.';}}
-    view=managementView(b,c.revision+1,now,response,[]);
+    view=acknowledge(response,true);
    }
    else if(s.operator&&await this.reminderResponse(s,c,basis,now,async(result)=>{
     if(result.outcome==='RESCHEDULE'){
-     const target=(await upcomingAppointments(s.reducer,b,c.subject)).find(a=>a.id===result.appointmentId);if(!target||!catalog){view=managementView(b,c.revision+1,now,'Esta confirmación ya no está vigente. Escribe "menu" para volver al menú principal.',[]);return;}
+     const target=(await upcomingAppointments(s.reducer,b,c.subject)).find(a=>a.id===result.appointmentId);if(!target||!catalog){view=acknowledge('Esta confirmación ya no está vigente. Escribe "menu" para volver al menú principal.',true);return;}
      reset();management={mode:'MOVE',page:0,appointments:[target],selected:target};const context=rescheduleContext(s.config,catalog,target);if(!context){view=await held(target,'RC1_EMPLOYEE_INELIGIBLE');return;}
      s={...s,config:context.config};oracle=new AvailabilityOracle(s.config,this.reader(s,now,c.subject,target),()=>now,context.catalog);view=await oracle.open();view.text=`Claro, ${result.customerName}. Vamos a buscar otro horario para tu cita.\n\n`+view.text;
     }else{
      const date=DateTime.fromISO(result.startAt,{setZone:true}).setZone(s.config.timeZone).setLocale('es');
      const message=result.outcome==='CONFIRMED'?`¡Gracias, ${result.customerName}! Tu cita del ${date.toFormat("cccc d 'de' LLLL 'de' yyyy")} a las ${date.toFormat('HH:mm')} está confirmada. ¡Te esperamos!`:result.outcome==='HELD'?'Tu confirmación sigue en verificación. Consulta su estado antes de intentar otro cambio.':result.outcome==='USE_BUTTON'?'Para confirmar una cita, usa el botón del recordatorio correspondiente.':'Esta confirmación ya no está vigente. Escribe "menu" para volver al menú principal.';
-     view=managementView(b,c.revision+1,now,message,[]);
+     view=acknowledge(message,result.outcome==='CONFIRMED'||result.outcome==='EXPIRED');
     }
    })){}
    else if(c.payload.kind==='TEXT'&&['cita','agendar','reservar','horarios'].includes(n)){reset();view=await oracle.open(true);}
    else if(c.payload.kind==='TEXT'&&['reagendar','cancelar'].includes(n))view=catalog?await pick(n==='reagendar'?'MOVE':'CANCEL'):oracle.management();
-   else if(c.payload.kind==='TEXT'&&acceptsNaturalIntent(basis['outcome'])){
+   else if(c.payload.kind==='TEXT'&&(informationalIdle||acceptsNaturalIntent(basis['outcome']))){
     let recognition=recognizeAppointmentIntent(c.payload.value);
-    if(recognition.needsAppointmentContext){
+    if(recognition.needsAppointmentContext||(informationalIdle&&recognition.intent!=='UNKNOWN')){
      let context:{hasUpcomingAppointment:boolean;held:boolean}|undefined;
      try{await this.faults.hit('intent.beforeContextLookup');context=await appointmentIntentContext(s.reducer,b,c.subject);}catch{/* Absence is never inferred from a failed read. */}
      await this.faults.hit('intent.afterContextLookup');
      if(!context||context.held){
       await this.attention(s,'intent-context/'+inputId,'INTENT_CONTEXT_HELD',{reason:context?'APPOINTMENT_PROTECTED':'LOOKUP_FAILED'});
-      reset();view=managementView(b,c.revision+1,now,'No pude consultar tus citas en este momento. Intenta más tarde. Escribe "menu" para volver al menú principal.',[{kind:'human',value:'0',title:'Hablar con alguien'}],'MANAGEMENT_HELD');
+      reset();
+      naturalIntentIdle=!context;
+      view=managementView(b,c.revision+1,now,'No pude consultar tus citas en este momento. Intenta más tarde. Escribe "menu" para volver al menú principal.',context?[{kind:'human',value:'0',title:'Hablar con alguien'}]:[],'MANAGEMENT_HELD');
      }else recognition=recognizeAppointmentIntent(c.payload.value,{hasUpcomingAppointment:context.hasUpcomingAppointment});
     }
     if(!view){
@@ -183,6 +195,7 @@ export class InteractiveBooking {
      else{reset();view=oracle.menu();view.text='Esa opción venció o ya fue utilizada. Elige de nuevo.\n\n'+view.text;}
     }else if(await ensureSelected())view=await oracle.openDateSelection();
    }
+   else if(['APPOINTMENTS','MANAGE','MANAGEMENT_HELD'].includes(String(basis['outcome']))&&displayedChoices?.length&&Date.parse(c.expiresAt)>Date.parse(now))view=previousView();
    else if(!['OFFER','DATES','SERVICES'].includes(String(basis['outcome']))){reset();view=oracle.menu();}
    else if(await ensureSelected()){const parsed=parseAppointmentDate(c.payload.value,{now,timeZone:s.config.timeZone,maxBookingHorizonDays:bookingHorizonDays(s.config)});if(parsed.success){view=await oracle.date(parsed.date!);if(view.choices.length===1&&parsed.fallback?.success)view=await oracle.date(parsed.fallback.date!);}else view={...previousView(),text:explainDate(c.payload.value,parsed,bookingHorizonDays(s.config))};}
    if(mutation&&management?.selected)book=await this.prepareManagement(s,c,mutation,management.selected,view,now,catalog!.revision);
@@ -232,7 +245,7 @@ export class InteractiveBooking {
    if(!silent){const displayed={...view!,choices:view!.choices.map(x=>({id:randomUUID(),title:x.title,action:x.id}))};whatsappMessages(displayed);reply=object(displayed);}
    await reduceInput({businessId:b,inputId,reducer:s.reducer,sealer:s.sealer,archive:s.archive});
   }
-  const saved=await s.archive.ensure(`local-view/${b}/${inputId}`,'LOCAL_VIEW',{businessId:b,inputId},()=>({revision:c.revision+1,replyId:randomUUID(),reply,state:{oracle:oracle.snapshot(),outcome:book?'BOOKING':view!.outcome,view:reply,...(management?{management:object(management)}:{})},...(book?{attemptId:book.body['attemptId']!}:{})}));await this.finish(s,saved);
+  const saved=await s.archive.ensure(`local-view/${b}/${inputId}`,'LOCAL_VIEW',{businessId:b,inputId},()=>({revision:c.revision+1,replyId:randomUUID(),reply,state:{oracle:oracle.snapshot(),outcome:book?'BOOKING':view!.outcome,view:reply,...(naturalIntentIdle?{naturalIntentIdle:true}:{}),...(management?{management:object(management)}:{})},...(book?{attemptId:book.body['attemptId']!}:{})}));await this.finish(s,saved);
  }
  private async prepareManagement(s:LocalScope,c:Claim,kind:'MOVE'|'CANCEL',target:ManagedAppointment,view:OracleView|undefined,now:string,catalogRevision:number):Promise<Seal>{
   const b=s.config.businessId,deadlineLimit=new Date(Math.min(Date.parse(c.expiresAt),Date.parse(target.startAt)-2000)).toISOString();

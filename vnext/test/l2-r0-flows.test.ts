@@ -62,6 +62,10 @@ test('G1 context excludes other customers/tenants, cancelled and past appointmen
 test('G1 lookup failure reports safe assistance instead of pretending no appointment',async t=>{
  let fail=true;const faults:Faults={async hit(point){if(fail&&point==='intent.beforeContextLookup'){fail=false;throw Error('synthetic_lookup_unavailable');}}};
  const s=await rc1Setup(t,faults);await book(s);const state=await s.send('No podré asistir');assert.equal(s.last(state)['outcome'],'MANAGEMENT_HELD');assert.match(text(s.last(state)['text']),/No pude consultar tus citas/);assert.doesNotMatch(text(s.last(state)['text']),/No encontré citas/);assert.equal(await count(s),1);assert.ok((state['diagnostics'] as ObjectValue[]).some(d=>d['code']==='INTENT_CONTEXT_HELD'));
+ assert.equal(s.choices(state).length,0);
+ const retry=await s.send('No podré asistir');
+ assert.equal(s.last(retry)['outcome'],'INTENT_CLARIFICATION');
+ assert.equal(await count(s),1);
 });
 test('G1 UNKNOWN booking holds recognition and context detects protected pending appointment',async t=>{
  const s=await rc1Setup(t),offer=await s.send('cita');s.app.providers.get(s.b)!.failure='BEFORE_APPLY';await s.choose(offer);
@@ -165,6 +169,11 @@ test('G1/G2 preserve exact reminder actions, generic attendance precedence and c
  await book(s,10);let jobs=(await reminders.activity())['jobs'] as ObjectValue[];const request=jobs.find(j=>j['kind']==='confirmation')!;s.f.clock.instant=Date.parse(text(request['dueAt']));await s.tick();
  const state=await s.app.snapshot(s.b,s.subject),message=(state['replies'] as ObjectValue[]).find(r=>object(r['payload'])['jobId']===request['id'])!;const buttons=object(message['payload'])['choices'] as ObjectValue[];
  await s.send(text(buttons[0]!['id']),s.subject,'ACTION');jobs=(await reminders.activity())['jobs'] as ObjectValue[];assert.ok(jobs.every(j=>j['attendance']==='CONFIRMED'));assert.equal(await count(s),1);
+ const picker=await s.send('Necesito cambiar mi cita');
+ assert.equal(s.last(picker)['outcome'],'APPOINTMENTS');
+ const preserved=await s.send('Quiero sacar turno');
+ assert.equal(s.last(preserved)['outcome'],'APPOINTMENTS');
+ assert.deepEqual(s.choices(preserved).map(c=>c['title']),s.choices(picker).map(c=>c['title']));
  await s.send('menu');await s.send('otra fecha');const next=await s.app.snapshot(s.b,s.subject);assert.notEqual(s.last(next)['outcome'],'DATES');assert.equal(await count(s),1);
 });
 
@@ -180,4 +189,45 @@ test('G1 concurrent customers using natural booking preserve per-employee capaci
  await Promise.all([s.app.submit(s.b,s.subject,randomUUID(),{kind:'ACTION',value:text(s.choices(one)[0]!['id'])}),s.app.submit(s.b,otherSubject,randomUUID(),{kind:'ACTION',value:text(s.choices(two)[0]!['id'])})]);
  const worker=new InteractiveBooking(s.scopes);t.after(()=>worker.stop());await Promise.all([s.app.tick(),worker.tick()]);await s.tick();const appointments=await s.f.rows('appointment'),events=await s.f.rows('local_calendar');assert.ok(appointments.length>=1&&appointments.length<=2);assert.equal(events.length,appointments.filter(a=>a['state']==='ACTIVE').length);
  for(let i=0;i<events.length;i++)for(let j=i+1;j<events.length;j++)if(events[i]!['resource_id']===events[j]!['resource_id'])assert.ok(Date.parse(text(events[i]!['end_at']))+Number(events[i]!['buffer_minutes'])*60000<=Date.parse(text(events[j]!['start_at']))||Date.parse(text(events[j]!['end_at']))+Number(events[j]!['buffer_minutes'])*60000<=Date.parse(text(events[i]!['start_at'])));
+});
+
+test('G1 N1 permission acknowledgement and withdrawal reopen natural intent after idle replies',async t=>{
+ const s=await rc1Setup(t);
+ for(const scope of s.scopes)scope.operator=s.f.role('operator');
+ for(const value of ['da mi permiso','no quiero recordatorios']){
+  await s.send('menu');
+  const acknowledgement=await s.send(value);
+  assert.equal(s.last(acknowledgement)['outcome'],'MANAGE');
+  assert.equal(s.choices(acknowledgement).length,0);
+  const next=await s.send('Quiero sacar turno');
+  assert.equal(s.last(next)['outcome'],'OFFER');
+  assert.equal(await count(s),0);
+ }
+ const acknowledgement=await s.send('da mi permiso');
+ assert.equal(s.choices(acknowledgement).length,0);
+ const blocked=await s.send('Quiero sacar turno');
+ assert.notEqual(s.last(blocked)['outcome'],'OFFER');
+ assert.equal(await count(s),0);
+});
+
+test('G1 N1 expiry acknowledgement reopens intent without another operation',async t=>{
+ const s=await rc1Setup(t);
+ for(const scope of s.scopes)scope.operator=s.f.role('operator');
+ const reminders=s.app.ownerReminders(s.b)!;
+ await reminders.configure(randomUUID(),{action:'ENABLE',enabled:true});
+ await reminders.grant(randomUUID(),s.subject,'SYNTHETIC_OWNER_EVIDENCE','Permiso sintético explícito para este negocio.');
+ await book(s,10);
+ const request=((await reminders.activity())['jobs'] as ObjectValue[]).find(j=>j['kind']==='confirmation')!;
+ s.f.clock.instant=Date.parse(text(request['dueAt']));
+ await s.tick();
+ const before=await s.app.snapshot(s.b,s.subject);
+ const reminder=(before['replies'] as ObjectValue[]).map(r=>object(r['payload'])).find(r=>r['jobId']===request['id'])!;
+ const choice=(reminder['choices'] as ObjectValue[])[0]!;
+ s.f.clock.instant=Date.parse(text(request['dueAt']))+25*60*60*1000;
+ const expired=await s.send(text(choice['id']),s.subject,'ACTION');
+ assert.match(text(s.last(expired)['text']),/ya no está vigente/);
+ assert.equal(s.choices(expired).length,0);
+ const next=await s.send('Quiero sacar turno');
+ assert.equal(s.last(next)['outcome'],'OFFER');
+ assert.equal(await count(s),1);
 });
