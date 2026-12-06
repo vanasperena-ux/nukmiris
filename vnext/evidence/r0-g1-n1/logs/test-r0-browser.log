@@ -1,0 +1,19 @@
+
+> nukmiris-wp1-synthetic-core@0.0.0 test:r0:browser
+> npm run build && node local/r0-parity-browser.mjs /usr/bin/chromium
+
+
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"r0ParityBrowser":"PASS","browser":"Chromium CDP","knownAndNew":"DIRECT_NO_EXTRA_CONFIRMATION","clarification":"RELEVANT_ONLY","reschedule":"EXACT_ORIGINAL_EMPLOYEE","typedDateNavigation":"BOOK_AND_MOVE","human":"QUIET_MENU_EXIT","mobile":"390px PASS","tenantSwitch":{"directions":"A_TO_B_AND_B_TO_A","persona":"PASS","rapidSwitch":"LATEST_ONLY","delayedResponses":"SUCCESS_AND_ERROR_DISCARDED","sessionFailure":"CLEARED_AND_BLOCKED","snapshotFailure":"CLEARED_BLOCKED_AND_RECOVERED","transitionRequests":0},"nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation (23570.613461ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26582.532521
