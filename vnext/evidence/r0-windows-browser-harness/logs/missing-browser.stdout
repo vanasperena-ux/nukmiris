@@ -1,0 +1,24 @@
+✖ R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation (6151.603475ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6155.378657
+
+✖ failing tests:
+
+test at local/r0-parity-browser.mjs:8:1
+✖ R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation (6151.603475ms)
+  Error: spawn /tmp/nukmiris-harness-validation.lcrtS3Mj/no such chromium.exe ENOENT
+      at ChildProcess._handle.onexit (node:internal/child_process:316:19)
+      at onErrorNT (node:internal/child_process:554:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'spawn /tmp/nukmiris-harness-validation.lcrtS3Mj/no such chromium.exe',
+    path: '/tmp/nukmiris-harness-validation.lcrtS3Mj/no such chromium.exe',
+    spawnargs: [ '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-background-networking', '--disable-component-update', '--disable-extensions', '--disable-default-apps', '--no-first-run', '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=24069', '--user-data-dir=/tmp/nukmiris-harness-validation.lcrtS3Mj/nukmiris-vnext-l2-AlewdO/browser', 'about:blank' ]
+  }

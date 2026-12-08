@@ -20,13 +20,13 @@ export async function crashCapacity(s){
  }
  throw Error('capacity_crash_exit_not_observed');
 }
-export async function capacityFixture(t,{cliPrepare=false}={}){
+export async function capacityFixture(t,{cliPrepare=false,beforeRemove,afterRemove}={}){
  const parent=await fs.mkdtemp(path.join(os.tmpdir(),'nukmiris-capacity-'));
  const directory=path.join(parent,'Espacios y María','nukmiris-vnext-capacity-test');await fs.mkdir(path.dirname(directory));
  const dbPort=await freeLoopbackPort(),uiPort=await freeLoopbackPort();let s;
  if(cliPrepare){await promisify(execFile)(process.execPath,[fileURLToPath(new URL('./capacity-cli.mjs',import.meta.url)),'prepare','--state-dir',directory,'--db-port',String(dbPort),'--port',String(uiPort)],{windowsHide:true,timeout:660000,maxBuffer:1024*1024});s=await readState(directory);}
  else s=await prepareCapacity(directory,{dbPort,uiPort});
- t.after(async()=>{const current=await readState(directory);await stop(current).catch(()=>{});await destroy(current);await fs.rm(parent,{recursive:true});});
+ t.after(async()=>{try{await beforeRemove?.();}finally{const current=await readState(directory);await stop(current).catch(()=>{});await destroy(current);}await fs.rm(parent,{recursive:true});afterRemove?.();});
  const running=await locked(s,()=>startCapacity(s));return {s,running,parent,directory};
 }
 export async function capacityClient(s,running,businessId='synthetic-a'){

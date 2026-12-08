@@ -1,19 +1,16 @@
 // Actual browser interaction through Chromium/Edge CDP. No external page/provider.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
+import {browserFixture} from './browser-test-fixture.mjs';
 import {promises as fs} from 'node:fs';
-import path from 'node:path';
-import {localFixture} from './test-fixture.mjs';
 import {freeLoopbackPort} from './command-lock.mjs';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 test('R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation',{timeout:240000},async t=>{
- const {s,running,parent}=await localFixture(t),port=await freeLoopbackPort();const executable=process.argv[2]??'chromium';
- const browser=spawn(executable,['--headless=new','--no-sandbox','--disable-gpu','--disable-background-networking','--disable-component-update','--disable-extensions','--disable-default-apps','--no-first-run','--remote-debugging-address=127.0.0.1','--remote-debugging-port='+port,'--user-data-dir='+path.join(parent,'browser'),'about:blank'],{stdio:'ignore',windowsHide:true});
- const closed=new Promise((r,j)=>{browser.once('error',j);browser.once('exit',r);});t.after(async()=>{browser.kill();await Promise.race([closed,wait(3000)]);});
- let target;for(let i=0;i<100;i++){try{target=await(await fetch('http://127.0.0.1:'+port+'/json/new?'+encodeURIComponent(running.url),{method:'PUT'})).json();break;}catch{await wait(50);}}assert.ok(target?.webSocketDebuggerUrl,'browser CDP endpoint');
- const ws=new WebSocket(target.webSocketDebuggerUrl),pending=new Map();await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});let sequence=0;
- ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result);}};t.after(()=>ws.close());
+ const {s,running,launchBrowser,reportPass}=await browserFixture(t),port=await freeLoopbackPort();
+ const browser=launchBrowser(port);
+ let target;for(let i=0;i<100;i++){browser.assertRunning();try{target=await(await fetch('http://127.0.0.1:'+port+'/json/new?'+encodeURIComponent(running.url),{method:'PUT'})).json();break;}catch{await wait(50);}}assert.ok(target?.webSocketDebuggerUrl,'browser CDP endpoint');
+ const ws=browser.openSocket(target.webSocketDebuggerUrl),pending=new Map();await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});let sequence=0;
+ ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result);}};
  const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
  await call('Emulation.setDeviceMetricsOverride',{width:1320,height:930,deviceScaleFactor:1,mobile:false});
  const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error('browser evaluation failed');return r.result?.value;};
@@ -198,5 +195,5 @@ test('R0 G1/G2 browser natural intents, clarification, active date navigation, n
  await probe('release','retry-snapshot');
  await readyFor('synthetic-b','new2-synthetic-b');
  assert.equal(await evaluate("document.querySelectorAll('#calendar .appointment').length"),0);
- console.log(JSON.stringify({r0ParityBrowser:'PASS',browser:'Chromium CDP',knownAndNew:'DIRECT_NO_EXTRA_CONFIRMATION',clarification:'RELEVANT_ONLY',reschedule:'EXACT_ORIGINAL_EMPLOYEE',typedDateNavigation:'BOOK_AND_MOVE',human:'QUIET_MENU_EXIT',mobile:'390px PASS',tenantSwitch:{directions:'A_TO_B_AND_B_TO_A',persona:'PASS',rapidSwitch:'LATEST_ONLY',delayedResponses:'SUCCESS_AND_ERROR_DISCARDED',sessionFailure:'CLEARED_AND_BLOCKED',snapshotFailure:'CLEARED_BLOCKED_AND_RECOVERED',transitionRequests:0},nativeWindows:process.platform==='win32'?'EXECUTED':'NOT_EXECUTED',realProviders:false}));
+ reportPass({r0ParityBrowser:'PASS',browser:'Chromium CDP',knownAndNew:'DIRECT_NO_EXTRA_CONFIRMATION',clarification:'RELEVANT_ONLY',reschedule:'EXACT_ORIGINAL_EMPLOYEE',typedDateNavigation:'BOOK_AND_MOVE',human:'QUIET_MENU_EXIT',mobile:'390px PASS',tenantSwitch:{directions:'A_TO_B_AND_B_TO_A',persona:'PASS',rapidSwitch:'LATEST_ONLY',delayedResponses:'SUCCESS_AND_ERROR_DISCARDED',sessionFailure:'CLEARED_AND_BLOCKED',snapshotFailure:'CLEARED_BLOCKED_AND_RECOVERED',transitionRequests:0},nativeWindows:process.platform==='win32'?'EXECUTED':'NOT_EXECUTED',realProviders:false});
 });
