@@ -1,0 +1,10 @@
+{"rc1Browser":"PASS","browser":"Chromium CDP","soleAppointmentSelection":"EXPLICIT","move":"DIRECT_SAME_EMPLOYEE","cancel":"DIRECT","history":"CREATE_MOVE_CANCEL","cancelledToggle":"OFF_DEFAULT_GREY_LAST_BOOKED_TIME","tenantIsolation":"PASS","mobile":"390px PASS","nativeWindows":"NOT_EXECUTED"}
+✔ RC1 browser direct move/cancel -> owner calendar, grey toggle, detailed history and tenant isolation (13054.163423ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13058.065963

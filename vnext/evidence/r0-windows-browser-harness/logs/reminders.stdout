@@ -1,0 +1,10 @@
+{"rm1Browser":"PASS","copy":"NM068_MENU_AND_INITIAL_OFFER","controls":"EXPLICIT_PERMISSION_AND_DURABLE_CLOCK","stages":[168,24,22,2],"receipt":"EXPLICIT_SIMULATED_DELIVERY","attendance":"EXACT_FOLLOWUP_BUTTON","tenantIsolation":"PASS","mobile":"390px PASS","nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ NM068/NM069 browser: exact copy, synthetic consent, four reminders, receipt, attendance and tenant isolation (18198.427595ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18202.048635
