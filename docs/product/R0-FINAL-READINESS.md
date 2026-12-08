@@ -5,7 +5,7 @@
 
 ## A. Executive summary
 
-The approved local synthetic R0 workflows are functionally complete on the available evidence. The owner exercised booking, exact rescheduling and cancellation, Spanish intent and date navigation, and quiet support in a fresh Windows profile. Published Linux tests cover the broader regression and failure cases. Independent review found no blocking product-source defect. This assessment reproduced a browser teardown failure on Linux. The outstanding Windows browser automation gate remains unverified, and the owner must record the R0 scope dispositions and expressly authorize closure before R1 can begin.
+The approved local synthetic R0 workflows are functionally complete on the available evidence. The owner exercised booking, exact rescheduling and cancellation, Spanish intent and date navigation, and quiet support in a fresh Windows profile. Published Linux tests cover the broader regression and failure cases. Independent review found no blocking product-source defect. This assessment reproduced a browser teardown failure on Linux. The owner approved the NM-024, NM-025 and availability dispositions and authorized a harness-only correction. That correction passed Linux validation. Native Windows Edge execution and explicit owner sign-off remain before closure and R1.
 
 The corrected executable is `d25d970f4ce3b1c3a6abf7975d6c20793145a5c7`, tree `9ca00af1996850b0e8e6f1b2d6e072ae7d7f9837`. PR #30 head `04343ab13afc5007b3b7cc3df898b9ac629f55d6` only adds evidence. The historical Windows guide at the earlier evidence head points to `8ac4b88` and should be treated as historical. Use the corrected SHA for any further acceptance. [Owner Windows record](https://github.com/vanasperena-ux/nukmiris/pull/30#issuecomment-7500708038) · [Claude re-review](https://github.com/vanasperena-ux/nukmiris/pull/30#issuecomment-7466219263) · [Exact executable](https://github.com/vanasperena-ux/nukmiris/commit/d25d970f4ce3b1c3a6abf7975d6c20793145a5c7)
 
@@ -55,19 +55,19 @@ The proposed statuses apply to the **local synthetic behavior** in each row. “
 
 ### NM-024 — structured uncertain recovery status
 
-**Recommend VERIFIED for R0 local operations.** The legacy `booking:reconcile` and `management:reconcile` commands print the structured result. Their `uncertain` branch warns that custody remains protected and may exit zero. The vNext synthetic CLI has no equivalent arbitrary live reconciliation command. Its authenticated snapshot exposes `pendingEffects` and `UNKNOWN_OUTCOME_HELD`, and the local UI surfaces held work. Health is process reachability. Treat legacy `status: uncertain`, or an applicable local held/pending indication, as unresolved regardless of shell exit or HTTP status. Record the scoped incident for review, preserve its protection and require proof before calling it recovered. A diagnostic may persist after an event, so use the current pending state and applicable proof when deciding disposition.
+**Owner disposition: VERIFIED for R0 local operations.** The legacy `booking:reconcile` and `management:reconcile` commands print the structured result. Their `uncertain` branch warns that custody remains protected and may exit zero. The vNext synthetic CLI has no equivalent arbitrary live reconciliation command. Its authenticated snapshot exposes `pendingEffects` and `UNKNOWN_OUTCOME_HELD`, and the local UI surfaces held work. Health is process reachability. Treat legacy `status: uncertain`, or an applicable local held/pending indication, as unresolved regardless of shell exit or HTTP status. Record the scoped incident for review, preserve its protection and require proof before calling it recovered. A diagnostic may persist after an event, so use the current pending state and applicable proof when deciding disposition.
 
 The focused runtime replay checked restart, one original attempt, retained protection, no synthetic write and no retry. The added operational probe observed HTTP 200 while the authenticated snapshot reported one pending effect, `UNKNOWN_OUTCOME_HELD`, zero calendar entries and no confirmation. This is an observability distinction with high consequence if ignored, and no outstanding R0 custody defect was demonstrated. Automated generalized monitoring and real-provider reconciliation remain outside this finding. [R0 runtime source](https://github.com/vanasperena-ux/nukmiris/blob/d25d970f4ce3b1c3a6abf7975d6c20793145a5c7/vnext/local/r0-parity.test.mjs) · [Focused outputs](evidence/r0-final-readiness/)
 
 ### NM-025 — diagnostic script organization
 
-**Recommend VERIFIED for scope, with a minor documentation clarification.** The eleven intended legacy scripts are tracked under `backend/scripts/`, and the package commands and checkpoint docs identify the intended configuration, status, reconciliation, reliability, reminder and backup entrypoints. vNext groups its synthetic CLI, runtime, smoke, capacity and inert-restore tools under `vnext/local/`, with documented commands and isolated runtime fixtures. Some legacy commands can contact real providers, so their documented authorization and environment requirements matter. The restart inspector is read-only and hash-references private values, but the historical copy-to-root instructions can obscure its tracked location. From `backend/`, its tracked entrypoint is `node scripts/inspect-restart.cjs`; use only an authorized disposable copy of the compatible local database.
+**Owner disposition: VERIFIED for scope, with a minor documentation follow-up.** The eleven intended legacy scripts are tracked under `backend/scripts/`, and the package commands and checkpoint docs identify the intended configuration, status, reconciliation, reliability, reminder and backup entrypoints. vNext groups its synthetic CLI, runtime, smoke, capacity and inert-restore tools under `vnext/local/`, with documented commands and isolated runtime fixtures. Some legacy commands can contact real providers, so their documented authorization and environment requirements matter. The restart inspector is read-only and hash-references private values, but the historical copy-to-root instructions can obscure its tracked location. From `backend/`, its tracked entrypoint is `node scripts/inspect-restart.cjs`; use only an authorized disposable copy of the compatible local database.
 
 A targeted scan of both tracked tool directories for key headers and common provider-token or hardcoded-secret patterns found one scripted synthetic redaction value in `platform.test.mjs` and no evidence of embedded live credentials. This is a targeted inspection, not a repository-wide secret attestation. No provider commands were executed. Low discoverability impact and no material operational or safety blocker. Modernize the inspector invocation note when documentation is approved. [Legacy script tree](https://github.com/vanasperena-ux/nukmiris/tree/d25d970f4ce3b1c3a6abf7975d6c20793145a5c7/backend/scripts) · [Restart guide](https://github.com/vanasperena-ux/nukmiris/blob/d25d970f4ce3b1c3a6abf7975d6c20793145a5c7/backend/RESTART_INVESTIGATION.md) · [vNext CLI](https://github.com/vanasperena-ux/nukmiris/blob/d25d970f4ce3b1c3a6abf7975d6c20793145a5c7/vnext/local/cli.mjs)
 
 ### Availability deadline
 
-**Recommend ACCEPT WITH LIMITATION.** The supported synthetic search uses a single **1,000 ms** budget, including reads and slot calculation. The internal optional budget accepts 1–10,000 ms. This is separate from SQL lock timeouts and the legacy live provider’s **15,000 ms per request**, with retries disabled on that provider path. The existing contract uses 30 initial days, 15-day extensions, three target dates and a 365-day default maximum. It aborts on an incomplete, changed, invalid or late read, including after finding one date. A late read can still finish in the background. The search rejects before using its result.
+**Owner disposition: ACCEPT WITH LIMITATION.** The supported synthetic search uses a single **1,000 ms** budget, including reads and slot calculation. The internal optional budget accepts 1–10,000 ms. This is separate from SQL lock timeouts and the legacy live provider’s **15,000 ms per request**, with retries disabled on that provider path. The existing contract uses 30 initial days, 15-day extensions, three target dates and a 365-day default maximum. It aborts on an incomplete, changed, invalid or late read, including after finding one date. A late read can still finish in the background. The search rejects before using its result.
 
 | Probe at corrected SHA | Observed result |
 | --- | --- |
@@ -81,47 +81,13 @@ These are measured Linux synthetic observations, not Windows latency benchmarks 
 
 ### Windows browser automation
 
-**Moderate evidence gap, no demonstrated product failure.** The owner record identifies npm argument forwarding as the cause of the observed `spawn ENOENT` invocation. Passing an existing Edge path directly to Node bypassed npm and reached the R0 scenario PASS marker. That owner process still exited 1. Final Corrections and Reminders exited nonzero with no confirmed PASS. Exact original PowerShell command lines and separate full stdout/stderr were not attached to the public owner record reviewed here, so the forwarded bytes and the later aborts cannot be independently reconstructed. In particular, the latter two runs could have assertion, startup or cleanup failures. They remain incomplete Windows evidence. [Owner record](https://github.com/vanasperena-ux/nukmiris/pull/30#issuecomment-7500708038)
+**Moderate evidence gap. Harness correction passed Linux validation. Native Windows gate remains open.** The December 7 Windows record identified an npm Edge path forwarding failure (`spawn ENOENT`). Direct Node passed the R0 scenario and exited 1. Final Corrections and Reminders had nonzero exits with no confirmed PASS. Full native stdout/stderr were unavailable. [Owner record](https://github.com/vanasperena-ux/nukmiris/pull/30#issuecomment-7500708038)
 
-Source inspection found a shared lifecycle hazard. `localFixture(t)` registers database/worker/profile teardown first. Browser process and CDP callbacks register later. The browser profile is under the fixture root. Node 24's hooks run in registration order in the attached model, so directory removal can run before browser shutdown. On Windows, a still-open Edge profile is a plausible cause of a teardown exception after a scenario PASS. At the exact candidate on Linux, direct Chromium execution reproduced a real teardown failure. Final Corrections printed `finalBrowser:PASS`, then Node reported `ENOTEMPTY` removing `browser/Default`. The Node process lingered with the launched browser still open. After terminating that verified, fixture-owned browser process, Node completed TAP with **0 pass / 1 fail / 0 skip, exit 1**. Direct R0 and Reminders each exited zero. This is a reproduced harness defect. An external launcher that redirects only the browser profile to a separate disposable directory allowed Final Corrections to pass and exit zero, with no repository changes. Windows may encounter the same ordering problem. Its exact exception remains unconfirmed. [Linux Final Corrections failure](evidence/r0-final-readiness/final-browser.log)
+At the accepted product SHA on Linux, Final Corrections printed its scenario marker, then failed with `ENOTEMPTY` removing the still-open Chromium profile. The fixture registered filesystem removal before browser and CDP shutdown. A separate-profile launcher established exit zero without changing the accepted source. The precise Windows cleanup exception remains unconfirmed. [Original Linux failure](evidence/r0-final-readiness/final-browser.log) · [Hook-order model](evidence/r0-final-readiness/windows-hook-model.log)
 
-The Linux model deliberately injects `EBUSY` and reproduces a PASS marker followed by a failed TAP summary and process exit 1. That establishes the mechanism and ordering hazard. The actual Windows root cause remains unconfirmed. The fixture's bounded `browser.kill()` wait also does not prove the browser tree exited before cleanup. [Shared fixture](https://github.com/vanasperena-ux/nukmiris/blob/d25d970f4ce3b1c3a6abf7975d6c20793145a5c7/vnext/local/test-fixture.mjs) · [Hook-order model](evidence/r0-final-readiness/windows-hook-model.log)
+The separately authorized harness candidate `959374dad84cd6adb88c9d829df4dcf8d85fe894` closes page CDP, requests browser shutdown, confirms exit and connection closure before profile deletion, and emits the scenario PASS marker after cleanup. The timed fallback targets only the fixture-owned process. All seven Chromium suites passed with exit zero and no live profile-associated browser processes or disposable profile leftovers. A missing executable and an intentional assertion failure after CDP opened both exited 1, with no PASS marker or leaks. The application and workflow assertions remain the same. [Harness Draft PR](https://github.com/vanasperena-ux/nukmiris/pull/32) · [Linux logs and failure controls](https://github.com/vanasperena-ux/nukmiris/tree/2d6d087c02ee28a0283decad8ec08e13d5f4e7f3/vnext/evidence/r0-windows-browser-harness) · [Native PowerShell instructions](https://github.com/vanasperena-ux/nukmiris/blob/2d6d087c02ee28a0283decad8ec08e13d5f4e7f3/vnext/evidence/r0-windows-browser-harness/WINDOWS.md)
 
-Safe native diagnostic on a fresh Windows clone and disposable fixture at the corrected SHA. This removes npm argument forwarding. Capture and preserve exit, stdout, stderr and TAP test/hook details per run. The selected executor is Linux, so the native workaround still needs an owner run. The Linux counterpart, separate-profile workaround and exit logs are in §D.
-
-```powershell
-git checkout --detach d25d970f4ce3b1c3a6abf7975d6c20793145a5c7
-git rev-parse HEAD
-git status --porcelain
-cd vnext
-node --version
-npm.cmd --version
-docker version
-npm.cmd ci --ignore-scripts
-$edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-if (!(Test-Path -LiteralPath $edge -PathType Leaf)) { throw "Select the installed Edge executable" }
-(Get-Item -LiteralPath $edge).VersionInfo.ProductVersion
-foreach ($suite in 'r0-parity', 'final', 'reminders') {
-  & node ".\local\$suite-browser.mjs" $edge 1> ".\$suite.stdout.log" 2> ".\$suite.stderr.log"
-  $exit = $LASTEXITCODE
-  "$suite exit=$exit"
-}
-```
-
-**Proposed minimal harness diff, for separate approval only.** To address the reproduced lifecycle defect, add a browser-specific pre-teardown callback to the shared fixture and register it before teardown runs. Per affected script, close CDP, stop only the Edge instance launched for that fixture, confirm process exit within a bounded deadline and propagate cleanup failures. Preserve the test assertions and exit semantics. The following illustrates the ordering change. This is a proposal, and no fixture or product file was changed.
-
-```diff
-- t.after(async()=>{ await releaseResources(); await fs.rm(parent, options); });
-+ t.after(async()=>{ try { await beforeRelease?.(); }
-+                    finally { await releaseResources(); } });
-+ // Remove the disposable browser profile after its process has exited.
-+ t.after(async()=>{ await fs.rm(parent, options); });
-- t.after(closeBrowser);
-- t.after(closeCdp);
-+ beforeRelease = async()=>{ closeCdp(); await stopAndConfirmOwnedBrowserExit(); };
-```
-
-If direct execution reports a suite assertion failure, classify that failure from its actual TAP trace before considering the teardown diff. The owner can accept a documented Windows browser automation exception based on native manual/runtime evidence plus clean Linux browsers. Until verified or explicitly excepted, this is an **open evidence gate**, and a PASS marker with nonzero exit stays a failure.
+The owner has chosen native verification rather than an exception. Run the exact harness candidate on native Windows and require both exit zero and passing TAP. The Linux results do not establish Windows Edge or Windows fallback behavior.
 
 ### Other recorded findings
 
@@ -152,14 +118,13 @@ See [commands, environment and fresh logs](evidence/r0-final-readiness/README.md
 ## E. Approved exception and future scope
 
 - G3 is already an **ACCEPTED EXCEPTION**. Manual coherent backup and isolated inert restore are the R0 scope. The approved exception covers the legacy unattended local 24-hour/keep-seven policy. NM-070 remains **DEFERRED to R3** for verified scheduled backups, safe retention/off-host custody and recovery objectives. [Roadmap](RELEASE_ROADMAP.md)
-- Native Edge browser automation is an **unresolved finding**, with a possible owner-approved exception. The failed and unexecuted Windows cases remain classified separately in §D.
+- Native Edge browser automation is an **unresolved evidence gate** with a Linux-validated harness correction. The owner has deferred an exception. The original failed and unexecuted Windows cases remain classified separately in §D.
 - Real WhatsApp and Google Calendar, provider onboarding, cloud, payments/billing and production compliance are outside R0. Synthetic work does not establish readiness for those capabilities. [Roadmap](RELEASE_ROADMAP.md)
 
 ## F. Release decision required
 
-1. Resolve the Windows browser evidence gate with valid native Edge runs at the corrected SHA, or explicitly accept the exception based on the documented native manual/runtime and exact-candidate Linux evidence. If a harness fix is needed, approve it separately after the native trace identifies the fault. A raw log attachment would also make the existing Windows runtime record independently auditable.
-2. Record owner agreement on the proposed register classifications, NM-024's operational rule, NM-025's documentation-only follow-up and the availability timeout limitation. Retain Linux-only core attribution. Seek confirmation of the evidence disposition if applying Claude's conditions via the explicit exception.
-3. Record the owner's explicit R0 release GO and separate authorization to begin R1. Keep the approval tied to the exact tested SHA and the accepted exception list.
+1. Run the [native Edge acceptance commands](https://github.com/vanasperena-ux/nukmiris/blob/2d6d087c02ee28a0283decad8ec08e13d5f4e7f3/vnext/evidence/r0-windows-browser-harness/WINDOWS.md) at the harness candidate. Record stdout, stderr, TAP, exits, and profile/process cleanup for each suite. Retain the already accepted December 7 native runtime and application evidence at the product baseline.
+2. Record the owner's explicit R0 release GO and separate authorization to begin R1 once the native browser evidence is accepted. Keep the approval tied to the product baseline, harness candidate and approved exception list. NM-024, NM-025 and availability dispositions are already owner-approved.
 
 ## G. R1 transition
 
