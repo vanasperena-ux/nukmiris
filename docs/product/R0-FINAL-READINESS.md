@@ -1,11 +1,11 @@
 # NukMiris R0 final readiness assessment
 
 **Assessment date: 2026-12-07 (America/Regina).**
-**Recommendation: CONDITIONAL GO — specified owner decisions or evidence gates remain.**
+**Final recommendation: GO for R0 local synthetic acceptance, based on the owner-reported native results. Record the raw evidence and obtain explicit owner authorization before integration or closure.**
 
 ## A. Executive summary
 
-The approved local synthetic R0 workflows are functionally complete on the available evidence. The owner exercised booking, exact rescheduling and cancellation, Spanish intent and date navigation, and quiet support in a fresh Windows profile. Published Linux tests cover the broader regression and failure cases. Independent review found no blocking product-source defect. This assessment reproduced a browser teardown failure on Linux. The owner approved the NM-024, NM-025 and availability dispositions and authorized a harness-only correction. That correction passed Linux validation. Native Windows Edge execution and explicit owner sign-off remain before closure and R1.
+The approved local synthetic R0 workflows are functionally complete on the available evidence. The owner exercised booking, exact rescheduling and cancellation, Spanish intent and date navigation, and quiet support in a fresh Windows profile. Published Linux tests cover the broader regression and failure cases. Independent review found no blocking product-source defect. This assessment reproduced a browser teardown failure on Linux. The owner approved the NM-024, NM-025 and availability dispositions and authorized a harness-only correction. That correction passed Linux validation. The owner subsequently reported seven successful native Edge runs and empty fixture-owned Edge process checks. Final sign-off awaits owner authorization, with the raw evidence requested for archival verification.
 
 The corrected executable is `d25d970f4ce3b1c3a6abf7975d6c20793145a5c7`, tree `9ca00af1996850b0e8e6f1b2d6e072ae7d7f9837`. PR #30 head `04343ab13afc5007b3b7cc3df898b9ac629f55d6` only adds evidence. The historical Windows guide at the earlier evidence head points to `8ac4b88` and should be treated as historical. Use the corrected SHA for any further acceptance. [Owner Windows record](https://github.com/vanasperena-ux/nukmiris/pull/30#issuecomment-7500708038) · [Claude re-review](https://github.com/vanasperena-ux/nukmiris/pull/30#issuecomment-7466219263) · [Exact executable](https://github.com/vanasperena-ux/nukmiris/commit/d25d970f4ce3b1c3a6abf7975d6c20793145a5c7)
 
@@ -48,7 +48,7 @@ The proposed statuses apply to the **local synthetic behavior** in each row. “
 | OPEN | NM-043 date-error text | VERIFIED locally. Focused assertions distinguish impossible, unrecognized, past and horizon errors with an actionable path. [Core evidence](https://github.com/vanasperena-ux/nukmiris/blob/04343ab13afc5007b3b7cc3df898b9ac629f55d6/vnext/evidence/r0-g1-n1/logs/test.log) |
 | OPEN — owner-requested | NM-068 exact Spanish copy | VERIFIED. 15 focused cases cover the 13 approved CX IDs, including the CX-008 override. Owner verified Windows copy scenarios in RM-1. [Copy matrix](https://github.com/vanasperena-ux/nukmiris/blob/cc144b52347c1e2a5687e12d43c099e5296197d0/docs/product/rm1/CX-MATRIX.md) · [Owner RM-1 evidence](https://github.com/vanasperena-ux/nukmiris/pull/28#issuecomment-7226629344) |
 | OPEN — owner-authorized | NM-069 synthetic reminders and attendance | VERIFIED locally. Four timing stages, correlated delivery and conditional follow-up, permission/STOP, restart and UNKNOWN custody, exact attendance and move. Owner 25/25 RM-1 overall and 2/2 focused runtime at accepted source. [Owner evidence](https://github.com/vanasperena-ux/nukmiris/pull/28#issuecomment-7226629344) |
-| Authorized parity corrections | G1/G2, tenant/persona isolation, name capture | VERIFIED for local functionality. Natural intent and acknowledgement follow-on, typed booking/MOVE date navigation, controlled tenant switch, protected work and accepted name safety. Windows browser automation remains PARTIALLY VERIFIED as a separate gate. [Final Linux evidence](https://github.com/vanasperena-ux/nukmiris/tree/04343ab13afc5007b3b7cc3df898b9ac629f55d6/vnext/evidence/r0-g1-n1) · [Owner Windows record](https://github.com/vanasperena-ux/nukmiris/pull/30#issuecomment-7500708038) |
+| Authorized parity corrections | G1/G2, tenant/persona isolation, name capture | VERIFIED for local functionality. Natural intent and acknowledgement follow-on, typed booking/MOVE date navigation, controlled tenant switch, protected work and accepted name safety. The owner-reported native browser run passed all seven suites on the separate harness candidate. Raw logs await upload. [Final Linux evidence](https://github.com/vanasperena-ux/nukmiris/tree/04343ab13afc5007b3b7cc3df898b9ac629f55d6/vnext/evidence/r0-g1-n1) · [Owner Windows record](https://github.com/vanasperena-ux/nukmiris/pull/30#issuecomment-7500708038) |
 | Approved G3 exception / NM-070 owner-deferred | Manual coherent backup, isolated inert restore, future unattended backup | VERIFIED for manual/inert local workflow through runtime. ACCEPTED EXCEPTION for no unattended local schedule/retention. NM-070 remains DEFERRED to R3. [Roadmap v1.5](RELEASE_ROADMAP.md) · [RM-1 runtime evidence](https://github.com/vanasperena-ux/nukmiris/tree/cc144b52347c1e2a5687e12d43c099e5296197d0/vnext/evidence/rm1) |
 
 ## C. Remaining technical findings and dispositions
@@ -81,13 +81,27 @@ These are measured Linux synthetic observations, not Windows latency benchmarks 
 
 ### Windows browser automation
 
-**Moderate evidence gap. Harness correction passed Linux validation. Native Windows gate remains open.** The December 7 Windows record identified an npm Edge path forwarding failure (`spawn ENOENT`). Direct Node passed the R0 scenario and exited 1. Final Corrections and Reminders had nonzero exits with no confirmed PASS. Full native stdout/stderr were unavailable. [Owner record](https://github.com/vanasperena-ux/nukmiris/pull/30#issuecomment-7500708038)
+**Native acceptance passed as reported by the owner. Raw log verification is pending.** The December 7 Windows record identified an npm Edge path forwarding failure (`spawn ENOENT`). Direct Node passed the R0 scenario and exited 1. Final Corrections and Reminders had nonzero exits with no confirmed PASS. Full native stdout/stderr were unavailable. [Owner record](https://github.com/vanasperena-ux/nukmiris/pull/30#issuecomment-7500708038)
 
 At the accepted product SHA on Linux, Final Corrections printed its scenario marker, then failed with `ENOTEMPTY` removing the still-open Chromium profile. The fixture registered filesystem removal before browser and CDP shutdown. A separate-profile launcher established exit zero without changing the accepted source. The precise Windows cleanup exception remains unconfirmed. [Original Linux failure](evidence/r0-final-readiness/final-browser.log) · [Hook-order model](evidence/r0-final-readiness/windows-hook-model.log)
 
 The separately authorized harness candidate `959374dad84cd6adb88c9d829df4dcf8d85fe894` closes page CDP, requests browser shutdown, confirms exit and connection closure before profile deletion, and emits the scenario PASS marker after cleanup. The timed fallback targets only the fixture-owned process. All seven Chromium suites passed with exit zero and no live profile-associated browser processes or disposable profile leftovers. A missing executable and an intentional assertion failure after CDP opened both exited 1, with no PASS marker or leaks. The application and workflow assertions remain the same. [Harness Draft PR](https://github.com/vanasperena-ux/nukmiris/pull/32) · [Linux logs and failure controls](https://github.com/vanasperena-ux/nukmiris/tree/2d6d087c02ee28a0283decad8ec08e13d5f4e7f3/vnext/evidence/r0-windows-browser-harness) · [Native PowerShell instructions](https://github.com/vanasperena-ux/nukmiris/blob/2d6d087c02ee28a0283decad8ec08e13d5f4e7f3/vnext/evidence/r0-windows-browser-harness/WINDOWS.md)
 
-The owner has chosen native verification rather than an exception. Run the exact harness candidate on native Windows and require both exit zero and passing TAP. The Linux results do not establish Windows Edge or Windows fallback behavior.
+The owner ran harness candidate `959374dad84cd6adb88c9d829df4dcf8d85fe894` in Windows PowerShell with Node 24.21.0, PostgreSQL 17.11, Microsoft Edge and updated Docker Desktop. Exact Edge and Docker versions await the environment log.
+
+| Native suite | Exit | TAP passed | Failed | Skipped | Fixture-owned Edge processes |
+| --- | ---: | ---: | ---: | ---: | --- |
+| R0 Parity | 0 | 1 | 0 | 0 | Empty |
+| Final Corrections | 0 | 1 | 0 | 0 | Empty |
+| Reminders | 0 | 1 | 0 | 0 | Empty |
+| RC-1 | 0 | 1 | 0 | 0 | Empty |
+| Services | 0 | 1 | 0 | 0 | Empty |
+| Browser Smoke | 0 | 1 | 0 | 0 | Empty |
+| Capacity | 0 | 1 | 0 | 0 | Empty |
+
+The fixture removes its own `nukmiris-vnext-l2-*` or `nukmiris-capacity-*` tree after browser and CDP shutdown. Its Edge profile is the `browser` subdirectory of that tree. The PowerShell checklist lists the entire redirected TEMP root, which also receives files from other processes in the run. The owner reports several numbered `Importer_0_4` entries, `node-compile-cache` and `cv_debug.log`. The cache name is consistent with Node compile caching. The producers of the importer entries and debug log are unverified. The reported names and empty process checks give no indication of a retained harness fixture or Edge profile. Treat shared TEMP residue as a nonblocking cleanup limitation for this run, provided the actual listings confirm the fixture-owned trees are absent. No Windows files were inspected or changed. The user-supplied results above are preserved independently of later log review. [Fixture source](https://github.com/vanasperena-ux/nukmiris/blob/959374dad84cd6adb88c9d829df4dcf8d85fe894/vnext/local/test-fixture.mjs) · [Browser lifecycle](https://github.com/vanasperena-ux/nukmiris/blob/959374dad84cd6adb88c9d829df4dcf8d85fe894/vnext/local/browser-test-fixture.mjs)
+
+Archive the Windows run's `logs` folder when uploaded, including `environment.txt`, `exits.txt`, the seven commands, stdout and stderr files, and per-suite leftovers and fixture-process listings. A names-only directory listing showing the immediate parent of the residual entries is enough if the existing logs omit that location. The private Windows TEMP path and the residual file contents are unnecessary for that check.
 
 ### Other recorded findings
 
@@ -118,13 +132,15 @@ See [commands, environment and fresh logs](evidence/r0-final-readiness/README.md
 ## E. Approved exception and future scope
 
 - G3 is already an **ACCEPTED EXCEPTION**. Manual coherent backup and isolated inert restore are the R0 scope. The approved exception covers the legacy unattended local 24-hour/keep-seven policy. NM-070 remains **DEFERRED to R3** for verified scheduled backups, safe retention/off-host custody and recovery objectives. [Roadmap](RELEASE_ROADMAP.md)
-- Native Edge browser automation is an **unresolved evidence gate** with a Linux-validated harness correction. The owner has deferred an exception. The original failed and unexecuted Windows cases remain classified separately in §D.
+- Native Edge completed successfully on the harness candidate as reported by the owner. Shared TEMP residue is a documented cleanup limitation pending listing verification. The prior failed browser runs at the product baseline remain in §D.
 - Real WhatsApp and Google Calendar, provider onboarding, cloud, payments/billing and production compliance are outside R0. Synthetic work does not establish readiness for those capabilities. [Roadmap](RELEASE_ROADMAP.md)
 
 ## F. Release decision required
 
-1. Run the [native Edge acceptance commands](https://github.com/vanasperena-ux/nukmiris/blob/2d6d087c02ee28a0283decad8ec08e13d5f4e7f3/vnext/evidence/r0-windows-browser-harness/WINDOWS.md) at the harness candidate. Record stdout, stderr, TAP, exits, and profile/process cleanup for each suite. Retain the already accepted December 7 native runtime and application evidence at the product baseline.
-2. Record the owner's explicit R0 release GO and separate authorization to begin R1 once the native browser evidence is accepted. Keep the approval tied to the product baseline, harness candidate and approved exception list. NM-024, NM-025 and availability dispositions are already owner-approved.
+1. Archive the owner logs and confirm the candidate, seven exit codes and TAP summaries, and absence of fixture-owned Edge processes and profile trees. The reported results support GO without another development cycle.
+2. Obtain explicit owner authorization before merging or closing R0. Keep the approval tied to the product baseline, harness candidate and accepted scope.
+3. After authorization, verify pull request ancestry and diffs. Integrate the product stack from its leaf into the existing bases in this order: #32 into the #30 branch, #30 into the #28 branch, #28 into the #27 branch, #27 into the #25 branch, then #25 into its accepted foundation branch after confirming that foundation. Preserve merge ancestry and reconcile conflicts against the tested product and harness pins. Review the resulting release diff against `main` in a dedicated integration PR, with a focused smoke check at the integration SHA.
+4. Review the documentation PRs #29 and #31 separately against `main`, preserving their evidence links. Record final integration SHA and release acceptance in the closure record after owner approval. Authorize R1 separately.
 
 ## G. R1 transition
 
