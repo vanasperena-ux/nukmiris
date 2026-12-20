@@ -1,6 +1,6 @@
 # NukMiris — Feature & Improvement Register
 
-**Version:** 1.17  
+**Version:** 1.18  
 **Established:** 2026-10-27  
 **Product baseline:** accepted local synthetic R0 `r0-local-synthetic` at `6fa6d16562f194bfbe67ab7399bb4e51a29934d3`; earlier L2 evidence retained below  
 **Purpose:** Living backlog for functional features, UX improvements, compliance, reliability, and maintenance. This is a planning source, **not** proof that implementation has been independently tested.
@@ -264,7 +264,7 @@ The following clarifications are **OWNER-APPROVED PRODUCT INTENT**, not implemen
 
 | ID | Status | Priority | Area | Feature / requirement | Acceptance criteria / decisions to resolve | Target release |
 |---|---|---|---|---|---|---|---|
-| NM-058 | OPEN — R1 REQUIREMENTS CONFIRMED; NOT IMPLEMENTED | P1 (proposed) | Owner PWA | Spanish-first installable mobile-first owner PWA, optimized desktop, Inicio default, guided setup then settings. | One business/owner; existing account config; installed/browser evidence, no offline/push/paid registration. §2.  R1 |
+| NM-058 | OPEN — R1 REQUIREMENTS CONFIRMED; NOT IMPLEMENTED | P1 (proposed) | Owner PWA | Spanish-first installable mobile-first owner PWA, optimized desktop, Inicio default, guided setup then settings, with Business Profile / Mi negocio. | Business name, timezone, currency and opening hours before booking; optional category/logo/address/Google Maps link/public phone/email/website; separate WhatsApp integration number. Owner edits and validates; capture R1, enhanced customer-facing info NM-014/R2 and live integration R3. One business/owner; existing account config; installed/browser evidence, no offline/push/paid registration. §2.  R1 |
 | NM-059 | OPEN — R1 REQUIREMENTS CONFIRMED; NOT IMPLEMENTED | P1 (proposed) | Owner access and roles | Only Owner/Employee active, fixed permissions; Manager/Receptionist reserved. Email/password recovery and Google sign-in; staff signup and secure join link/code, owner approval. | Employee records independent from accounts; own assigned appointments/contact only; server-side role/tenant control; external identity synthetic proof vs live gate. §3.  R1 (Owner/Employee; other roles future) |
 | NM-060 | OPEN — R1 REQUIREMENTS CONFIRMED; NOT IMPLEMENTED | P1 (proposed) | Employee management | Owner manages staff qualifications, colors, inherited/custom multiple weekly working periods, temporary date overrides, absences and manual closures. | Business hours outer limit, no employee self-edit; independent automated eligibility; deactivation/absence block new and flag existing, no silent cancel/reassign. §5.  R1 |
 | NM-061 | OPEN — R1 REQUIREMENTS CONFIRMED; NOT IMPLEMENTED | P1 (proposed) | Basic customer management | Owner search/create/edit name and optional phone, source, name confirmation, internal notes, duplicate/phone correction review. | Name-only supported; normalize phones, explicit duplicate resolution/no auto merge, old-number consent not transferred; owner-only notes. Owner profile displays reminder consent and audit history; explicit automatic WhatsApp or owner manual record (date/time, source/method, evidence, actor, contact/scope), withdrawal and no automatic consent transfer; independent of automation. Basic history controls NM-062/NM-046. §9.  R1 |
@@ -362,10 +362,13 @@ Owner confirmed eight workshops and final hierarchy: business defaults; per-cust
 
 **Owner-approved follow-up (2026-12-20):** NM-061/NM-062 include an explicit reminder-consent section in the customer profile. Automatic WhatsApp capture and manual owner recording of consent actually provided by the customer, with date/time, method, supporting information, actor and number/scope; preserve withdrawal and prior history. Messaging consent remains independent of business and customer automation, and live compliance remains R3. See R1 requirements §9 and R1-AT-30.
 
+**Owner-approved follow-up (2026-12-20):** NM-058 Business Profile / Mi negocio in guided setup and settings: commercial name, category/logo, physical address, Google Maps link, public telephone, distinct WhatsApp Business integration number, email, website, timezone, currency, and operating hours (NM-060). Required vs optional rules and tenant-safe configuration in R1 requirements §2 and R1-AT-31; expanded customer-facing info stays NM-014/R2. No live provider activation.
+
 ## Change log
 
 | Date | Change |
 |---|---|
+| 2026-12-20 | v1.18: owner approved NM-058 Business Profile fields and setup/settings management; customer-facing information expansion remains R2. |
 | 2026-12-20 | v1.17: owner approved explicit customer-profile reminder consent recording and history (NM-061/062); synthetic R1 acceptance, production compliance R3. |
 | 2026-12-20 | v1.16: accepted R0 baseline; R1 workshop consolidation, 13 original targets plus NM-046/062 partial scope, fixed intervals only, two active roles and customer overrides without emergency pause. No implementation authorization. |
 | 2026-11-28 | v1.15: owner approved R0 parity audit G1+G2 implementation as a bounded follow-up; explicitly waived automatic local backup scheduling for R0 and registered **NM-070 R3** for production automatic backups, retention, coherent restore and recovery validation. The owner did not authorize immediate R3 implementation or R0 release closure. |
