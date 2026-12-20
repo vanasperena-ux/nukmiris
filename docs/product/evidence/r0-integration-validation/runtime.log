@@ -1,0 +1,112 @@
+
+> nukmiris-wp1-synthetic-core@0.0.0 test:runtime
+> npm run build && node --test --test-concurrency=1 local/platform.test.mjs local/command-lock.test.mjs local/runtime.test.mjs local/interactive.test.mjs local/final-functional.test.mjs local/services.test.mjs local/services-n1.test.mjs local/rc1.test.mjs local/reminders.test.mjs local/r0-parity.test.mjs
+
+
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+
+✔ W3 a live command remains exclusive; contender cannot alter metadata or execute (23.168299ms)
+✔ W3 a crashed real CLI child leaves diagnostic metadata and a new command recovers without PID killing (101.598423ms)
+✔ W3 reboot/PID reuse residue cannot brick commands; concurrent recovery has at most one owner (27.455993ms)
+✔ W3 legacy/corrupt lock is preserved with a recovery command; explicit instance confirmation is required (9.458651ms)
+✔ W9 Windows-shaped flush rejects the former read-only handle; metadata flushes its writable creator (8.377918ms)
+✔ W9 write failure preserves prior metadata, cleans only its temporary file and propagates failure (2.994092ms)
+✔ W9 sync failure preserves prior metadata, cleans only its temporary file and propagates failure (2.827892ms)
+✔ W9 close failure preserves prior metadata, cleans only its temporary file and propagates failure (6.112883ms)
+✔ W9 rename failure preserves prior metadata, cleans only its temporary file and propagates failure (4.621611ms)
+✔ W9 exclusive-create collision never removes a pre-existing temporary file (2.884548ms)
+﹣ W9 native Windows rejects read-only fsync and publishes through a writable exclusive handle (0.183557ms) # SKIP
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"finalFunctional":"PASS","platform":"linux","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","realHttp":true,"existingBookings":2,"invalidNameEffects":0,"directCitaAgendarAll":true,"menuBookingNoRepeat":true,"humanEntryNoSummary":true,"quietQueueRestart":true,"validNameDirectBooking":true,"stableRequestReplay":true,"tenantIsolation":true,"ownerProfileAccessed":false,"nativeWindows":"NOT RUN"}
+✔ Final three corrections through authenticated TCP HTTP: safe names, explicit summaries, durable quiet human mode (20288.279994ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"interactiveLocal":"PASS","platform":"linux","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","tcp":true,"restart":true,"coherentBackup":true,"inertRestore":true,"bookings":2,"realProviders":false,"nativeWindows":"NOT RUN"}
+✔ L2 TCP/browser HTTP: real indexed archive, known/new booking, tenant auth, crash/restart and coherent inert restore (18717.305431ms)
+✔ W8 low ports and confirmed guard relocation from EACCES preserve live-command exclusion (9.937361ms)
+✔ W8 Docker Windows bind-forbidden diagnostics identify the reserved port without daemon advice (1.045255ms)
+✔ L2 published demo:book/start/stop CLI works with spaces/Unicode and reuses the original profile (10683.56779ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+✔ NM-035/040 authenticated details and fourth persona are scoped; no invented phone (8707.799157ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"additiveUpgrade":"PASS","platform":"linux","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","protectedUnknownPreserved":true,"identityPreserved":true,"coherentBackup":true,"rollbackInert":true,"realProviders":false}
+✔ Additive existing-profile upgrade preserves UNKNOWN identities, history, custody and coherent inert rollback backup (18971.56566ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+✔ PR16 C1/C2 HTTP: conversational names cannot book and Unicode support messages remain queued (12911.074753ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+✔ PR16 C2 already008 profile upgrades only009 and preserves protected rows (10186.372288ms)
+✔ W1 numeric SID uses wildcard prefix; icacls and SID-normalized ACL are read back; every native process hidden (1.949237ms)
+✔ W1 refuses a successful grant with invalid ACL: extra ACE (0.737992ms)
+✔ W1 refuses a successful grant with invalid ACL: wrong SID (0.362767ms)
+✔ W1 refuses a successful grant with invalid ACL: inherited root (0.363127ms)
+✔ W1 refuses a successful grant with invalid ACL: unprotected root (0.37816ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+✔ W1 failed protection/pull removes only the empty root it created and permits a fresh retry (19.015347ms)
+✔ W2 explicit digest pull has a ten-minute budget and rejects a different reported image (0.569928ms)
+✔ W2 actionable sanitized Docker error: port (0.994388ms)
+✔ W2 actionable sanitized Docker error: desktop (0.470729ms)
+✔ W2 actionable sanitized Docker error: timeout (0.377148ms)
+✔ W2 actionable sanitized Docker error: missing binary (0.409427ms)
+✔ W5 Docker endpoint selection and child creation force hidden windows (0.32488ms)
+﹣ W1 native Windows directory, child file and persisted state privacy (0.051428ms) # Native Windows ACL execution unavailable on this host
+✔ W1 Azure AD numeric SID is supported without account-name resolution (0.452742ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"r0ParityTcp":"PASS","naturalIntent":"BOOK_CONTEXT_MOVE_CANCEL","clarification":"DURABLE_OPAQUE_RESTART","typedDateNavigation":"BOOK_AND_MOVE","identity":"ORIGINAL_EVENT_EMPLOYEE","tenantIsolation":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timeZone":"UTC","nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ G1/G2 TCP/UTC natural booking, durable clarification crash/restart, exact MOVE date navigation and cancellation (13661.26865ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"r0NewCustomer":"PASS","nameTiming":"AFTER_SLOT","restart":"IDENTITY_REUSED_NO_RENAME","nativeWindows":"NOT_EXECUTED"}
+✔ G1 TCP new customer gives name after slot; known identity reused after process restart (12317.775876ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"r0Unknown":"HELD_NO_RETRY","processCrashRestart":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT_EXECUTED"}
+✔ G1/G2 TCP UNKNOWN protects original identity across natural requests, navigation and actual process death (12045.233532ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"rc1Tcp":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timezone":"UTC","nativeWindows":"NOT_EXECUTED","sameAppointmentEmployeeEvent":true,"provenHistory":4,"crashRestart":"PASS","coherentRestore":"INERT","realProviders":false}
+✔ RC1 portable TCP: known/new customers, direct move/cancel, exact history, tenant/auth, process crash and inert coherent restore (24380.378958ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"rc1Unknown":"HELD","restart":"NO_RETRY","nativeWindows":"NOT_EXECUTED"}
+✔ RC1 TCP uncertain move before fake effect remains protected across process crash; no retry, false success or original-slot release (10707.533289ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"rc1CustomerOverlap":"PASS","newThenKnown":true,"sameCustomer":"NO_EXACT_PARTIAL_OR_BUFFER_OVERLAP","differentCustomers":"SAME_TIME_DISTINCT_EMPLOYEES","requestReplay":"ONE_IDENTITY","restart":"PASS","tenantIsolation":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT_EXECUTED","ownerProfileAccessed":false}
+✔ RC1 customer overlap TCP regression: new customer books, second offer filters own ranges, other customer keeps capacity, restart stays isolated (12935.319753ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"rm1Tcp":"PASS","stages":[168,24,22,2],"delivery":"EXPLICIT_CORRELATED_SIMULATED_RECEIPT","attendance":"EXACT_ONCE","restart":"PERSISTENT_NO_DUPLICATE","backup":"COHERENT_INERT_RESTORE","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timeZone":"UTC","nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ NM069 TCP/UTC complete four-stage reminder, attendance, owner authorization, crash/restart, coherent backup and inert restore (22438.638803ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"rm1Unknown":"HELD_NO_RETRY","processRestart":"PASS","nativeWindows":"NOT_EXECUTED"}
+✔ NM069 TCP fake send failure remains UNKNOWN through actual process crash/restart without blind resubmit (10885.572002ms)
+✔ W8 high service ports are rejected before database or worker access (1.884329ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+▶ Windows-targeted local runtime over isolated TCP PostgreSQL17.11 (host execution recorded)
+  ✔ fresh isolated resources use loopback only, SCRAM, UTC and inert businesses (39.512767ms)
+  ✔ E1 every runtime connection overrides a Mexico City role default with UTC (20.890981ms)
+  ✔ W4 loopback connections ignore inherited PGSSLMODE require/verify-full (34.231095ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+  ✔ path/identity checks and occupied DB port fail without fallback or touching the existing fixture (5656.284744ms)
+  ✔ portable child startup, cooperative stop and owned-handle crash need no POSIX signals (532.58552ms)
+  ✔ start/health/authenticated stop/crash/restart keep the original DB and refuse an occupied service port (1657.956433ms)
+  ✔ real indexed-custody/core booking smoke and C1 work over TCP without mutating persistent demo data (1339.39576ms)
+  ✔ private backup restores to a separate inert database; corruption fails closed (1355.500183ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+  ✔ reset requires exact identity, retains backup and creates fresh isolated IDs (9028.476293ms)
+{"platform":"linux","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","tcp":true,"utc":true,"nativeWindows":"NOT RUN","generatedStatePublished":false}
+✔ Windows-targeted local runtime over isolated TCP PostgreSQL17.11 (host execution recorded) (27668.995098ms)
+✔ published CLI prepare/start/smoke/backup/stop/reset commands execute with spaces and Unicode paths (19300.451491ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"N1Upgrade":"PASS","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","platform":"linux","nativeWindows":"NOT_EXECUTED","applied":["011-solo-qualification-creation-only.sql"],"allCoreTablesPreserved":52,"functionIdentityOwnerAclPreserved":true,"ddlRollback":"PASS","repeatUpgrade":"NO_OP","reapplyMigration":"NO_DATA_CHANGE","activeBooking":"PRESERVED","unknownBooking":"PROTECTED","automaticActivation":false}
+✔ N1 original010 profile upgrades through CLI once; rollback, all rows, ACLs, ACTIVE and UNKNOWN identities preserved (11223.644182ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"servicesOwner":"PASS","nativeWindows":"NOT_EXECUTED","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timezone":"UTC","bookings":1,"historySnapshot":"PRESERVED","restart":"PASS","coherentRestore":"INERT"}
+✔ SE1 TCP owner authorization, service/employee forms API, booking, crash/restart and coherent inert restore (20871.676384ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 300393.472153

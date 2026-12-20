@@ -1,0 +1,20 @@
+
+> nukmiris-wp1-synthetic-core@0.0.0 demo:smoke
+> npm run build && node local/cli.mjs smoke --state-dir /workspace/work/r0-smoke.QRoI2zx0/nukmiris-vnext-r0-integration
+
+
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+
+{
+  "result": "PASS",
+  "tcp": true,
+  "timezone": "UTC",
+  "postgres": "17.11 (Debian 17.11-1.pgdg12+2)",
+  "c1Supersession": true,
+  "activeBookings": 1,
+  "supersededNeverEntered": 1,
+  "fakeProviderCalls": 2,
+  "persistentDemoDatabaseMutated": false,
+  "nativeWindows": "NOT RUN"
+}

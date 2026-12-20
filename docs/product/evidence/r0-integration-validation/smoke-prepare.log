@@ -1,0 +1,19 @@
+
+> nukmiris-wp1-synthetic-core@0.0.0 demo:prepare
+> npm run build && node local/cli.mjs prepare --state-dir /workspace/work/r0-smoke.QRoI2zx0/nukmiris-vnext-r0-integration --db-port 0
+
+
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{
+  "prepared": true,
+  "instance": "7023c8cbc81c456c8555f0701c5b3024",
+  "database": "nukmiris_vnext_7023c8cbc81c456c8555f0701c5b3024",
+  "host": "127.0.0.1",
+  "port": 23726,
+  "mode": "SYNTHETIC_INERT",
+  "timezone": "UTC",
+  "postgres": "17.11 (Debian 17.11-1.pgdg12+2)"
+}
