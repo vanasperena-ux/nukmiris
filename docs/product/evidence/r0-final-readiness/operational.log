@@ -1,0 +1,15 @@
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"httpHealth":200,"pendingEffects":1,"diagnostic":"UNKNOWN_OUTCOME_HELD","appointmentConfirmation":false,"calendarEntries":0}
+✔ NM-024: HTTP health does not resolve a protected booking (7165.849573ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"heldAfterMs":1147,"operations":0,"replies":0}
+{"sameInputRecovered":true,"reply":"OFFER","calendarEntries":0}
+✔ O3: timed-out availability leaves the original input recoverable (7090.50537ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14374.676369

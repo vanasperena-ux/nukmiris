@@ -1,0 +1,28 @@
+SCENARIO:PASS
+fixture cleanup: browser still open
+✖ Node test hook-order model (injected cleanup failure, no Edge) (1.565844ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6.166865
+
+✖ failing tests:
+
+test at ../../closure/windows-hook-model.mjs:4:1
+✖ Node test hook-order model (injected cleanup failure, no Edge) (1.565844ms)
+  Error: synthetic locked browser profile
+      at TestContext.<anonymous> (file:///workspace/work/closure/windows-hook-model.mjs:7:42)
+      at TestHook.runInAsyncScope (node:async_hooks:227:14)
+      at TestHook.run (node:internal/test_runner/test:1402:25)
+      at TestHook.run (node:internal/test_runner/test:1757:18)
+      at TestHook.run (node:internal/util:581:20)
+      at Test.runHook (node:internal/test_runner/test:1289:20)
+      at after (node:internal/test_runner/test:1342:20)
+      at Test.run (node:internal/test_runner/test:1428:13)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'EBUSY'
+  }

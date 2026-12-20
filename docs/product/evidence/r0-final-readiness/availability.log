@@ -1,0 +1,7 @@
+{"name":"normal","elapsedMs":44.05,"reads":1,"dates":["2030-01-01","2030-01-02","2030-01-03"],"firstDays":30,"extensionDays":[],"lastDays":30}
+{"name":"extension","elapsedMs":18.82,"reads":2,"dates":["2030-02-05","2030-02-06","2030-02-07"],"firstDays":30,"extensionDays":[],"lastDays":45}
+{"name":"365-day empty","elapsedMs":3.67,"reads":24,"dates":[],"firstDays":30,"extensionDays":[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15],"lastDays":365}
+{"name":"late extension rejects partial result","budgetMs":1000,"elapsedMs":1000.68,"reason":"READ_DEADLINE"}
+{"name":"retry after reader recovers","elapsedMs":27.72,"reads":2,"dates":["2030-01-30","2030-01-31","2030-02-01"],"firstDays":30,"extensionDays":[],"lastDays":45}
+{"name":"late extension rejects partial result","budgetMs":120,"elapsedMs":119.47,"reason":"READ_DEADLINE"}
+{"name":"retry after reader recovers","elapsedMs":15.61,"reads":2,"dates":["2030-01-30","2030-01-31","2030-02-01"],"firstDays":30,"extensionDays":[],"lastDays":45}
