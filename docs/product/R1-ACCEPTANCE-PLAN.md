@@ -1,6 +1,6 @@
 # NukMiris R1 — Acceptance test plan
 
-**Version:** 1.1 • 2026-12-20 • Planning only; no tests run and no implementation authorized.  
+**Version:** 1.2 • 2026-12-20 • Planning only; no tests run and no implementation authorized.  
 Traceability: [R1 functional requirements](R1-FUNCTIONAL-REQUIREMENTS.md). Baseline `r0-local-synthetic` / `6fa6d16562f194bfbe67ab7399bb4e51a29934d3`. All provider, message, calendar and external identity tests synthetic until explicitly authorized separate live gate. Codex to refine into automated test IDs/fixtures and native walkthrough scripts; don't silently drop scenarios. Independent Claude review and owner approval required.
 
 | ID | Feature(s) | Scenario and expected outcome |
@@ -36,6 +36,8 @@ Traceability: [R1 functional requirements](R1-FUNCTIONAL-REQUIREMENTS.md). Basel
 | R1-AT-29 | all | End-to-end owner walkthrough on supported smartphone-installed PWA and desktop, known/new WhatsApp synthetic booking, employee role access, manual operations, automation exceptions, import and affected appointment review. Document actual device/browser/install evidence and any no-live-provider limitations. |
 
 | R1-AT-30 | 061, 062, 046, 069 | Customer profile shows not obtained/authorized/withdrawn consent and auditable history independent of automation. Record through synthetic R0 WhatsApp consent and owner manual in-person explicit consent; evidence/source, date/time, scope, contact and actor retained. Reject unauthorized employee capture, invalid/incomplete record and implicit consent from booking/import. Withdrawal via owner or customer opt-out suppresses reminders regardless of settings; no permission transfer across number change or silent regrant; valid explicit re-consent logged. Test consent ON + reminder OFF and consent missing/withdrawn + reminder ON both suppress; eligible consent ON + reminder ON can send only under R0 timing/eligibility rules. No live provider compliance claim. |
+
+| R1-AT-31 | 058, 060 | Owner opens Business Profile in guided setup and later Configuración → Mi negocio on mobile/desktop; saves required commercial name/timezone/currency (MXN default), optional category/logo/address/Google Maps link/public phone/email/website and separate WhatsApp Business integration number. Opening hours required before automated booking and shared with availability rules; no duplicate schedule configuration. Test optional blank fields, invalid formats, persisted edits after restart, tenant isolation and denied employee writes, no mutation of existing booked terms/times, and no sender activation or live Maps/provider call. Existing business-name customer copy preserved; enhanced location/contact/welcome behavior deferred to R2. |
 
 ## Required release evidence
 - Codex plans fixtures before coding; test negative cases via backend/API, not UI affordances alone. Tests above are requirements-level, not results.
