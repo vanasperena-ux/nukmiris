@@ -1,9 +1,9 @@
 # NukMiris — Release Roadmap
 
-**Planning version:** 1.5 (2026-11-28)
+**Planning version:** 1.6 (2026-12-20)
 **Status:** OWNER-APPROVED RELEASE ALLOCATION; **NOT IMPLEMENTATION AUTHORIZATION**
-**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.15
-**Source decisions:** Owner release allocations (2026-11-16) and explicit parity-audit disposition (2026-11-28): G1/G2 authorized as bounded R0 corrections, legacy unattended local backup cadence/retention deliberately deferred to NM-070 R3. This v1.5 update does not authorize R3 deployment or R0 release closure.
+**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.16
+**Source decisions:** Owner allocations 2026-11-16, parity audit 2026-11-28, R0 closure and eight R1 owner workshops plus final override hierarchy 2026-12-20. Requirements planning only; no R1 implementation, live providers or deployment authorized.
 
 ## Release governance
 
@@ -15,7 +15,7 @@
 
 ## R0 — Complete and accept vNext core booking and legacy reminder parity
 
-**Release baseline.** The owner approved the local synthetic R0 scope and authorized closure after validation of the integrated source. The `r0-local-synthetic` tag identifies the released baseline on publication. NM-068 and NM-069 are implemented for that scope. G1/G2 and the N1 correction have owner acceptance, including the seven native Edge suites at the pinned harness candidate. NM-024 and NM-025 are verified locally. The one-second availability deadline and general TEMP residue are accepted limitations. G3 accepts manual coherent backup and inert restore, with unattended retention deferred as NM-070 in R3. N2/N3 retain their nonblocking dispositions. R1 begins only under separate authorization. [Readiness assessment](R0-FINAL-READINESS.md) · [Owner authorization](https://github.com/vanasperena-ux/nukmiris/issues/7#issuecomment-7891003631)
+**Release baseline.** The owner approved the local synthetic R0 scope and authorized closure after validation of the integrated source. The accepted `r0-local-synthetic` tag identifies commit `6fa6d16562f194bfbe67ab7399bb4e51a29934d3`. NM-068 and NM-069 are implemented for that scope. G1/G2 and the N1 correction have owner acceptance, including the seven native Edge suites at the pinned harness candidate. NM-024 and NM-025 are verified locally. The one-second availability deadline and general TEMP residue are accepted limitations. G3 accepts manual coherent backup and inert restore, with unattended retention deferred as NM-070 in R3. N2/N3 retain their nonblocking dispositions. R1 begins only under separate authorization. [Readiness assessment](R0-FINAL-READINESS.md) · [Owner authorization](https://github.com/vanasperena-ux/nukmiris/issues/7#issuecomment-7891003631)
 
 **Outcome:** Locally accepted (Windows, synthetic providers) booking, rescheduling/cancellation, correct customer-facing conversation flow, **four-stage local synthetic reminders with attendance response**, and bounded recovery and safety.
 
@@ -35,31 +35,30 @@
 
 ## R1 — Services and installable mobile-first owner PWA
 
-**Outcome:** Owners can perform daily operations primarily on smartphones. Responsive web app also usable on desktop; supported phones can install it as a Progressive Web App. Offline and push features are not automatically part of R1.
+**Outcome:** Owner configures and runs daily operations on smartphones and optimized desktop, installable PWA; Spanish-first translation-ready. One business per owner, existing account setup, no offline/push or paid registration.
 
-**Feature targets:** NM-016, NM-022, NM-028, NM-035 (owner appointment detail), NM-047, NM-055, NM-056, NM-057 (synthetic import), NM-058, NM-059, NM-060, NM-061, NM-067.
+**Approved targets (15 distinct IDs):** NM-016, NM-022, NM-028, NM-035 (owner UI), NM-047, NM-055, NM-056, NM-057 (synthetic), NM-058, NM-059, NM-060, NM-061, NM-067, NM-046 (four customer controls), NM-062 (basic profile/history and controls). All original 13 retained. [Owner-confirmed requirements](R1-FUNCTIONAL-REQUIREMENTS.md), [acceptance plan](R1-ACCEPTANCE-PLAN.md), [planning handoff](R1-PLANNING-HANDOFF.md); not implementation authorization.
 
 **Capabilities:**
-- Services: name, fixed price and fixed duration; buffers, employee qualifications and business hours.
-- Owner sign-in and role-scoped access (Owner/Manager/Receptionist/Employee as applicable).
-- Mobile employee setup, working hours, absences/days off, and business-wide closures.
-- Manual appointment and customer creation/search; manual no-contact block applies to all employees.
-- Customer continuity: previous employee for same service; prioritize their next available appointment; random qualified, available assignment if no same-service history.
-- **NM-067: “Intervalos de inicio de citas.”** Owner selects `Horarios fijos` (fixed grid, e.g., top of hour) or `Horarios flexibles` (earliest valid start after previous appointment + buffer, e.g., 11:45). Fixed-grid choices (15/30/60 minutes, etc.) to settle during detailed design. All modes respect business/employee availability, buffers, minimum lead time, booking conflicts and time zones.
-- **Structured 365-day Calendar contacts (NM-057):** *synthetic/mock data only during R1*, with owner import preview. For calendar entries with a name but no WhatsApp phone number, ask owner to complete the number before importing a contact. For ambiguous names/numbers, request review, never guess. Customer confirms existing imported name once on first WhatsApp interaction; customer-provided fuller/corrected name replaces primary displayed name, retaining original owner-supplied value in history. Do not rewrite Calendar source events or send messages from import.
-- Business-wide owner controls to configure automation; cancellations/rescheduling allowed for customers only if appointment start time is strictly future.
+- Guided setup, Inicio daily overview. Active Owner/Employee roles only; Manager/Receptionist reserved; independent employee records/accounts, fixed permissions, email/password + Google sign-in, secure join link/code with owner approval; simulated external identity testing, live OAuth verification gated separately.
+- Standard service name/fixed price/duration, optional categories/description, currency MXN default configurable, owner price visibility, default buffer with service override; one service per appointment, skip picker when one bookable, preserve booked terms.
+- Employee qualifications, colors, inherited/custom multi-period weekly hours, date overrides, manual holidays/closures, business hours outer limit; independent automated eligibility; absences/deactivations block new and flag existing appointments.
+- NM-067 fixed 15/30/60-minute local grid (default 30); flexible mode explicitly withdrawn. Online lead time for new/destination slot of reschedule, owner manual booking grid/lead bypass with safety. Latest past noncancelled same-service employee excluding known no-shows; alternate request/fallback, random qualified available assignment without history; customer retains employee when rescheduling.
+- Daily chronological default on mobile, weekly/monthly calendar, detailed appointments and attendance; manual regular/name-only appointments, anonymous one/all-staff time blocks; explicit audited price/duration override and employee reassignment with availability check, owner/assigned employee completed/no-show and attention review.
+- Four business defaults and customer inherit/on/off overrides (explicit wins); no emergency pause. Quick all changes defaults only, warn overrides may remain ON. Effective all-off suppresses manual-booking/change notifications; preserve opt-out, prior attendance, quiet support and protected work; audit. No scheduled changes or block-list; general conversational preferences R2.
+- Basic customer management, owner/authorized admin notes, duplicate/phone correction review, basic chronological past/upcoming history; synthetic structured 365-day Calendar import at setup and later, preview/select/repeat dedupe, missing phone completion and conflict review, confirm imported name/retain original; no event resurrection/rewrite, unsolicited messages or consent inference. Live authorized activation R3.
 
-**Acceptance gate:** Complete mobile-first owner walkthrough using an installed PWA and browser; enter services, staff, hours and leave, find/create a customer, manually book or block time, configure start rules, inspect appointment details and preview synthetic Calendar customer import without technical staff intervention. Preserve existing appointments and protected/UNKNOWN actions.
+**Acceptance gate:** Mobile-installed PWA and browser/desktop owner walkthrough, employee access/tenant tests, synthetic end-to-end booking/calendar/automation/import, R0 regression/migration/restart and UNKNOWN protection. Codex plan, Claude independent review, separate owner implementation authorization and explicit eventual acceptance. No live provider/cloud activation.
 
-## R2 — Customer preferences and automatic waiting list
+## R2 — Remaining customer preferences and automatic waiting list
 
-**Outcome:** Customer management and consent/preferences are usable, and waiting list runs fully automatically in synthetic tests.
+**Outcome:** Remaining preferences and automatic waiting list usable in synthetic tests; four appointment automation controls and basic profile/history already allocated to R1.
 
-**Feature targets:** NM-014, NM-046, NM-054, NM-062.
+**Feature targets:** NM-014, NM-054, remaining NM-046 (general conversational bot preferences) and remaining NM-062 (richer preferences beyond R1 basic profile). No customer block-list (NM-012 superseded).
 
-**Capabilities:** Owner-configurable welcome, customer history/preferences, independent toggles for automated bookings, conversational bot and reminders, and non-blocking human handoff. No banned-customer/block-list feature (NM-012 superseded). On a cancellation/opening, notify **all eligible interested waitlist customers** and book exactly the first valid confirmed response; later replies cannot double-book. Ensure offer expiry and idempotence, tenant scoping, consent eligibility and fair customer messaging.
+**Capabilities:** Configurable welcome, richer customer preferences and non-blocking human handoff beyond R1 appointment controls. Notify all eligible interested waitlist customers when a slot opens; first valid confirmed response wins exactly one appointment; expiry, idempotence, tenant isolation, consent eligibility and fair feedback.
 
-**Acceptance gate:** Owner can manage individual automation, waiting-list entry/cancel and a multi-customer race; one and only one confirmed new appointment wins, with non-winning customer feedback. R2 uses synthetic messaging and must not send live WhatsApp notifications.
+**Acceptance gate:** Remaining preference behavior plus waitlist entry/cancel and multi-customer race; one winner, feedback to others. Preserve R1 automation hierarchy; synthetic only.
 
 ## R3 — Live integrations, cloud and controlled pilot
 
@@ -107,7 +106,7 @@
 ## Cross-release controls
 
 - R0 includes the **owner-authorized synthetic rebuild** of legacy reminders and attendance (NM-069); the R3 live-provider/compliance features remain gated. R1 and R2 may have synthetic prototype adapters even though R3 enables real provider accounts; production integration must not be implied by prototype acceptance.
-- R0 must not be marked complete solely from previous legacy `DONE (reported)` entries or old draft PR tests. NM-068/NM-069 are accepted locally; complete owner-authorized G1/G2 parity fixes, independent technical/Windows acceptance and remaining R0 technical dispositions before explicit R0 sign-off. G3 automatic local backup parity is consciously waived for R0 and tracked as NM-070 R3.
+- R0 is accepted for local synthetic scope at the tagged baseline; preserve source, evidence, limitations and regression protections. G3 automatic local backup parity consciously waived for R0, tracked as NM-070 R3. Historical R0 instructions remain evidence, not unfinished authorization.
 - Owner decisions recorded in Feature Register v1.7 remain binding, including no customer overlaps, owner lead time, reschedule/cancel eligibility cutoff at scheduled start, and employee continuity.
 - Preserve stable NM IDs and log future changes to release targets with rationale; update source register and roadmap together.
 - Every release transition requires owner confirmation; no implementation begins from this planning document alone.
