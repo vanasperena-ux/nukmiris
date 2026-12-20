@@ -352,7 +352,7 @@ These are the **owner-approved target strings** for R0, not evidence that the ru
 
 ## R0 acceptance reconciliation
 
-The owner approved the R0 dispositions for NM-024 and NM-025 and accepted the availability deadline with its documented limitation. G1/G2 native Edge automation passed all seven suites at harness candidate `959374dad84cd6adb88c9d829df4dcf8d85fe894` as reported by the owner. The report records shared TEMP residue as a nonblocking cleanup limitation subject to verifying the fixture directory listings. The raw Windows log package awaits upload. [Readiness assessment and proposed integration sequence](R0-FINAL-READINESS.md)
+The owner approved the R0 dispositions for NM-024 and NM-025 and accepted the availability deadline with its documented limitation. G1/G2 native Edge automation passed all seven suites at harness candidate `959374dad84cd6adb88c9d829df4dcf8d85fe894` as reported by the owner. The report records shared TEMP residue as a nonblocking cleanup limitation subject to verifying the fixture directory listings. The owner authorization records independent inspection of the native Windows archive. The accepted R0 local synthetic baseline is identified by the tag `r0-local-synthetic` on publication after exact-candidate validation. [Windows evidence and approved limitations](evidence/r0-integration/WINDOWS-ACCEPTANCE.md) [Readiness assessment and proposed integration sequence](R0-FINAL-READINESS.md)
 
 ## Change log
 
