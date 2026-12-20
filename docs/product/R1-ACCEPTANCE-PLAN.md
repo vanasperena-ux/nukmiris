@@ -1,6 +1,6 @@
 # NukMiris R1 — Acceptance test plan
 
-**Version:** 1.0 • 2026-12-20 • Planning only; no tests run and no implementation authorized.  
+**Version:** 1.1 • 2026-12-20 • Planning only; no tests run and no implementation authorized.  
 Traceability: [R1 functional requirements](R1-FUNCTIONAL-REQUIREMENTS.md). Baseline `r0-local-synthetic` / `6fa6d16562f194bfbe67ab7399bb4e51a29934d3`. All provider, message, calendar and external identity tests synthetic until explicitly authorized separate live gate. Codex to refine into automated test IDs/fixtures and native walkthrough scripts; don't silently drop scenarios. Independent Claude review and owner approval required.
 
 | ID | Feature(s) | Scenario and expected outcome |
@@ -34,6 +34,8 @@ Traceability: [R1 functional requirements](R1-FUNCTIONAL-REQUIREMENTS.md). Basel
 | R1-AT-27 | all | Upgrade/migration from accepted R0 state on synthetic copy, preserve appointments, history, reminders and consent, protected/UNKNOWN ledger and state, restart/backup/inert restore evidence; no silent destructive migration; accepted baseline unchanged. |
 | R1-AT-28 | R0 regression | Run full accepted legacy/vNext regression, portable and native Windows runtime/browser gates incl. seven Edge suites; check fixture teardown, known TEMP residue and availability deadline disposition, no unsafe retry/replay or false confirmation; record exact tested SHA and raw results, changed behavior explicitly reconciled. |
 | R1-AT-29 | all | End-to-end owner walkthrough on supported smartphone-installed PWA and desktop, known/new WhatsApp synthetic booking, employee role access, manual operations, automation exceptions, import and affected appointment review. Document actual device/browser/install evidence and any no-live-provider limitations. |
+
+| R1-AT-30 | 061, 062, 046, 069 | Customer profile shows not obtained/authorized/withdrawn consent and auditable history independent of automation. Record through synthetic R0 WhatsApp consent and owner manual in-person explicit consent; evidence/source, date/time, scope, contact and actor retained. Reject unauthorized employee capture, invalid/incomplete record and implicit consent from booking/import. Withdrawal via owner or customer opt-out suppresses reminders regardless of settings; no permission transfer across number change or silent regrant; valid explicit re-consent logged. Test consent ON + reminder OFF and consent missing/withdrawn + reminder ON both suppress; eligible consent ON + reminder ON can send only under R0 timing/eligibility rules. No live provider compliance claim. |
 
 ## Required release evidence
 - Codex plans fixtures before coding; test negative cases via backend/API, not UI affordances alone. Tests above are requirements-level, not results.
