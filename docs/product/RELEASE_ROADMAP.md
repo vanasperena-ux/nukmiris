@@ -1,8 +1,8 @@
 # NukMiris — Release Roadmap
 
-**Planning version:** 1.6 (2026-12-20)
+**Planning version:** 1.7 (2026-12-20)
 **Status:** OWNER-APPROVED RELEASE ALLOCATION; **NOT IMPLEMENTATION AUTHORIZATION**
-**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.16
+**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.17
 **Source decisions:** Owner allocations 2026-11-16, parity audit 2026-11-28, R0 closure and eight R1 owner workshops plus final override hierarchy 2026-12-20. Requirements planning only; no R1 implementation, live providers or deployment authorized.
 
 ## Release governance
@@ -46,7 +46,7 @@
 - NM-067 fixed 15/30/60-minute local grid (default 30); flexible mode explicitly withdrawn. Online lead time for new/destination slot of reschedule, owner manual booking grid/lead bypass with safety. Latest past noncancelled same-service employee excluding known no-shows; alternate request/fallback, random qualified available assignment without history; customer retains employee when rescheduling.
 - Daily chronological default on mobile, weekly/monthly calendar, detailed appointments and attendance; manual regular/name-only appointments, anonymous one/all-staff time blocks; explicit audited price/duration override and employee reassignment with availability check, owner/assigned employee completed/no-show and attention review.
 - Four business defaults and customer inherit/on/off overrides (explicit wins); no emergency pause. Quick all changes defaults only, warn overrides may remain ON. Effective all-off suppresses manual-booking/change notifications; preserve opt-out, prior attendance, quiet support and protected work; audit. No scheduled changes or block-list; general conversational preferences R2.
-- Basic customer management, owner/authorized admin notes, duplicate/phone correction review, basic chronological past/upcoming history; synthetic structured 365-day Calendar import at setup and later, preview/select/repeat dedupe, missing phone completion and conflict review, confirm imported name/retain original; no event resurrection/rewrite, unsolicited messages or consent inference. Live authorized activation R3.
+- Basic customer management, owner/authorized admin notes, duplicate/phone correction review, basic chronological past/upcoming history; explicit reminder consent section with automatic WhatsApp and owner manual recording of consent actually provided, evidence/date/method, withdrawal and audit history independent of automation; synthetic structured 365-day Calendar import at setup and later, preview/select/repeat dedupe, missing phone completion and conflict review, confirm imported name/retain original; no event resurrection/rewrite, unsolicited messages or consent inference. Live authorized activation R3.
 
 **Acceptance gate:** Mobile-installed PWA and browser/desktop owner walkthrough, employee access/tenant tests, synthetic end-to-end booking/calendar/automation/import, R0 regression/migration/restart and UNKNOWN protection. Codex plan, Claude independent review, separate owner implementation authorization and explicit eventual acceptance. No live provider/cloud activation.
 
