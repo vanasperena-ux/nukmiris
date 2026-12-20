@@ -1,8 +1,8 @@
 # NukMiris — Release Roadmap
 
-**Planning version:** 1.7 (2026-12-20)
+**Planning version:** 1.8 (2026-12-20)
 **Status:** OWNER-APPROVED RELEASE ALLOCATION; **NOT IMPLEMENTATION AUTHORIZATION**
-**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.17
+**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.18
 **Source decisions:** Owner allocations 2026-11-16, parity audit 2026-11-28, R0 closure and eight R1 owner workshops plus final override hierarchy 2026-12-20. Requirements planning only; no R1 implementation, live providers or deployment authorized.
 
 ## Release governance
@@ -40,7 +40,7 @@
 **Approved targets (15 distinct IDs):** NM-016, NM-022, NM-028, NM-035 (owner UI), NM-047, NM-055, NM-056, NM-057 (synthetic), NM-058, NM-059, NM-060, NM-061, NM-067, NM-046 (four customer controls), NM-062 (basic profile/history and controls). All original 13 retained. [Owner-confirmed requirements](R1-FUNCTIONAL-REQUIREMENTS.md), [acceptance plan](R1-ACCEPTANCE-PLAN.md), [planning handoff](R1-PLANNING-HANDOFF.md); not implementation authorization.
 
 **Capabilities:**
-- Guided setup, Inicio daily overview. Active Owner/Employee roles only; Manager/Receptionist reserved; independent employee records/accounts, fixed permissions, email/password + Google sign-in, secure join link/code with owner approval; simulated external identity testing, live OAuth verification gated separately.
+- Guided setup, Inicio daily overview and owner-managed Business Profile / Mi negocio (commercial name, optional category/logo/address/Google Maps link/public phone/email/website, separate WhatsApp integration number, opening hours, timezone and currency). R1 records/edits; expanded customer-facing location/contact/welcome NM-014 in R2; live providers R3. Active Owner/Employee roles only; Manager/Receptionist reserved; independent employee records/accounts, fixed permissions, email/password + Google sign-in, secure join link/code with owner approval; simulated external identity testing, live OAuth verification gated separately.
 - Standard service name/fixed price/duration, optional categories/description, currency MXN default configurable, owner price visibility, default buffer with service override; one service per appointment, skip picker when one bookable, preserve booked terms.
 - Employee qualifications, colors, inherited/custom multi-period weekly hours, date overrides, manual holidays/closures, business hours outer limit; independent automated eligibility; absences/deactivations block new and flag existing appointments.
 - NM-067 fixed 15/30/60-minute local grid (default 30); flexible mode explicitly withdrawn. Online lead time for new/destination slot of reschedule, owner manual booking grid/lead bypass with safety. Latest past noncancelled same-service employee excluding known no-shows; alternate request/fallback, random qualified available assignment without history; customer retains employee when rescheduling.
