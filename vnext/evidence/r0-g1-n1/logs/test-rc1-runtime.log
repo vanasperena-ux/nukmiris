@@ -1,0 +1,26 @@
+
+> nukmiris-wp1-synthetic-core@0.0.0 test:rc1:runtime
+> npm run build && node --test --test-concurrency=1 local/rc1.test.mjs
+
+
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"rc1Tcp":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timezone":"UTC","nativeWindows":"NOT_EXECUTED","sameAppointmentEmployeeEvent":true,"provenHistory":4,"crashRestart":"PASS","coherentRestore":"INERT","realProviders":false}
+✔ RC1 portable TCP: known/new customers, direct move/cancel, exact history, tenant/auth, process crash and inert coherent restore (16629.870328ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"rc1Unknown":"HELD","restart":"NO_RETRY","nativeWindows":"NOT_EXECUTED"}
+✔ RC1 TCP uncertain move before fake effect remains protected across process crash; no retry, false success or original-slot release (8301.28815ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+{"rc1CustomerOverlap":"PASS","newThenKnown":true,"sameCustomer":"NO_EXACT_PARTIAL_OR_BUFFER_OVERLAP","differentCustomers":"SAME_TIME_DISTINCT_EMPLOYEES","requestReplay":"ONE_IDENTITY","restart":"PASS","tenantIsolation":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT_EXECUTED","ownerProfileAccessed":false}
+✔ RC1 customer overlap TCP regression: new customer books, second offer filters own ranges, other customer keeps capacity, restart stays isolated (9410.41037ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34464.913019
