@@ -14,11 +14,35 @@ export const ROOT=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 export const ROLES=['ingress','sealer','reducer','dispatch','result','operator','recovery','tenant_a','tenant_b'];
 const label='nukmiris.vnext.instance';
 export async function privateJson(file,value){const h=await fs.open(file,'wx',0o600);let complete=false;try{await h.writeFile(JSON.stringify(value,null,2)+'\n');await h.sync();complete=true;}finally{await h.close();if(!complete)await fs.unlink(file).catch(()=>{});}}
+// DEF-α-01. Case folding only identifies a candidate. NTFS can also have
+// case-sensitive directories. Require the same local volume and file ID.
+export async function sameStateDirectory(saved,resolved,platform=process.platform,io=fs){
+ if(saved===resolved)return true;
+ if(platform!=='win32'||typeof saved!=='string'||saved.toLowerCase()!==resolved.toLowerCase())return false;
+ const local=p=>/^[a-z]:\\[^:\0]+$/i.test(p)&&path.win32.normalize(p)===p;
+ if(!local(saved)||!local(resolved))return false;
+ try{
+  for(let a=saved,b=resolved;;a=path.win32.dirname(a),b=path.win32.dirname(b)){
+   const [x,y]=await Promise.all([a,b].map(p=>io.lstat(p,{bigint:true})));
+   if([x,y].some(st=>st.isSymbolicLink()||!st.isDirectory()))return false;
+   if(!x.ino||x.ino!==y.ino||x.dev==null||x.dev!==y.dev)return false;
+   if(a===path.win32.dirname(a))return true;
+  }
+ }catch{
+  // In particular, do not let a missing saved path trigger CLI book provisioning.
+  return false;
+ }
+}
 export async function readState(directory){
  const resolved=path.resolve(directory),st=await fs.lstat(resolved);if(st.isSymbolicLink()||!st.isDirectory())throw Error('local_state_directory_denied');
  const file=path.join(resolved,'state.json');if((await fs.lstat(file)).isSymbolicLink())throw Error('local_state_symlink_denied');
  const s=JSON.parse(await fs.readFile(file,'utf8'));
- if(s.format!==1||s.mode!=='SYNTHETIC_INERT'||s.directory!==resolved||!/^([a-f0-9]{32})$/.test(s.id)||s.database!=='nukmiris_vnext_'+s.id||s.container!=='nukmiris-vnext-'+s.id||s.network!==s.container||s.volume!==s.container+'-data'||s.host!=='127.0.0.1'||!Number.isInteger(s.port)||s.port<1024||s.port>65535)throw Error('local_state_invalid');
+ if(s.format!==1||s.mode!=='SYNTHETIC_INERT'||!/^([a-f0-9]{32})$/.test(s.id)||s.database!=='nukmiris_vnext_'+s.id||s.container!=='nukmiris-vnext-'+s.id||s.network!==s.container||s.volume!==s.container+'-data'||s.host!=='127.0.0.1'||!Number.isInteger(s.port)||s.port<1024||s.port>65535)throw Error('local_state_invalid');
+ if(s.directory!==resolved){
+  if(!await sameStateDirectory(s.directory,resolved))throw Error('local_state_invalid');
+  await assertPrivate(resolved,{directory:true});
+  await assertPrivate(file);
+ }
  if(!/^[a-f0-9]{64}$/.test(s.adminPassword??'')||!/^[a-f0-9]{64}$/.test(s.controlToken??'')||ROLES.some(r=>!/^[a-f0-9]{64}$/.test(s.passwords?.['wp1_'+r]??'')))throw Error('local_credentials_missing_or_invalid');
  commandPort(s);return s;
 }
