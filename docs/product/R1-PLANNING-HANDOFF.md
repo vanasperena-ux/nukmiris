@@ -1,17 +1,17 @@
 # NukMiris R1.1 implementation proposal and independent review handoff
 
-**Planning conclusion · 2026-12-20 · v1.4**
-Design reviewed. Owner authorized α only. No implementation evidence is claimed here.
+**Planning conclusion · 2026-12-20 · v1.5**
+Design reviewed. Owner authorized α only. Partial owner walkthrough and design amendment: [R1-ALPHA-OWNER-FEEDBACK.md](R1-ALPHA-OWNER-FEEDBACK.md). Independent review and final α acceptance remain pending; only α was authorized.
 
 [Requirements](R1-FUNCTIONAL-REQUIREMENTS.md) · [Register](NUKMIRIS_FEATURE_REGISTER.md) · [Roadmap](RELEASE_ROADMAP.md) · [Acceptance](R1-ACCEPTANCE-PLAN.md)
 
 ## Decision record
 
-All 15 allocations and all 31 scenarios remain. The owner's clarifications A and B supersede the preliminary minute list and the proposed same-function gate on manual notices. Technical proposals below go to independent review. Reopen product decisions only if a genuine conflict or material limitation emerges.
+All 15 allocations and all 31 scenarios remain. The subsequent owner walkthrough supersedes the original four-tab navigation and refines service picker, price toggle, consent; see amendment for all feedback and proposed allocation. The owner's clarifications A and B supersede the preliminary minute list and the proposed same-function gate on manual notices. Technical proposals below go to independent review. Reopen product decisions only if a genuine conflict or material limitation emerges.
 
 | Owner decision | Binding result or review condition | Spec / AT |
 |---|---|---|
-| 1 | Inicio, Agenda, Clientes, Más | §2 / 01–02 |
+| 1 | Agenda (integrates Inicio), Clientes, Más; follow-up owner amendment supersedes original four-tab decision | §2 / 01–02 |
 | 2 | Save and resume guided setup, optional historical import | §§2,9 / 01,24,31 |
 | 3 | Modern mobile PWA. Confirm actual owner device/browser before native acceptance | §2 / 01,29 |
 | 4 / A | Zero default, 30 min, 1/2/24 h and custom hours/days. Customer create and move destination | §6 / 10–11,14 |
@@ -71,7 +71,7 @@ Use responsive desktop evidence while preparing connectivity. Separately review 
 
 - **α — authenticated owner application.** One Draft PR. Shared migration manifest and 014 ledger, verified 013 adoption, restricted auth, CLI provisioning and revocation. Reuse existing vanilla screens and native modules, keyed Spanish strings, real counts/empty state, installed-app foundation. No framework, offline cache or push. Test the password portion of AT-03, owner portions of 01/02/26, runtime isolation, credential crossover, upgrade/restore subset of 27, responsive shell, relevant portable regressions and focused Claude security review. No staff access or later scheduling changes.
 - **β — separately authorized.** Synthetic Google, synthetic mailbox recovery (15 min because it changes credentials), employee-card scoped random single-use joining links (at least 128 bits, 24 h because approval remains required), approval and explicit linkage, minimal assigned reads. Store only digests, throttle and consume transactionally. No short typed codes. Suspend assigned access on staff deactivation, inform owner and test reactivation without restoring revoked grants. Migration 015 adds Mi negocio and resumable setup. Test AT-03 remainder, 04, 05 access and delivered portions of 01/02/29/31. Run integrated AT-27/28 including the full native Windows/Edge gate once at β. Both native phone passes and independent integrated review required before R1.1 acceptance.
-- **Later.** R1.2 adds outcome writes, consent history, business hours enforcement and clock grid. R1.3 implements automation and customer flows. Measure capacity against the 1,000 ms budget in both increments and investigate new holds. R1.4 completes operational views and manual commands. R1.5 integrates import and complete journey. No partial AT is a release pass.
+- **Later.** R1.2 adds outcome writes, consent history, business hours enforcement and clock grid. R1.3 implements automation and customer flows. Measure capacity against the 1,000 ms budget in both increments and investigate new holds. R1.4 completes integrated Agenda operational views and manual commands. See α owner amendment for proposed catalog/consent/picker phase mapping and explicit UX follow-up approval gate. R1.5 integrates import and complete journey. No partial AT is a release pass.
 
 Keep 001–013 files immutable. Share ordered manifest and checksums across fresh runtime, test provisioning and upgrade. Reject unknown fingerprints or divergent ledger. Take a verified coherent backup with writers stopped. Apply numbered migrations transactionally. Replace existing functions only through subsequent numbered migrations, including RM1. On failure roll back, preserve evidence, never reactivate or replay uncertain work. Restore into an isolated inert profile and invalidate sessions.
 
@@ -99,4 +99,4 @@ For manual creation, require proven mutation and any effective ON. For manual mo
 
 ## Independent review
 
-Review α on its exact tested commit for B1/B2, route inventory, authorization on every request, migration drift, recovery, synthetic scope and responsiveness. Report evidence and smallest remedies by severity. Review β separately including B3/B4. Reassess effort after α. No automatic acceptance or permission to proceed.
+Review α on its exact tested commit (owner walkthrough noted DEF-α-01 Windows path defect with supported explicit state-dir workaround; fix minimally and retest before final acceptance) for B1/B2, route inventory, authorization on every request, migration drift, recovery, synthetic scope and responsiveness. Report evidence and smallest remedies by severity. Review β separately including B3/B4. Reassess effort after α. No automatic acceptance or permission to proceed.
