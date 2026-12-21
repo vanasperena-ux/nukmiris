@@ -1,6 +1,6 @@
 # NukMiris — Feature & Improvement Register
 
-**Version:** 1.19  
+**Version:** 1.20
 **Established:** 2026-10-27  
 **Product baseline:** accepted local synthetic R0 `r0-local-synthetic` at `6fa6d16562f194bfbe67ab7399bb4e51a29934d3`; earlier L2 evidence retained below  
 **Purpose:** Living backlog for functional features, UX improvements, compliance, reliability, and maintenance. This is a planning source, **not** proof that implementation has been independently tested.
@@ -15,7 +15,7 @@
 
 ## Summary
 
-- **R1 assessment decisions 1–22** are reflected in [requirements v1.3](R1-FUNCTIONAL-REQUIREMENTS.md), [AT-01–31](R1-ACCEPTANCE-PLAN.md) and [R1.1 review proposal](R1-PLANNING-HANDOFF.md). These govern R1 over historical OD notes. Planning only.
+- **R1 assessment decisions 1–22** are reflected in [requirements v1.4](R1-FUNCTIONAL-REQUIREMENTS.md), [AT-01–31](R1-ACCEPTANCE-PLAN.md) and [R1.1 review proposal](R1-PLANNING-HANDOFF.md). These govern R1 over historical OD notes. Planning only.
 
 - **R1 workshops confirmed (2026-12-20):** [R1 functional requirements](R1-FUNCTIONAL-REQUIREMENTS.md) (section references in updated feature rows) and [acceptance plan](R1-ACCEPTANCE-PLAN.md). 13 original targets retained; NM-046 and NM-062 partially advanced for four automation controls and basic profile/history (15 distinct IDs). Broader conversational preferences remain R2. Latest decisions supersede earlier planning language, not historical evidence. Not implementation authorization. R0 accepted and tagged.
 
@@ -240,7 +240,7 @@ The following clarifications are **OWNER-APPROVED PRODUCT INTENT**, not implemen
 | NM-056 / OD-16 — returning employee continuity | When a customer requests the same service again, **prioritize offering the previously used employee's next available appointment** if that employee is unavailable at the initially sought time. Do not immediately switch to another employee merely to offer an earlier slot. If no prior same-service employee exists, randomly choose among qualified, available employees as already approved. | Confirm employee qualification and live availability. Preserve customer choice to accept or decline suggested times; alternative-employee fallback after rejected dates is a future interaction-detail question, not an automatic override of continuity. |
 | NM-034 / OD-09 — human WhatsApp replies | Owner acknowledged the feasibility review requirement for replying via the business's WhatsApp app. **No change to desired experience**: owner/staff reply in the business WhatsApp app, subject to successful verification of Meta Cloud API / Business App coexistence and message routing. | Still an **OPEN TECHNICAL FEASIBILITY GATE**; acknowledgment is not proof of compatibility or permission to implement an unverified integration. |
 | NM-006, NM-007, NM-031 / OD-02 — eligibility of manage actions | Customers may cancel or reschedule a booked appointment **only while its scheduled start date/time is strictly in the future**. At or after the start timestamp, that appointment is **not eligible** for customer self-service cancellation or rescheduling, even if still in progress. There is no additional advance-notice cutoff. | Use business timezone for display and an unambiguous instant comparison at action execution, not merely when offering options. If a formerly eligible offer becomes stale after start time, refuse the change without mutating the booking and explain that it is no longer available for self-service. Retain history of past appointments. |
-| NM-047 / OD-13 — unnamed offline blocks | When an owner creates an offline/time-block entry without customer details, it should block booking availability for **all employees**, not just one selected employee. | Model as a business-wide unavailability/closure interval rather than inventing customer or WhatsApp identities. Existing appointments should not be cancelled automatically; whether to warn about conflicts with existing bookings is a UI design detail. |
+| NM-047 / OD-13 — SUPERSEDED by §§5/7, one or all staff | When an owner creates an offline/time-block entry without customer details, it should block booking availability for **all employees**, not just one selected employee. | Model as a business-wide unavailability/closure interval rather than inventing customer or WhatsApp identities. Existing appointments should not be cancelled automatically; whether to warn about conflicts with existing bookings is a UI design detail. |
 
 **Scope:** These requirements are recorded for future design and acceptance criteria. No application code, deployment, providers, schedules or current implementation authorization changed.
 
@@ -372,6 +372,7 @@ Owner confirmed eight workshops and final hierarchy: business defaults; per-cust
 
 | Date | Change |
 |---|---|
+| 2026-12-20 | v1.20 — Step 0 accepts B1–B4. NM-058/059 owner α first, staff/profile β separately gated. NM-067 grid realignment intentional in R1.2. |
 | 2026-12-20 | v1.19: reconciled owner assessment decisions 1–22, custom lead time and independent manual notices. Retained Mi negocio, explicit consent and all 15 allocations. |
 | 2026-12-20 | v1.18: owner approved NM-058 Business Profile fields and setup/settings management; customer-facing information expansion remains R2. |
 | 2026-12-20 | v1.17: owner approved explicit customer-profile reminder consent recording and history (NM-061/062); synthetic R1 acceptance, production compliance R3. |

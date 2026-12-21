@@ -1,8 +1,8 @@
 # NukMiris — Release Roadmap
 
-**Planning version:** 1.9 (2026-12-20)
+**Planning version:** 1.10 (2026-12-20)
 **Status:** OWNER-APPROVED RELEASE ALLOCATION; **NOT IMPLEMENTATION AUTHORIZATION**
-**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.19
+**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.20
 **Source decisions:** Owner allocations 2026-11-16, parity audit 2026-11-28, R0 closure and eight R1 owner workshops plus final override hierarchy 2026-12-20. Requirements planning only; no R1 implementation, live providers or deployment authorized.
 
 ## Release governance
@@ -50,8 +50,8 @@
 
 **Proposed sequence following owner decisions 1–22** ([technical review and first increment](R1-PLANNING-HANDOFF.md))
 
-1. **R1.1** — NM-058/059 foundation. Characterize R0, isolate fixture authority, implement access, mobile shell, setup and Mi negocio with shared hours contract. Confirm phone feasibility early. No complete dashboard or import claim.
-2. **R1.2** — Identity/contact, reminder permission history and outcomes before continuity. Catalog, qualifications, hours, exceptions, blocks, grid and lead before new scheduling flows.
+1. **R1.1** — NM-058/059 foundation. Step 0 resolves B1–B4. Authorized α isolates the owner app and reuses R0 screens. Separately gated β adds employee access, synthetic Google/recovery, Mi negocio and resumable setup. Require iPhone Safari and Android Chrome installation and one integrated Windows 11 Edge gate. No complete dashboard or import claim.
+2. **R1.2** — Identity/contact, reminder permission history and outcomes before continuity. Catalog, qualifications, hours enforcement, exceptions, blocks, intentional window-to-clock grid change and lead before new scheduling flows.
 3. **R1.3** — Effective automation and RM1 protections before manual notices. Integrate continuity and customer booking, frozen inactive-service moves and safe alternatives.
 4. **R1.4** — Manual appointment commands, continuity then random manual assignment, explicit changes, conflicts flagged without cancellation, agenda and reconciled Inicio. Outcomes after end, audited owner corrections. No response only at start with delivered unanswered request.
 5. **R1.5** — Structured local 365-day import wired to setup/settings and complete AT-01–31 evidence. Each increment requires separately authorized implementation.
@@ -115,6 +115,6 @@
 
 - R0 includes the **owner-authorized synthetic rebuild** of legacy reminders and attendance (NM-069); the R3 live-provider/compliance features remain gated. R1 and R2 may have synthetic prototype adapters even though R3 enables real provider accounts; production integration must not be implied by prototype acceptance.
 - R0 is accepted for local synthetic scope at the tagged baseline; preserve source, evidence, limitations and regression protections. G3 automatic local backup parity consciously waived for R0, tracked as NM-070 R3. Historical R0 instructions remain evidence, not unfinished authorization.
-- Owner decisions recorded in Feature Register v1.7 remain binding where unchanged by v1.19, including no customer overlaps, owner lead time, reschedule/cancel eligibility cutoff at scheduled start, and employee continuity.
+- Owner decisions recorded in Feature Register v1.7 remain binding where unchanged by v1.20, including no customer overlaps, owner lead time, reschedule/cancel eligibility cutoff at scheduled start, and employee continuity.
 - Preserve stable NM IDs and log future changes to release targets with rationale; update source register and roadmap together.
 - Every release transition requires owner confirmation; no implementation begins from this planning document alone.

@@ -1,6 +1,6 @@
 # NukMiris R1 — Acceptance test plan
 
-**Version:** 1.3 • 2026-12-20 • Planning only; no tests run and no implementation authorized.  
+**Version:** 1.4 • 2026-12-20 • Test specification. Only α implementation authorized.
 Traceability: [R1 functional requirements](R1-FUNCTIONAL-REQUIREMENTS.md). Baseline `r0-local-synthetic` / `6fa6d16562f194bfbe67ab7399bb4e51a29934d3`. All provider, message, calendar and external identity tests synthetic until explicitly authorized separate live gate. Codex to refine into automated test IDs/fixtures and native walkthrough scripts; don't silently drop scenarios. Independent Claude review and owner approval required.
 
 | ID | Feature(s) | Scenario and expected outcome |
@@ -39,7 +39,7 @@ Traceability: [R1 functional requirements](R1-FUNCTIONAL-REQUIREMENTS.md). Basel
 
 ## Mandatory refinements to AT-01–31
 
-These extend the existing IDs and apply to the complete R1 candidate. See the [R1.1 evidence subset](R1-PLANNING-HANDOFF.md#r11-candidate-gates) for the proposed first increment.
+These extend the existing IDs and apply to the complete R1 candidate. See the [R1.1 evidence subset](R1-PLANNING-HANDOFF.md#r11-candidate-gates) for α and β.
 
 | IDs | Additional checks and pass criteria |
 |---|---|
@@ -62,6 +62,14 @@ Generate all 16 effective masks in booking, rescheduling, cancellation, reminder
 | Other 14 masks | 1 | 1 | 0 | Only with reminder bit ON and independently eligible |
 
 Repeat with defaults OFF plus an explicit customer ON, and defaults ON with all overrides OFF. Prove manual work succeeds even when notices are suppressed. Repeat with missing contact, missing applicable consent, opt-out, unavailable sender, policy change before entry, failed mutation, replay and restart. Require zero prohibited effects, no duplicate send, accurate decision audit and no fabricated delivery. An already entered/UNKNOWN attempt retains custody without resend. Verify that reminder consent alone cannot grant a different purpose. No menu or disabled function becomes available through a notice.
+
+## Step 0 additions to existing scenarios
+
+- AT-03/05/26 α. Enumerate both route inventories. Probe every protected app route with fixture cookie and owner grants, malformed requests and foreign identifiers. Require zero tenant disclosure. Test indistinguishable bad login, throttling, fixation, rotation, logout, password rotation, immediate denial on next GET and mutation, one link per employee and last-owner guards.
+- AT-27 α and β. Compare R0 synthetic appointment, reminder, permission, immutable history, protected work and availability snapshots. Reject migration drift. Repeat upgrade safely. Test failed upgrade, restored session revocation and inert startup refusal.
+- AT-01/29. α responsive browser evidence only. Before integrated acceptance require native installation, standalone sign-in persistence and functional checks on both iPhone Safari and Android Chrome with reviewed app-only transport. Run AT-28 native Windows 11 Edge once on integrated β.
+- AT-04/05/31 β. Scoped invitation race, expiry, deactivated employee denial, authorized reactivation and revoked linkage. Preserve effective zones, reject zone edits with future commitments and incompatible active currencies, preserve prices, capture hours envelope and existing customized hours without changing offers. Enforcement pending R1.2.
+- AT-10/28 R1.2. On a 30-minute grid 09:10 opening intentionally changes from 09:10 to 09:30. Assert aligned equivalence. Rerun capacity in R1.2 and R1.3, investigate new deadline holds.
 
 ## Required release evidence
 - Codex plans fixtures before coding; test negative cases via backend/API, not UI affordances alone. Tests above are requirements-level, not results.
