@@ -1,3 +1,5 @@
+import manifest from '../src/infrastructure/postgres/manifest.json' with {type:'json'};
+const r0Files=manifest.slice(0,14);
 // Local synthetic composition boundary. Never accepts a database URL/provider mode.
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
 import {promises as fs} from 'node:fs';
@@ -42,7 +44,11 @@ export async function initializeDatabase(s,database=s.database,active=false){
  try{await admin.query('CREATE DATABASE '+pg.escapeIdentifier(database));await admin.query('ALTER DATABASE '+pg.escapeIdentifier(database)+" SET TimeZone TO 'UTC'");}finally{await admin.end();}
  const db=new pg.Pool(connection(s,'postgres',database));
  try{
-  for(const f of ['migrations/001-foundation.sql','migrations/002-execution.sql','migrations/003-dispositions.sql','roles.sql','migrations/004-classification-and-ordering.sql','migrations/005-conversation-progress.sql','migrations/006-deadline-recovery.sql','migrations/007-local-interactive.sql','migrations/008-local-corrections.sql','migrations/009-local-review-corrections.sql','migrations/010-services-employees.sql','migrations/011-solo-qualification-creation-only.sql','migrations/012-local-appointment-management.sql','migrations/013-local-reminder-parity.sql'])await db.query(await fs.readFile(path.join(ROOT,'src/infrastructure/postgres',f),'utf8'));
+  for(const {name,sha256} of r0Files){
+    const sql=(await fs.readFile(path.join(ROOT,'src/infrastructure/postgres',name),'utf8')).replaceAll('\r\n','\n');
+    if(createHash('sha256').update(sql).digest('hex')!==sha256)throw Error('migration_file_mismatch');
+    await db.query(sql);
+  }
   for(const role of ROLES){const user='wp1_'+role;await db.query('ALTER ROLE '+pg.escapeIdentifier(user)+' PASSWORD '+pg.escapeLiteral(s.passwords[user]));}
   const routes=[],ids={};
   for(const businessId of ['synthetic-a','synthetic-b']){

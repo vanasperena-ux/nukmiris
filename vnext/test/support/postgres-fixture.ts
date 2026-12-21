@@ -67,8 +67,12 @@ export class Fixture {
     const cluster=new pg.Client({host:this.socket,database:'postgres',user:'postgres'});await cluster.connect();
     await cluster.query(`CREATE DATABASE "${this.dbname}"`);await cluster.end();
     const root=fileURLToPath(new URL('../../../',import.meta.url));
-    for(const file of ['migrations/001-foundation.sql','migrations/002-execution.sql','migrations/003-dispositions.sql','roles.sql','migrations/004-classification-and-ordering.sql','migrations/005-conversation-progress.sql','migrations/006-deadline-recovery.sql','migrations/007-local-interactive.sql','migrations/008-local-corrections.sql','migrations/009-local-review-corrections.sql','migrations/010-services-employees.sql','migrations/011-solo-qualification-creation-only.sql','migrations/012-local-appointment-management.sql','migrations/013-local-reminder-parity.sql']) {
-      await this.admin.query(await fs.readFile(path.join(root,'src/infrastructure/postgres',file),'utf8'));
+    const manifest: {name:string,sha256:string}[]=JSON.parse(await fs.readFile(path.join(root,'src/infrastructure/postgres/manifest.json'),'utf8'));
+    const r0Files=manifest.slice(0,14);
+    for(const {name,sha256} of r0Files) {
+      const sql=(await fs.readFile(path.join(root,'src/infrastructure/postgres',name),'utf8')).replaceAll('\r\n','\n');
+      if(createHash('sha256').update(sql).digest('hex')!==sha256)throw Error('migration_file_mismatch');
+      await this.admin.query(sql);
     }
     await this.admin.query(`CREATE SCHEMA fixture_private; REVOKE ALL ON SCHEMA fixture_private FROM PUBLIC;
       CREATE TABLE fixture_private.clock(at_time timestamptz NOT NULL CHECK(isfinite(at_time)));

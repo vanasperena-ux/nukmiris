@@ -1,0 +1,62 @@
+[
+  {
+    "name": "migrations/001-foundation.sql",
+    "sha256": "b1065dccf73ded6f3b91d962c3d2a1585d10a75a672c90f71e67f22be9000468"
+  },
+  {
+    "name": "migrations/002-execution.sql",
+    "sha256": "c00e59c115fcdd6441038d75274079f1eecfd8f9d0a76ab3212966af89cf33f6"
+  },
+  {
+    "name": "migrations/003-dispositions.sql",
+    "sha256": "33681aee587267609954b8058e2458c067d8f12f921fcfc65133584e82eed726"
+  },
+  {
+    "name": "roles.sql",
+    "sha256": "108062d2163095dcb6c6186f829a82159d509132e3287ac719378494f3ac7ded"
+  },
+  {
+    "name": "migrations/004-classification-and-ordering.sql",
+    "sha256": "6c83c70c3bf49a97b1883b2769c142f893df151e6386622a82ceaa8cae03fc9e"
+  },
+  {
+    "name": "migrations/005-conversation-progress.sql",
+    "sha256": "8adbed6fac2ec4c21eca5d1f03c9e17d0861cdafa4258b58ed0f08d2312c6900"
+  },
+  {
+    "name": "migrations/006-deadline-recovery.sql",
+    "sha256": "165502801b70bb4f118386ac6066140d42e8f84c74a2407c2f62731d9dfb6cce"
+  },
+  {
+    "name": "migrations/007-local-interactive.sql",
+    "sha256": "c627e62ec6db01b1fc5d1ff16a87b42b6836645ec594bd59e2d9d56e53d5e0a1"
+  },
+  {
+    "name": "migrations/008-local-corrections.sql",
+    "sha256": "f9a4014d628e74d4e4965bbdd43939e8df2848c1f49cae36cd14d507408f19fd"
+  },
+  {
+    "name": "migrations/009-local-review-corrections.sql",
+    "sha256": "0d3ce4ab162572a41d5fc86be9a2cc7a61d4bc151ca597c9d9cd08780eeb3b4d"
+  },
+  {
+    "name": "migrations/010-services-employees.sql",
+    "sha256": "c44540252b65eb9023a2355c26810beca7ca1819c8b0acea4d4a7a128210b2be"
+  },
+  {
+    "name": "migrations/011-solo-qualification-creation-only.sql",
+    "sha256": "5257e289f87acfa467a42d983f168f89a37b2a4bc63d3baaa01f4a649edaef9c"
+  },
+  {
+    "name": "migrations/012-local-appointment-management.sql",
+    "sha256": "21e81f83abe1dc1ec750e5c2a15ef111d5f4fb2e6a0d5a38ce230e23f1ff26ea"
+  },
+  {
+    "name": "migrations/013-local-reminder-parity.sql",
+    "sha256": "3e0a0178164144752fa0a41f6f0635d71ae3a5d0082eaf7525e0864c38886d45"
+  },
+  {
+    "name": "migrations/014-owner-access.sql",
+    "sha256": "225484cb41974a055f484673de96b9b61cf530c2f0c3c0a676378883a714f1a8"
+  }
+]

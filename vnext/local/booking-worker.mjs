@@ -6,9 +6,9 @@ import {fileURLToPath} from 'node:url';
 import {readState} from './fixture.mjs';
 import {openInteractive} from './interactive-profile.mjs';
 import {assertCapacity,capacityReport} from './capacity-fixture.mjs';
-let server,state,opened,closing=false;
+let closeOwner,server,state,opened,closing=false;
 const same=(a,b)=>{const x=Buffer.from(String(a??'')),y=Buffer.from(String(b??''));return x.length===y.length&&timingSafeEqual(x,y);};
-async function stop(){if(closing)return;closing=true;await new Promise(r=>server?server.close(r):r());await opened?.close();if(state)await fs.unlink(path.join(state.directory,'worker.json')).catch(()=>{});if(process.connected)process.disconnect();}
+async function stop(){if(closing)return;closing=true;await new Promise(r=>server?server.close(r):r());await closeOwner?.();await opened?.close();if(state)await fs.unlink(path.join(state.directory,'worker.json')).catch(()=>{});if(process.connected)process.disconnect();}
 async function body(req){let value='';for await(const c of req){value+=c;if(value.length>8192)throw Error('request_too_large');}return JSON.parse(value);}
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 process.once('message',config=>{void(async()=>{
@@ -22,7 +22,7 @@ process.once('message',config=>{void(async()=>{
   if(req.headers.host!=='127.0.0.1:'+server.address().port){json(403,{error:'loopback_host_required'});return;}
   if(req.method==='POST'&&['/stop','/crash'].includes(req.url)&&same(req.headers['x-nukmiris-control'],state.controlToken)){json(200,{instance:state.id,stopping:true});if(req.url==='/crash')setImmediate(()=>process.exit(137));else setImmediate(()=>void stop());return;}
   if(req.method==='GET'&&req.url==='/health'){json(200,{instance:state.id,mode:'L2_SYNTHETIC_ONLY',interactiveBookingEnabled:true,loopback:true,recoveryWorker:true,postgres:state.observed.serverVersion,timezone:'UTC'});return;}
-  if(req.method==='GET'&&['/','/app.js','/app.css','/owner','/owner.js','/owner.css'].includes(req.url)){
+  if(req.method==='GET'&&['/','/app.js','/app.css','/owner','/owner.js','/owner.css','/views.js'].includes(req.url)){
    const file=req.url==='/'?'index.html':req.url==='/owner'?'owner.html':req.url.slice(1),content=await fs.readFile(fileURLToPath(new URL((state.capacityFixture?'./capacity-web/':'./web/')+file,import.meta.url)));res.writeHead(200,{'Content-Type':file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.js')?'text/javascript; charset=utf-8':'text/css; charset=utf-8'});res.end(content);return;
   }
   if(req.method==='POST'&&req.headers.origin!==origin){json(403,{error:'same_origin_required'});return;}
@@ -71,5 +71,9 @@ process.once('message',config=>{void(async()=>{
   if(req.method==='POST'&&req.url==='/api/fault'){const p=await body(req);if(!exact(p,['mode'])||!['NONE','BEFORE_APPLY','AFTER_APPLY'].includes(p.mode)){json(400,{error:'fake_failure_schema'});return;}opened.app.providers.get(bound.businessId).failure=p.mode;json(200,{synthetic:true,mode:p.mode});return;}
   json(404,{error:'local_route_missing'});
  })().catch(e=>{if(!res.headersSent){res.writeHead(400,{'Content-Type':'application/json'});res.end(JSON.stringify({error:e.message==='session_denied'?'session_denied':'request_held_or_invalid'}));}else res.end();});});
- await new Promise((r,j)=>{server.once('error',j);server.listen(config.port,'127.0.0.1',r);});opened.app.start();process.on('message',m=>{if(m.stop)void stop();});process.on('SIGTERM',()=>void stop());process.on('SIGINT',()=>void stop());process.send?.({type:'ready',port:server.address().port,pid:process.pid,instance:state.id});
+ await new Promise((r,j)=>{server.once('error',j);server.listen(config.port,'127.0.0.1',r);});if(state.application.ownerPort){
+   const {listenOwner}=await import('./owner-listener.mjs');
+   closeOwner=await listenOwner(state,opened);
+ }
+ opened.app.start();process.on('message',m=>{if(m.stop)void stop();});process.on('SIGTERM',()=>void stop());process.on('SIGINT',()=>void stop());process.send?.({type:'ready',port:server.address().port,pid:process.pid,instance:state.id});
 })().catch(async e=>{process.send?.({type:'error',message:e.message});await stop();process.exitCode=1;});});

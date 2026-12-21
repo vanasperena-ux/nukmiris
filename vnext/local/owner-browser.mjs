@@ -1,0 +1,85 @@
+// Uses the R0 Chromium/Edge fixture and teardown. Device metrics are responsive evidence only.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {promises as fs} from 'node:fs';
+import {browserFixture} from './browser-test-fixture.mjs';
+import {freeLoopbackPort} from './command-lock.mjs';
+import {httpClient} from './test-fixture.mjs';
+import {upgradeOwner,manageOwner} from './owner-admin.mjs';
+import {start} from './runtime.mjs';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+test('owner PWA desktop and phone widths, real catalog, history, consent and sign-out',{timeout:180000},async t=>{
+ const {s,running,launchBrowser,reportPass}=await browserFixture(t),port=await freeLoopbackPort();
+ const fixture=await httpClient(s,running);
+ await fixture.send({kind:'TEXT',value:'cita'});
+ const offer=await fixture.until(v=>v.replies.at(-1)?.payload.outcome==='OFFER');
+ await fixture.send({kind:'ACTION',value:offer.replies.at(-1).payload.choices[0].id});
+ await fixture.until(v=>v.replies.at(-1)?.payload.outcome==='CONFIRMED');
+ const password=randomUUID(),appPort=await freeLoopbackPort();
+ await upgradeOwner(s,s.id,appPort);
+ await manageOwner(s,'owner-add','synthetic-a','demo@example.test',password);
+ await start(s,0);
+ const url='http://localhost:'+appPort+'/';
+ const browser=launchBrowser(port);
+ let target;for(let i=0;i<100;i++){browser.assertRunning();try{target=await(await fetch('http://127.0.0.1:'+port+'/json/new?'+encodeURIComponent(url),{method:'PUT'})).json();break;}catch{await wait(50);}}assert.ok(target?.webSocketDebuggerUrl,'browser CDP endpoint');
+ const ws=browser.openSocket(target.webSocketDebuggerUrl),pending=new Map();await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});let sequence=0;
+ ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result);}};
+ const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
+ await call('Emulation.setDeviceMetricsOverride',{width:1320,height:930,deviceScaleFactor:1,mobile:false});
+ const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error('browser evaluation failed');return r.result?.value;};
+ const until=async expression=>{for(let i=0;i<200;i++){try{if(await evaluate(expression))return;}catch{}await wait(50);}throw Error('browser condition timed out: '+expression+' status='+await evaluate("document.getElementById('notice')?.textContent"));};
+ const click=id=>evaluate("document.getElementById('"+id+"').click()");
+ const tab=name=>evaluate('document.querySelector("[data-tab='+name+']").click()');
+ const size=async width=>{
+   await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<600});
+   await wait(160);
+   assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'overflow '+width);
+ };
+ async function capture(name){
+   const image=await call('Page.captureScreenshot',{format:'png'});
+   await fs.mkdir('evidence/runs/owner',{recursive:true});
+   await fs.writeFile('evidence/runs/owner/'+name+'.png',Buffer.from(image.data,'base64'));
+ }
+ await until("document.getElementById('entry')?.hidden===false");
+ await size(390);
+ await capture('login');
+ assert.equal(await evaluate("document.querySelector('link[rel=manifest]').href"),url+'manifest.webmanifest');
+ const manifest=await call('Page.getAppManifest');
+ assert.equal(JSON.parse(manifest.data).display,'standalone');
+ assert.deepEqual(manifest.errors.filter(e=>e.critical),[]);
+ for(const n of [192,512]){
+   assert.ok(await evaluate(`(async()=>{const img=new Image();img.src='/${n}.png';await img.decode();return img.naturalWidth===${n}&&img.naturalHeight===${n};})()`));
+ }
+ assert.deepEqual((await call('Page.getInstallabilityErrors')).installabilityErrors,[]);
+ await evaluate("document.getElementById('email').value='demo@example.test';document.getElementById('password').value="+JSON.stringify(password)+";document.getElementById('login').requestSubmit()");
+ await until("document.querySelector('#next .card')&&document.querySelector('#summary strong')");
+ assert.ok(await evaluate("document.body.innerText.includes('Ana Ejemplo')&&!document.body.innerText.includes('Bernard')"));
+ await size(390);await capture('inicio');
+ await size(1280);await capture('desktop');
+ await size(360);
+ await tab('appointments');await until("document.querySelector('#appointment-list article button')");
+ await evaluate("document.querySelector('#appointment-list article button').click()");
+ await until("document.querySelector('#appointment-history').innerText.includes('Cita creada')");
+ await size(390);await capture('agenda');
+ await tab('more');await tab('services');await until("document.querySelector('#service-list article')");
+ await click('new-service');
+ await evaluate("document.getElementById('service-name').value='Consulta';document.getElementById('service-form').requestSubmit()");
+ await until("document.getElementById('service-list').innerText.includes('Consulta')");
+ await size(390);await capture('servicios');
+ await tab('more');await tab('employees');await until("document.querySelector('#employee-list button')");
+ await evaluate("document.querySelector('#employee-list button').click()");
+ await size(360);
+ await evaluate("document.getElementById('employee-name').value='Sandra';document.getElementById('employee-form').requestSubmit()");
+ await until("document.getElementById('employee-list').innerText.includes('Sandra')");
+ await tab('clients');await until("document.querySelector('#contacts textarea')");
+ await size(390);await capture('clientes');
+ await evaluate("document.querySelector('#contacts textarea').value='En persona';document.querySelector('#contacts input').click();document.querySelector('#contacts button').click()");
+ await until("document.getElementById('contacts').innerText.includes('Autorizado')");
+ await call('Page.reload');
+ await until("document.querySelector('#summary strong')");
+ await click('logout');
+ await until("document.getElementById('entry')?.hidden===false");
+ assert.equal(await evaluate("sessionStorage.length+localStorage.length"),0);
+ reportPass({widths:[360,390,1280],manifest:true,native:false});
+});
