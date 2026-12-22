@@ -1,4 +1,7 @@
 // Uses the R0 Chromium/Edge fixture and teardown. Device metrics are responsive evidence only.
+import path from 'node:path';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
@@ -8,6 +11,7 @@ import {freeLoopbackPort} from './command-lock.mjs';
 import {httpClient} from './test-fixture.mjs';
 import {upgradeOwner,manageOwner} from './owner-admin.mjs';
 import {start} from './runtime.mjs';
+const run=promisify(execFile);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 test('owner PWA desktop and phone widths, real catalog, history, consent and sign-out',{timeout:180000},async t=>{
  const {s,running,launchBrowser,reportPass}=await browserFixture(t),port=await freeLoopbackPort();
@@ -81,5 +85,95 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
  await click('logout');
  await until("document.getElementById('entry')?.hidden===false");
  assert.equal(await evaluate("sessionStorage.length+localStorage.length"),0);
- reportPass({widths:[360,390,1280],manifest:true,native:false});
+ // Only observe request targets and headers. Never write links, cookies or request bodies to test logs.
+ const paths=[];
+ ws.addEventListener('message',e=>{
+   const msg=JSON.parse(e.data);
+   if(msg.method==='Network.requestWillBeSent'){
+     const r=msg.params.request;
+     paths.push([r.method,r.url,r.headers.Referer??'']);
+   }
+ });
+ await call('Network.enable');
+ const type=(id,value)=>evaluate("document.getElementById('"+id+"').value="+JSON.stringify(value));
+ const login=async(email,value)=>{
+   await until("document.getElementById('entry')?.hidden===false");
+   await type('email',email);await type('password',value);
+   await evaluate("document.getElementById('login').requestSubmit()");
+ };
+ const leave=async()=>{
+   await click('logout');
+   await until("document.getElementById('entry')?.hidden===false");
+ };
+ const operator=async(command,...args)=>{
+   const result=await run(process.execPath,['local/cli.mjs',command,'--state-dir',s.directory,'--confirm',s.id,...args]);
+   return JSON.parse(result.stdout);
+ };
+ await login('demo@example.test',password);
+ await until("document.querySelector('#summary strong')");
+ await tab('more');await tab('team');
+ await until("document.querySelector('[data-action=invite]')");
+ await evaluate("document.querySelector('[data-action=invite]').click()");
+ await until("document.getElementById('join-link')");
+ const invitation=await evaluate("document.getElementById('join-link').value");
+ await leave();
+ await call('Page.navigate',{url:invitation});
+ await until("location.hash===''&&document.getElementById('capability')?.hidden===false");
+ const staffEmail='demo-staff@example.test',staffPassword=randomUUID();
+ await click('register');
+ await type('flow-email',staffEmail);await type('flow-newPassword',staffPassword);
+ await click('flow-submit');
+ await until("document.getElementById('access-result').textContent.includes('Inicia sesión')");
+ await login(staffEmail,staffPassword);
+ await until("document.getElementById('join-request')");
+ await click('join-request');
+ await until("document.getElementById('membership').innerText.includes('Pendiente')");
+ assert.equal(await evaluate("document.getElementById('workspace').hidden"),true);
+ await leave();
+ await login('demo@example.test',password);
+ await until("document.querySelector('#summary strong')");
+ await tab('more');await tab('team');
+ await until("document.querySelector('[data-action=approve]')");
+ await evaluate("window.confirm=()=>true;document.querySelector('[data-action=approve]').click()");
+ await until("document.querySelector('[data-action=revoke]')");
+ await leave();
+ await login(staffEmail,staffPassword);
+ await until("document.getElementById('staff-schedule')?.hidden===false");
+ await size(360);
+ assert.ok(await evaluate("!document.body.innerText.includes('Administrar')&&document.getElementById('workspace').hidden"));
+ await leave();
+ await click('recover');await type('flow-email',staffEmail);await click('flow-submit');
+ await until("document.getElementById('access-result').textContent.includes('buzón')");
+ const reset=(await operator('test-mailbox','--email',staffEmail)).link;
+ assert.ok(reset?.includes('#reset='));
+ await call('Page.navigate',{url:reset});
+ await until("location.hash===''&&document.getElementById('reset-open')");
+ await click('reset-open');
+ const newPassword=randomUUID();
+ await type('flow-newPassword',newPassword);await click('flow-submit');
+ await until("document.getElementById('access-result').textContent.includes('actualizada')");
+ await login(staffEmail,newPassword);
+ await until("document.getElementById('staff-schedule')?.hidden===false");
+ await leave();
+ await click('google-login');
+ await until("document.getElementById('challenge-id')");
+ const id=await evaluate("document.getElementById('challenge-id').textContent");
+ assert.ok((await operator('test-google','--subject','independent-persona','--request',id)).approved);
+ await click('flow-submit');
+ await until("document.querySelector('#membership button')");
+ assert.equal(await evaluate("document.getElementById('staff-schedule').hidden"),true);
+ await leave();
+ // The operator displays links once. Only a fragment may carry the capability.
+ await call('Page.navigate',{url:invitation+'&reset=invalid'});
+ await until("location.hash===''&&document.getElementById('capability').textContent.includes('no es válido')");
+ const log=await fs.readFile(path.join(s.directory,'worker.log'),'utf8');
+ const links=[invitation,reset].map(x=>x.split('=').at(-1));
+ assert.ok(links.every(v=>!log.includes(v)&&v.length===64&&!paths.some(([,target,ref])=>target.includes(v)||ref.includes(v))));
+ for(const route of ['join','reset']){
+   assert.ok(paths.some(([method,target])=>method==='POST'&&target===url+'app/'+route));
+ }
+ const history=await call('Page.getNavigationHistory');
+ assert.ok(history.entries.every(row=>links.every(v=>!row.url.includes(v))));
+ assert.equal(await evaluate("sessionStorage.length+localStorage.length"),0);
+ reportPass({widths:[360,390,1280],manifest:true,staff:true,fragmentChecks:true,cliOnly:true,native:false});
 });

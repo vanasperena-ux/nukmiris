@@ -36,3 +36,15 @@ footer{border-top:1px solid #cedcd4;padding-top:16px}
  .fields{grid-template-columns:1fr}
  .interval input{max-width:100%;width:100%}
 }
+[hidden]{display:none!important}
+#login{margin-block:3vh}
+.minor{display:grid;gap:8px}
+.minor button{border:0;text-decoration:underline;padding:5px}
+#access-flow,#capability{max-width:500px;margin:14px auto}
+#access-result:empty{display:none}
+#access-result,#invitation:not(:empty){padding:16px;background:#e1eddb;border-radius:12px}
+#membership,#owner-access,#team-cards article{display:grid;gap:10px;align-content:start}
+#personal{max-width:720px;margin:auto}
+#invitation{margin-bottom:14px}
+#invitation input{width:100%}
+#team-cards .danger{color:#913628}

@@ -141,3 +141,40 @@ test('F-07 R0 adoption verifies files and backup, rejects partial application an
     await db.query('ROLLBACK');
   }finally{await db.end();}
 });
+
+test('015 to 016 rolls back as a unit and preserves only proven owner bindings and session ages',{timeout:180000},async t=>{
+  const {s}=await localFixture(t);
+  await stopWorker(s);
+  const db=new pg.Client(connection(s));await db.connect();
+  try{
+    await install014(db,s,randomUUID());
+    const prior=manifest[15];
+    await db.query(await fs.readFile(new URL('../src/infrastructure/postgres/'+prior.name,import.meta.url),'utf8'));
+    await db.query('INSERT INTO core.schema_migration(name,sha256) VALUES($1,$2)',[prior.name,prior.sha256]);
+    const original=await ledger(db);
+    const owner=(await db.query("SELECT * FROM core.membership WHERE role='OWNER'")).rows[0];
+    const orphan=(await db.query('INSERT INTO auth.account DEFAULT VALUES RETURNING id')).rows[0].id;
+    const ticket=randomBytes(32);
+    await db.query(`INSERT INTO auth.session(digest,account_id,issued_at,last_seen)
+      VALUES ($1,$2,now()-interval '29 days',now()-interval '1 day'),($3,$4,now(),now())`,
+      [ticket,owner.account_id,randomBytes(32),orphan]);
+    const times=async()=>(await db.query('SELECT issued_at,last_seen FROM auth.session WHERE digest=$1',[ticket])).rows[0];
+    const before=await times();
+    await assert.rejects(checkLedger(db),/upgrade_required/);
+    await db.query('CREATE TABLE auth.challenge(dummy int)');
+    await assert.rejects(upgradeOwner(s,s.id),/already exists/);
+    assert.deepEqual(await ledger(db),original);
+    assert.equal(await count(db),2);
+    assert.equal((await db.query("SELECT FROM pg_roles WHERE rolname='wp1_proof'")).rowCount,0);
+    await db.query('DROP TABLE auth.challenge');
+    const upgrade=await upgradeOwner(s,s.id);
+    assert.ok(upgrade.backup.coherent&&upgrade.backup.private);
+    assert.equal(await count(db),1);
+    assert.deepEqual(await times(),before);
+    assert.equal((await db.query('SELECT membership_id FROM auth.session')).rows[0].membership_id,owner.id);
+    assert.equal((await db.query('SELECT business FROM auth.resolve($1)',[ticket])).rows[0].business,'synthetic-a');
+    assert.equal((await upgradeOwner(s,s.id)).upgraded,false);
+    assert.deepEqual((await ledger(db)).filter(row=>row.name!==manifest[16].name),original);
+    await assert.rejects(db.query('UPDATE auth.session SET account_id=$1',[orphan]),/foreign key/);
+  }finally{await db.end();}
+});

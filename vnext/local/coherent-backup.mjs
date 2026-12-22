@@ -32,10 +32,13 @@ export async function restoreInteractive(directory,expected,target,{port=15432}=
  let s;try{
   s=await provision(target,{port});s.application={format:1,mode:'L2_SYNTHETIC_ONLY',restored:true};await replaceState(s);const admin=new pg.Client({...connection(s),database:'postgres'});await admin.connect();try{
     // pg_dump does not include cluster roles. Restored roles cannot log in.
-    await admin.query('CREATE ROLE wp1_auth NOLOGIN; CREATE ROLE wp1_auth_reader NOLOGIN BYPASSRLS');
+    await admin.query('CREATE ROLE wp1_proof NOLOGIN; CREATE ROLE wp1_auth NOLOGIN; CREATE ROLE wp1_auth_reader NOLOGIN BYPASSRLS');
     await admin.query('DROP DATABASE '+pg.escapeIdentifier(s.database));await admin.query('CREATE DATABASE '+pg.escapeIdentifier(s.database));}finally{await admin.end();}
   const remote='/tmp/local-'+randomUUID()+'.dump';try{await docker(['cp',path.join(path.resolve(directory),'database.dump'),s.container+':'+remote]);await docker(['exec',s.container,'pg_restore','--username=postgres','--exit-on-error','--dbname='+s.database,remote]);}finally{await docker(['exec',s.container,'rm','-f',remote]).catch(()=>{});}
   const db=new pg.Client(connection(s));await db.connect();try{
+    if((await db.query("SELECT to_regclass('auth.challenge') present")).rows[0].present){
+      await db.query("DELETE FROM auth.challenge; UPDATE core.staff_invite SET status='REVOKED' WHERE status IN ('PENDING','INVITED')");
+    }
     if((await db.query("SELECT to_regclass('auth.session') present")).rows[0].present)await db.query('DELETE FROM auth.session');
     await db.query("UPDATE core.business SET status='SUSPENDED',dispatch_enabled=false,revision=revision+1,recovery_epoch=recovery_epoch+1");const row=(await db.query("SELECT bool_and(status='SUSPENDED' AND NOT dispatch_enabled) inert FROM core.business")).rows[0];if(!row.inert)throw Error('restore_not_inert');}finally{await db.end();}
   await fs.mkdir(path.join(s.directory,'custody'),{mode:0o700});await protect(path.join(s.directory,'custody'));for(const file of files.slice(1))await fs.writeFile(path.join(s.directory,file),await fs.readFile(path.join(directory,file)),{flag:'wx',mode:0o600});

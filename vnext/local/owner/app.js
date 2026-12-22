@@ -75,6 +75,8 @@ async function contacts(v){
 
 async function show(tab){
   const current=++version;
+  $('invitation').replaceChildren();
+  closeFlow();
   notice('');
   for(const section of document.querySelectorAll('#workspace > section'))section.hidden=section.id!==tab;
   const selected=['services','employees'].includes(tab)?'more':tab;
@@ -87,6 +89,8 @@ async function show(tab){
   try{
     if(tab==='home'){await refresh();await overview(current);}
     if(tab==='appointments')await appointments();
+    if(tab==='team')await teamAccess();
+    if(tab==='identity')await accessPanel($('owner-access'));
     if(tab==='clients')await contacts(current);
     if(tab==='services'||tab==='employees')await refresh();
   }catch(e){notice(e.message,true);}
@@ -95,10 +99,19 @@ async function show(tab){
 async function enter(){
   const me=await api('/app/me',null,null);
   owner=me;
-  businesses=[{id:me.businessId,timeZone:me.timeZone}];
-  $('title').textContent=me.title;
   $('entry').hidden=true;
-  $('workspace').hidden=$('logout').hidden=false;
+  $('logout').hidden=false;
+  $('title').textContent=me.title??'Mi cuenta';
+  closeFlow();
+  displayLink();
+  if(me.role!=='OWNER'){
+    $('personal').hidden=false;
+    await accessPanel($('membership'));
+    if(me.role==='EMPLOYEE')await assigned();
+    return;
+  }
+  businesses=[{id:me.businessId,timeZone:me.timeZone}];
+  $('workspace').hidden=false;
   await show('home');
 }
 $('login').onsubmit=async e=>{
@@ -129,4 +142,8 @@ document.addEventListener('visibilitychange',async()=>{
     catch{location.reload();}
   }
 });
-enter().catch(()=>{$('entry').hidden=false;});
+enter().catch(()=>{
+  if(owner){$('access-result').textContent=es.offline;return;}
+  $('entry').hidden=false;
+  displayLink();
+});

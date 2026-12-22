@@ -24,10 +24,15 @@ test('both listener inventories are explicit, with separate authority',async()=>
   const code=await readFile(new URL('./booking-worker.mjs',import.meta.url),'utf8');
   const paths=new Set([...code.matchAll(/'(\/[^']*)'/g)].map(m=>m[1]).filter(x=>x!=='/api/owner/'));
   assert.deepEqual(paths,new Set(fixturePaths));
-  assert.deepEqual(inventory.owner,['GET /app/me','POST /app/logout','GET /app/catalog','POST /app/save',
-    'GET /app/appointments','GET /app/consent','POST /app/consent']);
-  assert.deepEqual(inventory.public,['GET /','GET /app.js','GET /es.js','GET /style.css','GET /views.js',
-    'GET /base.css','GET /manifest.webmanifest','GET /icon.svg','GET /192.png','GET /512.png','POST /app/login']);
+  assert.deepEqual(inventory.session,['GET /app/me','POST /app/logout','POST /app/join','GET /app/request-status']);
+  assert.deepEqual(inventory.employee,['GET /app/assigned']);
+  assert.deepEqual(inventory.bound,['POST /app/link-start','POST /app/link-finish','POST /app/unlink']);
+  assert.deepEqual(inventory.owner,['GET /app/catalog','POST /app/save',
+    'GET /app/appointments','GET /app/consent','POST /app/consent','GET /app/team','POST /app/team']);
+  assert.deepEqual(inventory.public,['GET /','GET /fragment.js','GET /app.js','GET /access.js','GET /es.js','GET /style.css','GET /views.js',
+    'GET /base.css','GET /manifest.webmanifest','GET /icon.svg','GET /192.png','GET /512.png','POST /app/login',
+    'POST /app/register','POST /app/recover','POST /app/reset-start','POST /app/reset',
+    'POST /app/google-start','POST /app/google-finish']);
 });
 
 async function snapshot(db){
@@ -143,7 +148,7 @@ test('accepted R0 to owner alpha, isolation, rotation, consent, restart and iner
       assert.match(cookie,/HttpOnly; SameSite=Strict; Max-Age=2592000/);
       return {cookie:cookie.split(';')[0],'x-app-csrf':(await r.json()).csrf};
     };
-    for(const route of inventory.owner){
+    for(const route of [...inventory.session,...inventory.owner,...inventory.employee,...inventory.bound]){
       const [method,url]=route.split(' ');
       for(const credentials of [{},{cookie:fixture.cookie},{'x-owner-session':old.token},oldHeaders]){
         const r=await request(url,method==='POST'?{}:null,credentials);
@@ -164,9 +169,13 @@ test('accepted R0 to owner alpha, isolation, rotation, consent, restart and iner
         const res=await fetch(origin+'/app/logout',{method:'POST',headers,body});
         assert.ok([400,413].includes(res.status));
       }
-      for(const route of [...inventory.owner,...inventory.public].filter(x=>x.startsWith('POST '))){
+      for(const route of Object.values(inventory).flat().filter(x=>x.startsWith('POST '))){
         const res=await fetch('http://127.0.0.1:'+port+route.slice(5),{method:'POST',headers,body:'{}'});
         assert.equal(res.status,403);
+        for(const extra of [{'sec-fetch-site':'cross-site'},{origin:'https://foreign.invalid'},{'content-type':'text/plain'}]){
+          const denied=await fetch(origin+route.slice(5),{method:'POST',headers:{...headers,...extra},body:'{}'});
+          assert.equal(denied.status,403);
+        }
       }
       assert.equal((await request('/app/me',null,alice)).status,200);
     });
@@ -293,6 +302,8 @@ test('accepted R0 to owner alpha, isolation, rotation, consent, restart and iner
     const active=await login(b);
     await stopWorker(s);await start(s,0);
     assert.equal((await request('/app/me',null,active)).status,200);
+    assert.equal((await request('/app/recover',{email:email(b)})).status,200);
+    assert.equal((await db.query('SELECT FROM auth.challenge')).rowCount,1);
     for(let i=0;i<10;i++)await request('/app/login',{email:'invalid',password});
     assert.equal((await request('/app/login',{email:email(b),password})).status,429);
     const saved=await backup(s);
@@ -302,7 +313,11 @@ test('accepted R0 to owner alpha, isolation, rotation, consent, restart and iner
     try{
       await assert.rejects(start(restored),/inert/);
       const check=new pg.Client(connection(restored));await check.connect();
-      try{assert.equal((await check.query('SELECT * FROM auth.session')).rowCount,0);}
+      try{
+        assert.equal((await check.query('SELECT * FROM auth.session')).rowCount,0);
+        assert.equal((await check.query('SELECT FROM auth.challenge')).rowCount,0);
+        assert.equal((await check.query("SELECT rolcanlogin FROM pg_roles WHERE rolname='wp1_proof'")).rows[0].rolcanlogin,false);
+      }
       finally{await check.end();}
     }finally{await destroy(restored);}
   }finally{await db.end();}
