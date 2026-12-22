@@ -6,6 +6,8 @@ The owner formally accepted [3fc6d16](evidence/r1-1-alpha/WINDOWS.md) and approv
 
 [Requirements](R1-FUNCTIONAL-REQUIREMENTS.md) · [Register](NUKMIRIS_FEATURE_REGISTER.md) · [Roadmap](RELEASE_ROADMAP.md) · [Acceptance](R1-ACCEPTANCE-PLAN.md)
 
+**Current stop.** [PR #37](https://github.com/vanasperena-ux/nukmiris/pull/37) implements the first β increment at [612153be81192ddb8a9c7a4063dd0f7e5ff15bc3](https://github.com/vanasperena-ux/nukmiris/commit/612153be81192ddb8a9c7a4063dd0f7e5ff15bc3). [Focused results and independent Claude review request](evidence/r1-1-beta-1/README.md). Both simulation controls use CLI only. Independent review is pending. No PR 2 or PR 3 work has started.
+
 ## Decision record
 
 All 15 allocations and all 31 scenarios remain. The subsequent owner walkthrough supersedes the original four-tab navigation and refines service picker, price toggle, consent; see amendment for all feedback and proposed allocation. The owner's clarifications A and B supersede the preliminary minute list and the proposed same-function gate on manual notices. Technical proposals below go to independent review. Reopen product decisions only if a genuine conflict or material limitation emerges.

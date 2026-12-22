@@ -2,6 +2,19 @@
 
 **Decision pending for each route.** This is a design assessment of [Claude’s recommendations, §6](https://github.com/vanasperena-ux/nukmiris/pull/36#issuecomment-7932704816). No phone, network, certificate, listener, DNS, firewall or forwarding change is authorized. No device behavior was tested. The [β handoff](R1-PLANNING-HANDOFF.md) remains the product and access contract.
 
+## Review inputs from β PR 1
+
+The [PR #37 identity boundary](evidence/r1-1-beta-1/README.md) runs only on desktop loopback. The synthetic mailbox, reset cancellation and Google approvals have no browser route. Before considering either transport, require its own decision record with the exact integrated build, designated equipment, test window, scoped approval, failure conditions and rollback owner. These items remain open.
+
+| Question for the independent reviewer | Android USB | iPhone Personal Hotspot |
+|---|---|---|
+| Can the application origin remain exclusive? | Establish that only the intended reverse exists, no other device-local service can collect host cookies and the mapping is unreachable from a peer. | Establish unique name resolution, reachability from the hotspot host, a stable private address and denial from any non-approved client. |
+| What must change from desktop PR 1? | The existing desktop cookie is insufficient. Prove the strict prefixed cookie and install behavior on the intended Chrome version without any weaker fallback. | The desktop listener pins localhost. Require separate reviewed HTTPS origin handling for cookies, Host, Origin and CSRF without accepting forwarded authorities. |
+| How are new identity flows kept private? | Test fragment removal, credential exchange in the same installed context, and operator challenge completion on the PC. Never reverse an operator port. | Team and mailbox links currently target desktop localhost. Require an approved origin-aware link generator and a private delivery method before testing a phone link. Never copy desktop credentials or depend on Safari session sharing. |
+| When must evaluation stop? | Stop for an ambiguous mapping, shared cookie risk or missing install, expiry or teardown proof. | Stop for an unverified trust constraint, broader firewall reachability, extra client, unintended cost or incomplete trust removal. |
+
+For each route independently report **approved for a bounded trial**, **changes required** or **rejected** with reasons. Reviewer approval alone does not authorize connection. Obtain explicit owner permission as well. Retain both native devices in final acceptance.
+
 ## Decision sequence
 
 1. **Paper review now.** Independently approve or reject each topology, authority boundary, exact proposed host and port, certificate and key custody where applicable, negative tests, stop conditions, cleanup and permitted test equipment. Record the reviewer, owner authorization, duration and exact candidate. A β coding decision grants no device permission.
