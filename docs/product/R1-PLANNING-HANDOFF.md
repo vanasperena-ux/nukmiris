@@ -1,7 +1,7 @@
 # NukMiris R1.1 implementation proposal and independent review handoff
 
-**Planning conclusion · v1.6 · α independent review reconciliation**
-Design reviewed. Owner authorized α only. Partial owner walkthrough and design amendment: [R1-ALPHA-OWNER-FEEDBACK.md](R1-ALPHA-OWNER-FEEDBACK.md). Claude reviewed d43af45. Bounded pre-β corrections are authorized. Final α acceptance and β implementation require owner decisions.
+**Planning conclusion · v1.7 · Final β proposal for owner decision**
+Design reviewed. Owner authorized α only. Partial owner walkthrough and design amendment: [R1-ALPHA-OWNER-FEEDBACK.md](R1-ALPHA-OWNER-FEEDBACK.md). Claude completed the focused review on 3fc6d16. The corrected Windows walkthrough remains open. Final α acceptance and β implementation require owner decisions.
 
 [Requirements](R1-FUNCTIONAL-REQUIREMENTS.md) · [Register](NUKMIRIS_FEATURE_REGISTER.md) · [Roadmap](RELEASE_ROADMAP.md) · [Acceptance](R1-ACCEPTANCE-PLAN.md)
 
@@ -44,6 +44,8 @@ The owner accepted [Claude's conditional GO](https://github.com/vanasperena-ux/n
 
 ### B1 — Separate listeners
 
+The table describes the α baseline. PR 1 must extend this inventory under B-3 below. The hyphenated B-1 to B-3 are the focused review additions, distinct from the earlier B1–B4 architecture conditions.
+
 Use an independent application listener in the local worker, strict origin/host checks, distinct credentials, no fallback router. Keep the R0 harness intact. Cookies are not port-isolated. Separate hosts or scope app cookies by path and never accept fixture grants in the app. Test an exhaustive allowlist and unknown routes on both ports.
 
 | Interface | Permitted surface |
@@ -65,7 +67,7 @@ In β preserve effective timezones and reject timezone changes with non-cancelle
 
 ### B4 — Device gates
 
-Use responsive desktop evidence while preparing connectivity. Separately review Android Chrome USB loopback forwarding and iPhone Safari locally trusted HTTPS on an isolated private network. Only the app may be reachable. Verify host, TLS, credential scope and denial of fixture access before any device connection. No public tunnels. Record both models, OS and browser versions. On each install from browser, launch standalone, sign in inside the installation, close/relaunch, verify persistence, logout and revocation. Safari and the installed app may have separate cookies. Windows 11 Edge is the desktop gate.
+Use desktop evidence while preparing the [separate transport review](R1-1-MOBILE-TRANSPORT.md). Evaluate Android USB-only localhost and iPhone app-only HTTPS separately. Both require independent security review and explicit authorization before any device connection or network or trust change. Keep desktop listeners on loopback. Require native install, standalone sign-in, relaunch, expiry, logout and revocation on each approved route. Retain integrated Windows 11/Edge acceptance.
 
 ## R1.1 candidate gates
 
@@ -75,21 +77,55 @@ Use responsive desktop evidence while preparing connectivity. Separately review 
 
 Keep 001–015 files immutable after application. Share ordered manifest and checksums across fresh runtime, test provisioning and upgrade. Reject unknown fingerprints or divergent ledger. Take a verified coherent backup with writers stopped. Apply numbered migrations transactionally. Replace existing functions only through subsequent numbered migrations, including RM1. On failure roll back, preserve evidence, never reactivate or replay uncertain work. Restore into an isolated inert profile and invalidate sessions.
 
-## β proposal after the independent review
+## Final β proposal for owner decision
 
-[Claude’s implementation review](https://github.com/vanasperena-ux/nukmiris/pull/36#issuecomment-7930693421) gives **CONDITIONAL GO** for both α acceptance and starting β. The [review reconciliation and correction evidence](evidence/r1-1-alpha/README.md) separate the two SHAs and the [owner’s native Windows result](evidence/r1-1-alpha/WINDOWS.md). The owner closed the DEF-α-01 default Windows walkthrough for d43af45. Native Windows acceptance of 3fc6d16 and migration 015 remains unverified. Independent review of the corrections and a separate owner decision precede any β code. This section supersedes earlier timing suggestions for the Agenda merge. All 22 product decisions, 15 NM allocations and AT-01–31 remain. The correction candidate is [3fc6d16c3649466db30e21f9750eea3e0f667dd7](https://github.com/vanasperena-ux/nukmiris/commit/3fc6d16c3649466db30e21f9750eea3e0f667dd7).
+[Claude’s focused review](https://github.com/vanasperena-ux/nukmiris/pull/36#issuecomment-7932704816) examined [3fc6d16c3649466db30e21f9750eea3e0f667dd7](https://github.com/vanasperena-ux/nukmiris/commit/3fc6d16c3649466db30e21f9750eea3e0f667dd7). F-01 and F-07 are closed, F-02 and F-03 corrected, and the [regression record](evidence/r1-1-alpha/README.md) accepted for this scope. No new code defect was reported. The review gives conditional GO for α acceptance and for the three β PRs.
+
+| Condition | Current decision | Evidence still needed |
+|---|---|---|
+| A-1 | **Open.** The [default Windows walkthrough](evidence/r1-1-alpha/WINDOWS.md) passed on d43af45. The owner will repeat it on 3fc6d16 because owner-init and the upgrade path changed. | Owner result on the exact corrected SHA. No β merge or acceptance before A-1. |
+| B-1 | **Closed in design.** PR 1 binds one membership or restricts an unbound session to four operations. | SQL and HTTP scope, rotation, isolation and expiry tests below. |
+| B-2 | **Closed in design.** Fragment delivery, immediate removal and POST exchange only. | Confidentiality, refusal and single-use tests below. |
+| B-3 | **Closed in design.** Operator-only mailbox and Google simulator with separate inventories. | Exhaustive authority and route tests below. |
+| Phones | **Blocked pending separate review and authorization.** | Approved transport plan, isolated preflight, then actual device evidence and teardown. |
+
+These design decisions precede PR 1. No β code has been authorized by this document. Ask the owner for a separate implementation decision. The integrated review and final owner gates remain. All 22 product decisions, 15 NM allocations and AT-01–31 remain. The allocation below supersedes earlier timing suggestions for the Agenda merge.
+
+### Delivery sequence after authorization
+
+| PR | Proposed change boundary | Exit gate before dependent work |
+|---|---|---|
+| 1 · access | Next numbered migration after 015 and manifest, auth functions and session schema, owner administration, application and fixture inventories, staff registration and assigned reads, synthetic identity and recovery. | AT-03 remainder, AT-04, access portion of AT-05 and AT-26. Verify B-1–3, N-1–3, grants, guarded R0/014/015 upgrades, rollback, restore and cross-tenant denial. |
+| 2 · business setup | Subsequent profile and progress migration, tenant-scoped profile operations and shared setup/settings forms. Depends on PR 1 authorization and migration ledger. | B3 offer and snapshot equality, resumable setup, owner-only reads and writes, delivered AT-01/02/31 portions. |
+| 3 · presentation and integration | Approved shell and Spanish copy only, installed-app behavior, integration tests and evidence. Depends on the two preceding interfaces. | AT-26, integrated AT-27/28 including Windows 11/Edge, delivered AT-29 portions and native phone checks after the separate device gate. Record remaining scenario coverage explicitly. |
+
+Keep each PR independently reviewable. Run the corresponding migration and failure cases on disposable synthetic profiles. Preserve attendance receipts, UNKNOWN holds and idempotency. Do not reopen service order, automation, consent, scheduling or Agenda scope in these PRs.
 
 ### Proposed β PR 1 · identity, membership and employee access
 
 **Data model.** Start after migration 015. Add subsequent numbered migrations in dependency order. Keep account, issuer identities, local credentials, sessions and recovery in auth. Add EMPLOYEE to the fixed role check. Only Owner and Employee can be active. Keep the protected last owner and existing owner uniqueness. A business may schedule an employee without an account. An owner can also provide services. Do not infer an account link from names, phone numbers or email.
 
-Require a non-null composite business and employee reference for employee memberships. Keep one account membership per business and one user per employee card. Keep historical approval and revocation events even when a binding is replaced. Joining invitations, requests, memberships and employee data use forced tenant RLS. Before approval a restricted function may accept a token and return a generic status, without exposing business records. Bind every active session to one approved membership and account. Do not select the first matching membership when multiple businesses exist. Require an explicit authorized choice and rotate before switching. Recheck session digest, expiry, account, business, membership state, role and linked staff status on every read and write. Keep SQL definer privileges narrow and search paths fixed. No login role may accept a client-supplied role or mint a session from public identity data.
+Require a non-null composite business and employee reference for employee memberships. Keep one account membership per business and one user per employee card. Keep historical approval and revocation events even when a binding is replaced. Joining invitations, requests, memberships and employee data use forced tenant RLS. Before approval a restricted function may accept a token and return a generic status, without exposing business records. Every tenant operation requires a bound session. An authenticated staff account may have no membership yet. Never infer a tenant from the first matching row. Recheck session digest, expiry, account, business, membership state, role and linked staff status on every read and write. Keep SQL definer privileges narrow and search paths fixed. No login role may accept a client-supplied role or mint a session from public identity data.
+
+#### B-1 · Explicit session binding and restricted staff access
+
+Add nullable `auth.session.membership_id` in the first new migration. Enforce a composite foreign key from the session’s membership and account to a unique pair on `core.membership(id, account_id)`. Retain the account foreign key. NULL means authenticated but unbound, never global access. Backfill existing owner sessions only from a unique, enabled, approved owner account and active business. Revoke rows without a provable binding. Preserve their original timestamps on backfill. Test under forced tenant RLS and inspect effective grants. Replace the 014 resolver and 015 issuance logic through the numbered migration only, preserving the F-01 proof check. Test an injected failure before commit and restore into an inert profile.
+
+- **Issue.** Require password or verified identity proof. A staff account with no approved membership can receive only an unbound session. With several eligible memberships require an explicit choice among server-issued, account-scoped opaque handles. Keep the existing single eligible owner path. Reject raw tenant or role claims.
+- **Resolve.** `auth.resolve()` returns at most one row. Join the selected membership by both membership ID and account ID. An unbound result has no business, role or employee. Missing, disabled, revoked or stale bindings fail closed with no fallback. Derive tenant, role and employee entirely from current server state. Recheck on every request and immediately before protected changes.
+- **Unbound allowlist.** Allow exactly `me`, `join`, `request status` and `logout` in both the listener and restricted SQL functions. Return only the caller’s minimal identity, opaque choices for their own approved memberships and generic status of their own requests. No business records, employee directory or other applicants. A valid unbound session gets HTTP 403 on every tenant route, including reads. Missing or invalid sessions get 401. Public authentication endpoints never use an unbound ticket as proof of authority.
+- **Bind and switch.** Use an explicit CSRF-protected POST under `join` for selection of an already approved membership. Redeeming an invite creates only a pending request. Polling status never grants access. A bound user can explicitly switch with the same selection operation. Check the current ticket and target under lock, including ownership, live approval, business and staff state. In one transaction invalidate the old digest and issue a fresh random ticket digest for the selected membership. Rotate CSRF, set the new cookie only after commit, clear old tenant views and deny stale tabs. Never mutate an existing ticket into a stronger session.
+- **N-3 · absolute expiry.** Carry the original `issued_at` through bind, switch and other rotations within a login. Check expiry before rotating. Cap cookie lifetime at the remaining absolute lifetime. Valid activity may refresh `last_seen`. Expire at 14 idle days or 30 days from original issuance, whichever arrives first. Only fresh authentication can start a new absolute window.
+
+**Proof required.** Exercise zero, one and two memberships, including different roles and staff IDs. Select A, require exactly A and deny B’s IDs. Switch to B and require exactly B, the old ticket and CSRF unusable. Probe every tenant route unbound and repeat directly through the restricted SQL role. Assert zero disclosure or change. Race two binds and revocation against selection. At most one rotation wins and revoked access cannot survive. Use a fixed clock with recent activity to bind and switch just before day 30, reject at day 30 and separately test exactly 14 idle days.
+
+#### Membership lifecycle
 
 | State or operation | Server rule |
 |---|---|
 | Independent employee registration | Local or synthetic Google identity can request access. No implicit tenant membership. |
 | Invite and request | Owner selects an existing employee card. Issue at least 128 random bits, scoped to tenant and card. Store only a digest. Expire at 24 hours. Consume once to create a pending request in one transaction. A pending request grants no access. |
-| Approval | Current owner revalidates business, employee, request and exact account. Require active staff, enforce uniqueness under concurrency and record actor and time. Revoke competing invites. Require a new session after approval. |
+| Approval | Current owner revalidates business, employee, request and exact account. Require active staff, enforce uniqueness under concurrency and record actor and time. Revoke competing invites. Require a fresh bound ticket after approval through the explicit rotation above. |
 | Denial, unlinking or revocation | Invalidate grants and sessions transactionally. Deny the next read and write, including stale tabs. Require a fresh request for renewed access. Do not delete appointment history. |
 | Employee deactivation | Suspend linked access, revoke sessions and pending invitations, inform the owner and retain bookings. Reactivating a schedule does not silently reinstate access. Explicit owner reapproval is required. |
 | Owner | Full permitted tenant administration, including staff linkage, catalog, consent and settings. Keep last-owner protection. No impersonation or arbitrary tenant selector. |
@@ -97,13 +133,42 @@ Require a non-null composite business and employee reference for employee member
 
 Update the 014 owner-only trigger through a numbered change that permits employee lifecycle updates while preserving last-owner and owner-transfer restrictions. Extend session resolution with role, membership and linked employee ID. Use dedicated assigned queries and server authorization for reads as well as mutations. Test reassignment between read and submit, guessed IDs, denial after suspension and transaction races. Keep fixture and operator authority outside accounts.
 
-**Synthetic identity.** Use a local test issuer separate from live Google. The immutable key is (issuer, subject). Validate the synthetic assertion against the configured issuer, audience, expiry, server-created state and single-use nonce. Use the local test adapter and synthetic keys only. Map an existing binding directly. An unbound staff identity starts without business access. Linking requires recent authenticated proof of the first account and fresh proof of the second identity. Reject email-only matches, account collisions, replay and unlinking the last sign-in method. Enforce uniqueness atomically and audit, rotate or revoke sessions on changes. The login role must have no generic identity-to-session function. Require a fresh proof even when the subject is known. One option is a restricted verifier outside the login role that records an expiring one-use proof digest bound to the account, issuer, subject, purpose and initiating browser after successful validation. The login role can consume it once inside issuance and cannot create or read proof records. Verify direct SQL denial without proof. Keep this verifier local and in-process. No live credentials, provider screens, external linking or actual email.
+**Synthetic identity.** Use a local test issuer separate from live Google. The immutable key is (issuer, subject). Validate the synthetic assertion against the configured issuer, audience, expiry, server-created state and single-use nonce. Use the local test adapter and synthetic keys only. Map an existing binding directly. An unbound staff identity starts without business access. Linking requires recent authenticated proof of the first account and fresh proof of the second identity. Reject email-only matches, account collisions, replay and unlinking the last sign-in method. Enforce uniqueness atomically and audit, rotate or revoke sessions on changes. The login role must have no generic identity-to-session function. Require a fresh proof even when the subject is known.
+
+**N-1 · limited proof boundary.** Verify the synthetic assertion in Node. Use one table of short-lived proofs and a restricted definer function for a separate verifier credential to write a single-use digest bound to account, issuer, subject, purpose and the initiating browser challenge. Consume it atomically inside issuance or linking. The login role cannot create or read proof rows. Reject a known subject alone, wrong audience or purpose, cross-browser reuse, stale proof and parallel redemption. A stolen login-role credential alone cannot manufacture this proof. The same process holds both credentials, so process compromise remains outside this protection. No external identity service or production infrastructure.
 
 The simulator proves local validation, identity binding and rejection behavior only. A real Google flow needs separate owner authorization, approved registration and callback origins, reviewed authorization-code handling with PKCE and provider key verification. PWA installation gives no provider authority. Neither the simulator nor browser installation proves live Google consent or real mailbox delivery.
 
 **Recovery.** Return a uniform response and rate-limit by request source and account. Deliver an opaque random token to the isolated synthetic mailbox only. Store a digest scoped to account, credential version and purpose. Expire at 15 minutes because reset changes a credential. In one transaction require current version, consume once, update the salted password, invalidate other reset tokens and revoke all sessions. Require fresh login. Never log raw tokens or promote a membership. Test expiry exactly at the boundary, wrong-purpose use, two simultaneous redemptions, replay after reset and disabled accounts. Joining has a longer lifetime because human approval is still required.
 
+#### B-2 · Confidential join and recovery transport
+
+Use `/#join=…` and `/#reset=…` on the exact app origin. Tokens are opaque, revocable and purpose-bound. Retain 24-hour joining with owner approval and 15-minute recovery with session revocation. Never place a token in a path, query, redirect, cookie or analytics event.
+
+1. Serve the initial shell directly with no redirect. The browser omits the fragment from the HTTP request. Before loading optional resources, read one well-formed token into transient memory and immediately replace the history entry with the clean path using `history.replaceState`. Reject duplicates and mixed purposes. No persistent storage, service-worker cache, console output or third-party scripts. If state is lost, reopen the original link.
+2. Exchange only by explicit same-origin JSON POST in the body. Join requires the authenticated applicant and session CSRF. Reset requires a short-lived browser challenge and origin/CSRF validation before committing the new credential. Validate before atomic consumption, throttle and deny replay. GET, link previews and reloads have no effect. Clear transient values after use, cancellation or navigation.
+3. Send `Referrer-Policy: no-referrer` and `Cache-Control: no-store` on every app response including shell, assets, errors and redirects if any. Suppress body logging at every layer, including database parameters, debug traces, access logs, exception reporting and test artifacts. Scrub the fragment even on errors. Possession of the original link remains sensitive.
+4. Use unique synthetic sentinel tokens for success, expired, rejected, replay and interrupted flows. Require zero raw or encoded matches in request lines, server logs, Referer headers, exchange responses, stored URLs after cleanup, Back navigation or saved artifacts. Separate the one-time authorized link display from redemption. Inspect the designated POST in memory only. Omit raw targets from error logs even when rejecting a path or query. Verify headers on success and failure, wrong origin, wrong purpose, query/path rejection using separate invalid inputs, duplicate fragments, scanner GET and two competing submissions. Exactly one valid redemption may commit.
+
+#### B-3 · Operator-only simulation and route inventory
+
+Extend the original B1 test in `vnext/local/owner.test.mjs` with an independently enumerated list of allowed method/path pairs per surface. The names below are proposed for PR 1. Require exact equality with registered handlers, including static assets. Any unclassified addition fails the test.
+
+| Surface | Proposed operations and limits |
+|---|---|
+| Application public | Existing assets and password login, staff registration, recovery request and reset POSTs, start and finish a browser-bound synthetic sign-in challenge. Show only the user-facing sign-in action and generic waiting/result state. |
+| Application unbound | GET /app/me, POST /app/join, GET /app/request-status, POST /app/logout only. SQL mirrors the four operations. |
+| Application bound | Session controls, authorized selection, linking with fresh proof, owner-only invitations and approval, assigned staff reads or existing owner routes according to role. No mailbox, assertion minting, persona chooser or simulation controls. |
+| Operator fixture only | Keep the existing R0 inventory. Add GET /fixture/mailbox, GET /fixture/google and POST /fixture/google/decide on numeric loopback 3077 with operator authority, or implement them exclusively in CLI and register no HTTP equivalents. No shared assets or fallback route on the app. |
+| Any future phone route | App inventory only. No operator or fixture handlers, redirects to 3077, mailbox contents, simulator UI or provider credentials. |
+
+The operator handles the synthetic message or approves the test challenge locally. Only the browser-bound result may complete login. Never forward the fixture or share its grants with the app. Keep recovery links out of routine app responses and logs.
+
+**Inventory tests.** Traverse every operator method/path and its assets on the app and proposed phone handler with anonymous, unbound, owner, employee and fixture credentials. Require 404 for absent handlers or earlier 403 for forbidden authority, zero content or state changes and no redirect to operator UI. Test wrong verbs, unknown paths, encoded aliases and credential crossover both ways. On the fixture, deny app cookies and unauthenticated access, then prove the authorized operator path succeeds. For CLI-only controls assert absence on every HTTP surface. Exercise phone handler inventories locally before any device test. Repeat over each independently approved transport later.
+
 ### Proposed β PR 2 · Mi negocio and resumable setup
+
+**N-2 · onboarding scope.** Owners remain CLI-provisioned in R1.1. Guided setup starts only after provisioning and authenticated owner access to an existing business. No web tenant creation, owner signup, subscription or billing. Independent employee registration does not provision a business. Test that a staff or unbound login cannot create a tenant, claim ownership or start setup.
 
 Provide owner-only setup and **Configuración → Mi negocio** using the same profile and validation. Save progress per business and resume after restart. Require the commercial name, effective timezone and currency. Capture opening hours in setup and require them before automated booking. Optional category, logo, address, map link, phone, email and site remain data fields. Keep the integration WhatsApp number separate. No external lookup or channel activation. Import remains optional and deferred until R1.5.
 
@@ -113,12 +178,7 @@ Keep the familiar R0 views and Spanish labels. The β proposal includes only sma
 
 ### Independent mobile transport review before any connection
 
-**Threat model.** The operator controls a trusted computer. Desktop HTTP remains loopback only. The fixture and application share a worker and use separate credentials. Cookies are host-scoped across ports. A path or different port alone does not isolate them. No public tunnel, router forwarding, cloud relay, general proxy, fixture route or wildcard Host/Origin. The following routes are proposals only. Approve the exact TLS, certificate trust, address, firewall and teardown plan independently before connecting either phone.
-
-- **Android Chrome.** Prefer a temporary authorized USB debugging session and one ADB reverse mapping to an app-only loopback TLS endpoint. Use a unique device-resolved app hostname mapped to device loopback with a trusted matching certificate, if supported. Verify name resolution, certificate trust and standalone relaunch first. If that isolation cannot be established, stop and review the restricted private HTTPS alternative used for iPhone. No blanket localhost exception. Remove the mapping and USB authorization afterward.
-- **iPhone Safari.** Use a temporary app-only HTTPS listener on an isolated private interface with a dedicated hostname, trusted matching local certificate, and host firewall restricted to the selected phone. No other service shares the hostname. Restrict ingress to one app port. Do not bind the fixture, database, CDP or control ports to that interface. Remove trust, firewall rule, local DNS and listener after testing.
-- **Both routes.** Serve only the allowlisted application handler, preferably directly over TLS. Pin the exact host, port and origin. Reject alternate or forwarded authorities, cross-site requests, fixture credentials and wrong content types. Issue a separate Secure, HttpOnly, SameSite=Strict, Path=/, host-only `__Host-` cookie without Domain. Enforce per-session CSRF, opaque random tickets, digest storage, rotation, 14-day idle and 30-day absolute expiry, no-store and no private Web Storage. Do not reuse desktop cookies or authorize on device identity. Exercise duplicate cookies, old sessions and revoked access in standalone mode.
-- **Evidence gate.** Before a device connects verify listener bindings and route inventory from the host and a permitted isolated test client. Require fixture port 3077 and operator/database surfaces unreachable, and denied paths on the app including health, persona, fault, backup and stop. Then record phone model, OS, browser version, exact SHA and approved route. Install via Safari and Chrome on actual devices. Test launch, login, close/reopen, forms, session expiry, sign-out, revocation, wrong tenant, offline failure and cleanup. Browser emulation and manifest checks are preliminary. Run one full Windows 11/Edge gate on integrated β.
+[Transport assessment and security review checklist](R1-1-MOBILE-TRANSPORT.md) covers the proposed one-port Android USB localhost route, restricted HTTPS fallback and iPhone Personal Hotspot option. None is authorized. Require a reviewed cookie and origin boundary, verification of fixture exclusion, a negative test from an isolated second client, and a teardown plan. No public tunnel. No device, certificate, listener, firewall or network changes under this handoff. Fail closed if iPhone hostname resolution, root constraints or Android cookie isolation cannot be demonstrated.
 
 ### Proposed β PR 3 · bounded presentation and integration
 
@@ -182,4 +242,4 @@ Assume existing local adapters, synthetic data, accessible devices and ordinary 
 
 ## Independent review
 
-Review the pre-β correction against d43af45 and the B1/B2 safeguards on the exact SHA in the [review request](evidence/r1-1-alpha/README.md). Review B3/B4 separately before integration and review device transport before connecting any phone. Report evidence and smallest remedies by severity. No automatic acceptance or permission to proceed.
+The focused correction review is complete. Review PR 1 against B-1–3 and N-1–3 on its eventual SHA, then review profile parity and integrated acceptance separately. Require an independent transport decision and explicit owner authorization before connecting any phone. Report evidence and smallest remedies by severity. No automatic acceptance or permission to proceed.
