@@ -7,7 +7,7 @@ import {connection,docker,owned,startDatabase} from './fixture.mjs';
 import {backup,stopWorker} from './runtime.mjs';
 import {verifyBundle} from './coherent-backup.mjs';
 import {replaceState} from './interactive-profile.mjs';
-import {authPassword,hashPassword,normalize,lockCredentials} from './owner-security.mjs';
+import {proofPassword,authPassword,hashPassword,normalize,lockCredentials} from './owner-security.mjs';
 
 const sha=data=>createHash('sha256').update(data).digest('hex');
 // Normalized schema-only dump from the pinned R0 PostgreSQL 17.11 fixture.
@@ -71,6 +71,9 @@ export async function upgradeOwner(s,confirmation,port=s.application?.ownerPort?
           // The fingerprint proves the older R0 entries. Never replay them.
           await db.query('ALTER ROLE wp1_auth PASSWORD '+pg.escapeLiteral(authPassword(s)));
           for(const entry of manifest.slice(0,bootstrap))await record(entry);
+        }
+        if(manifest[i].name==='migrations/016-staff-access.sql'){
+          await db.query('ALTER ROLE wp1_proof PASSWORD '+pg.escapeLiteral(proofPassword(s)));
         }
         await record(manifest[i]);
       }

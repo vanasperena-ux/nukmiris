@@ -31,3 +31,7 @@ export async function passwordCandidate(password,parameters){
 export async function lockCredentials(db){
   await db.query('SELECT pg_advisory_xact_lock(14001,1)');
 }
+
+export const localMac=(s,purpose,data)=>createHmac('sha256',s.adminPassword)
+  .update(JSON.stringify([s.id,purpose,data])).digest('hex');
+export const proofPassword=s=>localMac(s,'wp1_proof','local');

@@ -62,5 +62,9 @@
   {
     "name": "migrations/015-owner-authentication.sql",
     "sha256": "905f33ea9c946978a081c100c251be74b6662cdf125a4ac00b062f75183b0a32"
+  },
+  {
+    "name": "migrations/016-staff-access.sql",
+    "sha256": "4c29c0933400a2aae6ddadf1a96d54ca41cffcc015f968d85bb84307cac9efe6"
   }
 ]

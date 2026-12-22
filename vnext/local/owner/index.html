@@ -2,13 +2,15 @@
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12483f"><title>NukMiris · Mi agenda</title>
+<script src="/fragment.js"></script>
 <link rel="apple-touch-icon" href="/192.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/style.css">
-<script src="/es.js" defer></script><script src="/views.js" defer></script><script src="/app.js" defer></script>
+<script src="/es.js" defer></script><script src="/views.js" defer></script><script src="/access.js" defer></script><script src="/app.js" defer></script>
 </head><body>
 <header><div><strong>NukMiris</strong><span id="title">Panel del negocio</span></div>
 <button id="logout" hidden>Salir</button></header>
 <main>
+<aside id="capability" hidden></aside>
 <section id="entry" hidden>
 <form id="login" method="post">
 <img src="/icon.svg" width="54" height="54" alt="">
@@ -16,8 +18,17 @@
 <label>Correo electrónico<input type="email" id="email" autocomplete="username" required maxlength="254"></label>
 <label>Contraseña<input type="password" id="password" autocomplete="current-password" required maxlength="256"></label>
 <button type="submit">Entrar</button><p id="problem" role="alert"></p>
+<button type="button" id="google-login">Continuar con Google · Simulación</button>
+<div class="minor"><button type="button" id="register">Crear cuenta de empleado</button>
+<button type="button" id="recover">Olvidé mi contraseña</button></div>
 <small>Prueba local · Usa solo tu cuenta de prueba.</small>
 </form></section>
+<section id="access-flow" hidden></section>
+<p id="access-result" role="status"></p>
+<section id="personal" hidden>
+<div id="staff-schedule" hidden><h1>Mis citas</h1><div class="cards" id="assigned"></div></div>
+<h2>Mi acceso</h2><div id="membership"></div>
+</section>
 <div id="workspace" hidden>
 <nav aria-label="Principal">
 <button data-tab="home">Inicio</button><button data-tab="appointments">Agenda</button>
@@ -30,7 +41,12 @@
 <button data-tab="appointments">Ver agenda →</button></section>
 <section id="more" hidden><h1>Administrar</h1><div class="cards">
 <button data-tab="services">Servicios →</button><button data-tab="employees">Equipo →</button>
+<button data-tab="team">Accesos del equipo →</button><button data-tab="identity">Mi acceso →</button>
 </div></section>
+<section id="team" hidden><h1>Accesos del equipo</h1>
+<p>Elige una ficha activa para invitar a una persona. Verifica su cuenta antes de aprobarla. Al desactivar la ficha se retira su acceso.</p>
+<div id="invitation"></div><div class="cards" id="team-cards"></div></section>
+<section id="identity" hidden><h1>Mi acceso</h1><div id="owner-access"></div></section>
 <section id="clients" hidden><h1>Clientes</h1><h2>Permisos para recordatorios</h2>
 <p>Registra solo el permiso que te dio cada cliente. Este panel no activa los envíos.</p>
 <div class="cards" id="contacts"></div></section>
