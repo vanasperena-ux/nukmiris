@@ -6,7 +6,7 @@ The owner formally accepted [3fc6d16](evidence/r1-1-alpha/WINDOWS.md) and approv
 
 [Requirements](R1-FUNCTIONAL-REQUIREMENTS.md) · [Register](NUKMIRIS_FEATURE_REGISTER.md) · [Roadmap](RELEASE_ROADMAP.md) · [Acceptance](R1-ACCEPTANCE-PLAN.md)
 
-**Current stop.** [PR #37](https://github.com/vanasperena-ux/nukmiris/pull/37) implements the first β increment at [612153be81192ddb8a9c7a4063dd0f7e5ff15bc3](https://github.com/vanasperena-ux/nukmiris/commit/612153be81192ddb8a9c7a4063dd0f7e5ff15bc3). [Focused results and independent Claude review request](evidence/r1-1-beta-1/README.md). Both simulation controls use CLI only. Independent review is pending. No PR 2 or PR 3 work has started.
+**Current stop.** [PR 1 independent GO and findings](evidence/r1-1-beta-1/REVIEW.md). The owner authorized [draft PR 2](https://github.com/vanasperena-ux/nukmiris/pull/38) on that exact parent. [PR 2 evidence, coverage matrix and independent review request](evidence/r1-1-beta-2/README.md). Await focused Claude review before PR 3. No merges.
 
 ## Decision record
 
@@ -130,7 +130,7 @@ Add nullable `auth.session.membership_id` in the first new migration. Enforce a 
 | Invite and request | Owner selects an existing employee card. Issue at least 128 random bits, scoped to tenant and card. Store only a digest. Expire at 24 hours. Consume once to create a pending request in one transaction. A pending request grants no access. |
 | Approval | Current owner revalidates business, employee, request and exact account. Require active staff, enforce uniqueness under concurrency and record actor and time. Revoke competing invites. Require a fresh bound ticket after approval through the explicit rotation above. |
 | Denial, unlinking or revocation | Invalidate grants and sessions transactionally. Deny the next read and write, including stale tabs. Require a fresh request for renewed access. Do not delete appointment history. |
-| Employee deactivation | Suspend linked access, revoke sessions and pending invitations, inform the owner and retain bookings. Reactivating a schedule does not silently reinstate access. Explicit owner reapproval is required. |
+| Employee deactivation | Suspend linked access, revoke sessions and pending invitations, inform the owner and retain bookings. Reactivating a schedule does not silently reinstate access. Explicit owner reapproval of the same account is required. Each replacement gets a new card. Preserve every historical association. |
 | Owner | Full permitted tenant administration, including staff linkage, catalog, consent and settings. Keep last-owner protection. No impersonation or arbitrary tenant selector. |
 | Employee | New database projection scoped by business and current linked employee. Only assigned appointments and associated customer details including the permitted WhatsApp number. No other calendars, directory, private notes, settings, services administration, consent or self-managed hours. Completed/No-show on own assigned appointments only after end belongs to R1.2. Only the owner can correct an outcome with audit. |
 
@@ -245,4 +245,4 @@ Assume existing local adapters, synthetic data, accessible devices and ordinary 
 
 ## Independent review
 
-The focused correction review is complete. Review PR 1 against B-1–3 and N-1–3 on its eventual SHA, then review profile parity and integrated acceptance separately. Require an independent transport decision and explicit owner authorization before connecting any phone. Report evidence and smallest remedies by severity. No automatic acceptance or permission to proceed.
+The focused correction review is complete. PR 1 passed focused review. Review profile parity now and integrated acceptance separately. Require an independent transport decision and explicit owner authorization before connecting any phone. Report evidence and smallest remedies by severity. No automatic acceptance or permission to proceed.

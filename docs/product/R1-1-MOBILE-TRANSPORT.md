@@ -4,6 +4,8 @@
 
 ## Review inputs from β PR 1
 
+Carry [β1-04 and β1-05](evidence/r1-1-beta-1/REVIEW.md) into each separately approved trial. Check global browser history and address suggestions after join and recovery without copying any link to evidence. Test whether the shared loopback throttle interferes with other authorized sessions, especially under USB reverse. Do not weaken rate limits or trust client-supplied forwarding headers. Revisit source identity at R3.
+
 The [PR #37 identity boundary](evidence/r1-1-beta-1/README.md) runs only on desktop loopback. The synthetic mailbox, reset cancellation and Google approvals have no browser route. Before considering either transport, require its own decision record with the exact integrated build, designated equipment, test window, scoped approval, failure conditions and rollback owner. These items remain open.
 
 | Question for the independent reviewer | Android USB | iPhone Personal Hotspot |

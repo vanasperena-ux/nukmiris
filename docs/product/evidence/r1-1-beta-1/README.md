@@ -10,7 +10,7 @@
 | [Owner-approved proposal](https://github.com/vanasperena-ux/nukmiris/blob/e041d636eeae157f8cd403cb0aed2e62cee733c5/docs/product/R1-PLANNING-HANDOFF.md) | [Prior Claude conditions](https://github.com/vanasperena-ux/nukmiris/pull/36#issuecomment-7932704816) · [Current handoff](../../R1-PLANNING-HANDOFF.md) · [Acceptance plan](../../R1-ACCEPTANCE-PLAN.md) |
 | [Focused validation](results.log) | [Reproduction and scope](REPRODUCTION.md) |
 
-**Stop here.** Owner authorized the three increments in order. Focused independent Claude review of #37 is pending. Do not start PR 2 until this gate is resolved. No merge, device connection or live provider authorization. The owner-reported α result is separate from this Linux validation.
+**Gate resolved.** [Claude issued GO and the owner authorized PR 2](REVIEW.md). The original request below is retained for traceability. [Current review gate](../r1-1-beta-2/README.md).
 
 **Focused run completed.** All 28 Node test executions passed, including parent tests, with no skips or failures. The [replay instructions](REPRODUCTION.md) separate the five suites and document coverage limits.
 
