@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {randomUUID} from 'node:crypto';
+import {randomUUID,randomBytes} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import pg from 'pg';
@@ -10,7 +10,7 @@ import {connection,destroy,readState} from './fixture.mjs';
 import {freeLoopbackPort} from './command-lock.mjs';
 import {restoreInteractive} from './coherent-backup.mjs';
 import {upgradeOwner,manageOwner,checkLedger} from './owner-admin.mjs';
-import {authPassword} from './owner-security.mjs';
+import {authPassword,passwordCandidate,digest} from './owner-security.mjs';
 import {inventory} from './owner-listener.mjs';
 
 const a='synthetic-a',b='synthetic-b';
@@ -101,6 +101,34 @@ test('accepted R0 to owner alpha, isolation, rotation, consent, restart and iner
       }finally{await client.end();}
     }
 
+    await t.test('F-01 login role sees only salt and parameters and cannot issue using lookup output',async()=>{
+      const client=new pg.Client({...connection(s),user:'wp1_auth',password:authPassword(s)});
+      await client.connect();
+      try{
+        for(const table of ['auth.lookup_secret','auth.session','core.membership','core.schema_migration']){
+          await assert.rejects(client.query('SELECT * FROM '+table),/permission denied/);
+        }
+        const lookup=async name=>(await client.query('SELECT auth.lookup($1) v',[name])).rows[0].v;
+        const params=await lookup(email(b)),unknown=await lookup(email('missing'));
+        const shape=/^\$scrypt\$ln=17,r=8,p=1\$[A-Za-z0-9+/]{22}==\$$/;
+        assert.ok(shape.test(params)&&shape.test(unknown));
+        assert.ok(unknown===await lookup(email('missing'))&&unknown!==await lookup(email('other')));
+        const probe=randomBytes(32);
+        for(const who of [email(a),email(b),email('missing')]){
+          const result=await client.query('SELECT auth.issue($1,auth.lookup($1),$2) ok',[who,probe]);
+          assert.equal(result.rows[0].ok,false);
+        }
+        const wrong=await passwordCandidate(randomUUID(),params);
+        const foreign=await passwordCandidate(password,await lookup(email(a)));
+        for(const value of [wrong,foreign,null]){
+          assert.equal((await client.query('SELECT auth.issue($1,$2,$3) ok',[email(b),value,probe])).rows[0].ok,false);
+        }
+        assert.equal((await client.query('SELECT * FROM auth.resolve($1)',[probe])).rowCount,0);
+        assert.equal((await db.query('SELECT 1 FROM auth.session')).rowCount,0);
+        const limits=await client.query("SELECT current_setting('lock_timeout') l,current_setting('idle_in_transaction_session_timeout') i,current_setting('statement_timeout') s");
+        assert.deepEqual(limits.rows[0],{l:'3s',i:'10s',s:'10s'});
+      }finally{await client.end();}
+    });
     const restarted=await start(s,0);
     const harness=await httpClient(s,restarted);
     assert.deepEqual(await offers(harness),beforeOffers);
@@ -127,6 +155,21 @@ test('accepted R0 to owner alpha, isolation, rotation, consent, restart and iner
     const bad=await request('/app/login',{email:email(a),password:randomUUID()});
     assert.equal(unknown.status,401);assert.equal(bad.status,401);assert.equal(await bad.text(),await unknown.text());
     const prior=await login(a),alice=await login(a,prior),bob=await login(b);
+    await t.test('owner listener denies cross-site, duplicate, malformed, oversized and wrong-host requests',async()=>{
+      assert.equal((await request('/app/me',null,{...alice,'sec-fetch-site':'cross-site'})).status,403);
+      assert.equal((await request('/app/me',null,{cookie:alice.cookie+'; '+alice.cookie})).status,401);
+      assert.equal((await request('/app/logout',{},{...alice,'content-type':'text/plain'})).status,403);
+      const headers={origin,'content-type':'application/json',...alice};
+      for(const body of ['{','"'+('x'.repeat(16384))+'"']){
+        const res=await fetch(origin+'/app/logout',{method:'POST',headers,body});
+        assert.ok([400,413].includes(res.status));
+      }
+      for(const route of [...inventory.owner,...inventory.public].filter(x=>x.startsWith('POST '))){
+        const res=await fetch('http://127.0.0.1:'+port+route.slice(5),{method:'POST',headers,body:'{}'});
+        assert.equal(res.status,403);
+      }
+      assert.equal((await request('/app/me',null,alice)).status,200);
+    });
     assert.notEqual(alice.cookie,prior.cookie);
     assert.equal((await request('/app/me',null,prior)).status,401);
     assert.equal((await request('/app/me',null,alice)).status,200);
@@ -165,24 +208,91 @@ test('accepted R0 to owner alpha, isolation, rotation, consent, restart and iner
     assert.equal((await request('/app/catalog',null,alice)).status,401);
     assert.equal((await request('/app/save',save,alice)).status,401);
     await db.query("UPDATE auth.account SET enabled=true");
-    await manageOwner(s,'owner-revoke',a,email(a));
-    assert.equal((await request('/app/catalog',null,alice)).status,401);
-    assert.equal((await request('/app/save',save,alice)).status,401);
-    const next=await login(a);
-    await manageOwner(s,'owner-password',a,email(a),randomUUID());
-    assert.equal((await request('/app/me',null,next)).status,401);
-    assert.equal((await request('/app/login',{email:email(a),password})).status,401);
+    // Observe actual lock waiters instead of assuming a race after a sleep.
+    async function waitForLock(condition,n=1){
+      const until=Date.now()+2500;
+      while(Date.now()<until){
+        if((await db.query('SELECT 1 FROM pg_locks WHERE NOT granted AND '+condition)).rowCount>=n)return;
+        await new Promise(resolve=>setTimeout(resolve,15));
+      }
+      throw Error('expected_lock_wait_missing');
+    }
+    await t.test('revocation waits for an admitted owner write, then denies reads and mutations',async()=>{
+      const current=await read('catalog',alice);
+      const pending={...save,requestId:randomUUID(),expected:current.revision,value:{...save.value,name:'Cambio'}};
+      await db.query('BEGIN');
+      let write,revoke;
+      try{
+        await db.query('LOCK TABLE core.service IN ACCESS EXCLUSIVE MODE');
+        write=request('/app/save',pending,alice);
+        await waitForLock("relation='core.service'::regclass");
+        revoke=manageOwner(s,'owner-revoke',a,email(a));
+        await waitForLock("locktype='transactionid'");
+      }finally{await db.query('COMMIT');}
+      assert.equal((await write).status,200);
+      await revoke;
+      assert.equal((await request('/app/catalog',null,alice)).status,401);
+      assert.equal((await request('/app/save',pending,alice)).status,401);
+    });
+    await t.test('password rotation queued before in-flight login rejects the stale derivation',async()=>{
+      const next=await login(a),replacement=randomUUID();
+      assert.equal((await read('catalog',next)).services[0].name,'Cambio');
+      const waiters="locktype='advisory' AND classid=14001 AND objid=1";
+      let rotate,old;
+      await db.query('BEGIN');
+      try{
+        await db.query('SELECT pg_advisory_xact_lock(14001,1)');
+        rotate=manageOwner(s,'owner-password',a,email(a),replacement);
+        await waitForLock(waiters);
+        old=request('/app/login',{email:email(a),password});
+        await waitForLock(waiters,2);
+      }finally{await db.query('COMMIT');}
+      await rotate;
+      assert.equal((await old).status,401);
+      assert.equal((await request('/app/me',null,next)).status,401);
+      assert.equal((await request('/app/login',{email:email(a),password})).status,401);
+      const fresh=await request('/app/login',{email:email(a),password:replacement});
+      assert.equal(fresh.status,200);
+      await manageOwner(s,'owner-revoke',a,email(a));
+    });
     assert.equal((await request('/app/logout',{},bob)).status,200);
     assert.equal((await request('/app/me',null,bob)).status,401);
     const idle=await login(b);
     await db.query("UPDATE auth.session SET last_seen=now()-interval '15 days'");
     assert.equal((await request('/app/me',null,idle)).status,401);
     const aged=await login(b);
+    assert.equal((await db.query('SELECT 1 FROM auth.session')).rowCount,1);
     await db.query("UPDATE auth.session SET issued_at=now()-interval '31 days'");
     assert.equal((await request('/app/me',null,aged)).status,401);
     const persistent=await login(b);
+    await t.test('F-03 successful login prunes only that account’s expired sessions',async()=>{
+      await db.query(`INSERT INTO auth.session(digest,account_id,issued_at)
+        SELECT $1,account_id,now()-interval '31 days' FROM core.membership WHERE business_id=$2`,[randomBytes(32),a]);
+      const sessions=async business=>(await db.query('SELECT 1 FROM auth.session JOIN core.membership USING(account_id) WHERE business_id=$1',[business])).rowCount;
+      assert.equal(await sessions(b),1);
+      assert.equal(await sessions(a),1);
+      const second=await login(b);
+      assert.equal(await sessions(b),2);
+      assert.equal((await request('/app/me',null,persistent)).status,200);
+      assert.equal((await request('/app/logout',{},second)).status,200);
+    });
+    await t.test('F-02 abandoned transaction releases the session before the operator timeout',async()=>{
+      const stalled=new pg.Client({...connection(s),user:'wp1_auth',password:authPassword(s)});
+      let timeout=false;
+      stalled.on('error',error=>{if(error.code==='25P03')timeout=true;});
+      await stalled.connect();
+      try{
+        await stalled.query('BEGIN');
+        const ticket=digest(persistent.cookie.split('=')[1]);
+        assert.equal((await stalled.query('SELECT * FROM auth.resolve($1)',[ticket])).rowCount,1);
+        await manageOwner(s,'owner-revoke',b,email(b));
+        assert.ok(timeout);
+        assert.equal((await request('/app/me',null,persistent)).status,401);
+      }finally{await stalled.end();}
+    });
+    const active=await login(b);
     await stopWorker(s);await start(s,0);
-    assert.equal((await request('/app/me',null,persistent)).status,200);
+    assert.equal((await request('/app/me',null,active)).status,200);
     for(let i=0;i<10;i++)await request('/app/login',{email:'invalid',password});
     assert.equal((await request('/app/login',{email:email(b),password})).status,429);
     const saved=await backup(s);

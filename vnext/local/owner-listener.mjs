@@ -2,7 +2,7 @@ import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {createHmac} from 'node:crypto';
 import pg from 'pg';
-import {authPassword,normalize,secret,digest,verify,lockCredentials} from './owner-security.mjs';
+import {authPassword,normalize,secret,digest,passwordCandidate,lockCredentials} from './owner-security.mjs';
 
 const assets=new Map([
   ['/','index.html'],['/app.js','app.js'],['/es.js','es.js'],['/style.css','style.css'],
@@ -32,7 +32,11 @@ export async function listenOwner(s,{profile,app}){
   const cookie='nm_app_'+s.id,attrs='; Path=/app/; HttpOnly; SameSite=Strict; Max-Age=2592000';
   const pool=new pg.Pool({host:'127.0.0.1',port:s.port,database:s.database,user:'wp1_auth',
     password:authPassword(s),ssl:false,max:6,connectionTimeoutMillis:3000,statement_timeout:5000});
-  pool.on('error',()=>console.error('owner_database_unavailable'));
+  // Idle transaction expiry can also disconnect a checked-out client
+  // while tenant work is running. Its next query will reject.
+  const unavailable=()=>console.error('owner_database_unavailable');
+  pool.on('connect',client=>client.on('error',unavailable));
+  pool.on('error',unavailable);
   // Only loopback clients. Bound the global work queue and failed attempts per minute.
   let attempts=[],busy=false;
   const server=http.createServer({requestTimeout:10000,headersTimeout:8000},(req,res)=>{
@@ -68,14 +72,15 @@ export async function listenOwner(s,{profile,app}){
         busy=true;
         try{
           const email=normalize(body.email);
-          const stored=(await pool.query('SELECT auth.lookup($1) v',[email])).rows[0].v;
-          if(!await verify(body.password,stored))return json(401);
+          const parameters=(await pool.query('SELECT auth.lookup($1) v',[email])).rows[0].v;
+          const candidate=await passwordCandidate(body.password,parameters);
+          if(!candidate)return json(401);
           const fresh=secret();
           const db=await pool.connect();
           try{
             await db.query('BEGIN');
             await lockCredentials(db);
-            const issued=(await db.query('SELECT auth.issue($1,$2,$3) ok',[email,stored,digest(fresh)])).rows[0].ok;
+            const issued=(await db.query('SELECT auth.issue($1,$2,$3) ok',[email,candidate,digest(fresh)])).rows[0].ok;
             if(!issued){await db.query('ROLLBACK');return json(401);}
             if(ticket)await db.query('SELECT auth.revoke($1)',[ticket]);
             await db.query('COMMIT');

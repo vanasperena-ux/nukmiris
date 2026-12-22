@@ -58,5 +58,9 @@
   {
     "name": "migrations/014-owner-access.sql",
     "sha256": "225484cb41974a055f484673de96b9b61cf530c2f0c3c0a676378883a714f1a8"
+  },
+  {
+    "name": "migrations/015-owner-authentication.sql",
+    "sha256": "905f33ea9c946978a081c100c251be74b6662cdf125a4ac00b062f75183b0a32"
   }
 ]

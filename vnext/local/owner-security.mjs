@@ -1,4 +1,4 @@
-import {createHash,createHmac,randomBytes,scrypt,timingSafeEqual} from 'node:crypto';
+import {createHash,createHmac,randomBytes,scrypt} from 'node:crypto';
 import {promisify} from 'node:util';
 const derive=promisify(scrypt);
 const params={N:131072,r:8,p:1,maxmem:192*1024*1024};
@@ -15,11 +15,15 @@ export async function hashPassword(password,salt=randomBytes(16)){
   const result=await derive(password,salt,32,params);
   return prefix+salt.toString('base64')+'$'+result.toString('base64');
 }
-export async function verify(password,stored){
-  const salt=stored?.startsWith(prefix)?Buffer.from(stored.slice(prefix.length).split('$')[0],'base64'):randomBytes(16);
+// The database supplies public scrypt parameters only. Never select a
+// verifier into the login service or pass a lookup result to auth.issue.
+export async function passwordCandidate(password,parameters){
+  if(typeof parameters!=='string'||!parameters.startsWith(prefix))throw Error('invalid_scrypt_parameters');
+  const salt=Buffer.from(parameters.slice(prefix.length,-1),'base64');
+  if(salt.length!==16||parameters!==prefix+salt.toString('base64')+'$')throw Error('invalid_scrypt_parameters');
   const valid=typeof password==='string'&&password.length>=15&&password.length<=256;
   const candidate=await hashPassword(valid?password:'invalid synthetic password',salt);
-  return valid&&!!stored&&stored.length===candidate.length&&timingSafeEqual(Buffer.from(stored),Buffer.from(candidate));
+  return valid?candidate:null;
 }
 
 // Serialize the final credential recheck and session rotation with operator changes.

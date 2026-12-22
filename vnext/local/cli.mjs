@@ -18,7 +18,7 @@ try{
     if(command==='owner-init'){
       if(options['--confirm']!==s.id)throw Error('confirm_instance_required');
       if(!s.application)await enableInteractive(s);
-      return upgradeOwner(s,s.id,Number(options['--port']??3078));
+      return upgradeOwner(s,s.id,options['--port']===undefined?undefined:Number(options['--port']));
     }
     if(command==='owner-start'){
       if(!s.application?.ownerPort)throw Error('owner_init_required');
