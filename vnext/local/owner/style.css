@@ -1,0 +1,38 @@
+:root{background:#f7f7f1;color:#163d35;font-family:system-ui,sans-serif}
+body{min-height:100dvh;overflow-wrap:anywhere}
+header{background:#12483f;flex-direction:row;align-items:center;padding-block:18px}
+header strong{letter-spacing:-1px}
+#logout{color:white;background:transparent;border-color:#739e91}
+main{max-width:1020px}
+#login{max-width:410px;margin:7vh auto;padding:clamp(20px,5vw,40px);box-shadow:0 12px 50px #163d3510}
+#login button{width:100%}
+#problem{color:#963d24}
+button{min-height:44px;font-weight:600}
+input,textarea{font-size:16px}
+button:hover{box-shadow:0 0 0 2px #68a898}
+nav{margin-top:0;border:0}
+nav button{flex:1}
+#notice:empty{display:none}
+h1{letter-spacing:-1px}
+#summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#12483f;color:white;border-radius:18px;padding:24px 12px;margin-bottom:32px}
+#summary div{padding-inline:clamp(6px,2vw,32px)}
+#summary div+div{border-left:1px solid #638f85}
+#summary strong{display:block;color:#eeffbf;font-size:clamp(30px,6vw,50px);letter-spacing:-2px}
+.card,form,fieldset,section,.fields,.day,.intervals{min-width:0}
+.card{border-radius:16px}
+.card h3{margin-bottom:4px}
+#contacts button{margin-top:10px}
+#more button{padding:25px;text-align:left}
+footer{border-top:1px solid #cedcd4;padding-top:16px}
+@media(max-width:600px){
+ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ nav{position:fixed;bottom:0;left:0;width:100%;z-index:2;background:white;border-top:1px solid #cedcd4;margin:0;gap:3px;padding:9px 6px calc(9px + env(safe-area-inset-bottom))}
+ nav button{padding:8px 1px;font-size:14px;border:0}
+ h1{font-size:24px;margin:0}
+ .heading{gap:12px}
+ #summary{margin-top:18px;font-size:13px}
+ form,.card{padding:16px}
+ fieldset{padding:10px;margin-inline:0}
+ .fields{grid-template-columns:1fr}
+ .interval input{max-width:100%;width:100%}
+}

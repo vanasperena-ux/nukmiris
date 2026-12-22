@@ -4,9 +4,59 @@ import {promises as fs} from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {IMAGE,IMAGE_PULL_TIMEOUT_MS,ensurePinnedImage,dockerRunner,windowsPrivacy,assertPrivate} from './platform.mjs';
-import {provision} from './fixture.mjs';
+import {provision,readState,sameStateDirectory} from './fixture.mjs';
 import {childOptions} from './child.mjs';
 const sid='S-1-5-21-100-200-300-1001';
+test('DEF-α-01 Windows model requires case-only paths and matching physical identity',async()=>{
+ const saved='C:\\Users\\Salón Uno\\.local-demo',alias='c:\\users\\SALÓN UNO\\.local-demo';
+ const volume=9007199254740992n;
+ const model=override=>({async lstat(p,options){
+  assert.equal(options.bigint,true);
+  return {dev:volume,ino:volume+4n,isSymbolicLink:()=>false,isDirectory:()=>true,...override?.(p)};
+ }});
+ assert.ok(await sameStateDirectory(saved,alias,'win32',model()));
+ assert.equal(await sameStateDirectory(saved,alias,'linux',model()),false);
+ for(const patch of [{dev:volume+1n},{ino:volume+5n},{ino:0n},{isSymbolicLink:()=>true},{isDirectory:()=>false}]){
+  assert.equal(await sameStateDirectory(saved,alias,'win32',model(p=>p===alias?patch:{})),false);
+ }
+ assert.equal(await sameStateDirectory(saved,alias,'win32',model(p=>p==='C:\\Users'?{isSymbolicLink:()=>true}:{})),false);
+ for(const code of ['ENOENT','EACCES']){
+  const missing={lstat:async()=>{throw Object.assign(Error(),{code});}};
+  assert.equal(await sameStateDirectory(saved,alias,'win32',missing),false);
+ }
+ let reads=0;
+ for(const bad of [null,'C:relative',alias+'2',alias.replace('users','other'),alias.replace('users','users\\..\\users'),'\\\\host\\share\\demo','\\\\?\\C:\\demo']){
+  assert.equal(await sameStateDirectory(bad,alias,'win32',model(()=>{reads++;})),false);
+ }
+ assert.equal(reads,0);
+});
+
+test('DEF-α-01 reject a copied profile, changed identity and directory links',async t=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'nukmiris-vnext-case-'));
+ t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const directory=path.join(root,'Original'),copy=path.join(root,'Copy'),link=path.join(root,'Link');
+ await fs.mkdir(directory);await fs.mkdir(copy);
+ const id='a'.repeat(32),container='nukmiris-vnext-'+id;
+ const s={format:1,mode:'SYNTHETIC_INERT',directory,id,container,network:container,volume:container+'-data',
+  database:'nukmiris_vnext_'+id,host:'127.0.0.1',port:15432};
+ const file=path.join(directory,'state.json');
+ await fs.writeFile(file,JSON.stringify(s));
+ await assert.rejects(readState(directory),/credentials_missing/);
+ await fs.copyFile(file,path.join(copy,'state.json'));
+ await assert.rejects(readState(copy),/local_state_invalid/);
+ await fs.writeFile(file,JSON.stringify({...s,volume:'different'}));
+ await assert.rejects(readState(directory),/local_state_invalid/);
+ await fs.symlink(directory,link,process.platform==='win32'?'junction':'dir');
+ await assert.rejects(readState(link),/directory_denied/);
+ if(process.platform!=='win32'){
+  const twin=path.join(root,'ORIGINAL');
+  await fs.mkdir(twin);await fs.copyFile(path.join(copy,'state.json'),path.join(twin,'state.json'));
+  await assert.rejects(readState(twin),/local_state_invalid/);
+  await fs.unlink(file);await fs.symlink(path.join(copy,'state.json'),file);
+  await assert.rejects(readState(directory),/state_symlink_denied/);
+ }
+});
+
 const privateAcl={protected:true,rules:[{sid,type:'Allow',rights:2032127,inherited:false,inheritance:3,propagation:0}]};
 function windowsMock(acl=privateAcl){const calls=[];const run=async(exe,args,options)=>{calls.push({exe,args,options});return {stdout:exe==='whoami.exe'?`"Synthetic","${sid}"`:exe==='powershell.exe'?JSON.stringify(acl):'processed 1 files; failed 0'};};return {run,calls};}
 test('W1 numeric SID uses wildcard prefix; icacls and SID-normalized ACL are read back; every native process hidden',async()=>{

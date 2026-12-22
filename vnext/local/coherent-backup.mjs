@@ -18,7 +18,7 @@ export async function backupInteractive(s){
   const dump=await docker(['exec',s.container,'pg_dump','--username=postgres','--format=custom','--dbname='+s.database],{encoding:'buffer'});await fs.writeFile(path.join(dir,'database.dump'),dump.stdout,{flag:'wx',mode:0o600});
   for(const file of files.slice(1))await fs.writeFile(path.join(dir,file),await fs.readFile(path.join(s.directory,file)),{flag:'wx',mode:0o600});
   const entries=[];for(const file of files){const bytes=await fs.readFile(path.join(dir,file));entries.push({path:file,sha256:hash(bytes),bytes:bytes.length});}
-  const manifest={format:2,scope:'L2_LOCAL_SYNTHETIC_ONLY',sourceInstance:s.id,sourceDatabase:s.database,archiveId,image:IMAGE,files:entries,sqlIncludes:'core, views, actions, replies, fake-calendar and append-only fake-ledger',writersStopped:true,restoreMustBeInert:true,containsPrivateCustodyKeys:true};await privateJson(path.join(dir,'manifest.json'),manifest);const manifestSha256=hash(await fs.readFile(path.join(dir,'manifest.json')));
+  const manifest={format:2,scope:'L2_LOCAL_SYNTHETIC_ONLY',sourceInstance:s.id,sourceDatabase:s.database,archiveId,image:IMAGE,files:entries,sqlIncludes:'core, views, actions, replies, fake-calendar, append-only fake-ledger and any local auth verifiers/session digests',writersStopped:true,restoreMustBeInert:true,containsPrivateCustodyKeys:true};await privateJson(path.join(dir,'manifest.json'),manifest);const manifestSha256=hash(await fs.readFile(path.join(dir,'manifest.json')));
   return {directory:dir,manifestSha256,coherent:true,private:true,scope:manifest.scope,restoreMustBeInert:true};
  }catch(e){await privateJson(path.join(dir,'INCOMPLETE.json'),{incomplete:true}).catch(()=>{});throw e;}
 }
@@ -30,9 +30,14 @@ export async function verifyBundle(directory,expected){
 export async function restoreInteractive(directory,expected,target,{port=15432}={}){
  const manifest=await verifyBundle(directory,expected);if(path.resolve(target).startsWith(path.resolve(directory)+path.sep)||path.resolve(target)===path.resolve(directory))throw Error('restore_destination_denied');
  let s;try{
-  s=await provision(target,{port});s.application={format:1,mode:'L2_SYNTHETIC_ONLY',restored:true};await replaceState(s);const admin=new pg.Client({...connection(s),database:'postgres'});await admin.connect();try{await admin.query('DROP DATABASE '+pg.escapeIdentifier(s.database));await admin.query('CREATE DATABASE '+pg.escapeIdentifier(s.database));}finally{await admin.end();}
+  s=await provision(target,{port});s.application={format:1,mode:'L2_SYNTHETIC_ONLY',restored:true};await replaceState(s);const admin=new pg.Client({...connection(s),database:'postgres'});await admin.connect();try{
+    // pg_dump does not include cluster roles. Restored roles cannot log in.
+    await admin.query('CREATE ROLE wp1_auth NOLOGIN; CREATE ROLE wp1_auth_reader NOLOGIN BYPASSRLS');
+    await admin.query('DROP DATABASE '+pg.escapeIdentifier(s.database));await admin.query('CREATE DATABASE '+pg.escapeIdentifier(s.database));}finally{await admin.end();}
   const remote='/tmp/local-'+randomUUID()+'.dump';try{await docker(['cp',path.join(path.resolve(directory),'database.dump'),s.container+':'+remote]);await docker(['exec',s.container,'pg_restore','--username=postgres','--exit-on-error','--dbname='+s.database,remote]);}finally{await docker(['exec',s.container,'rm','-f',remote]).catch(()=>{});}
-  const db=new pg.Client(connection(s));await db.connect();try{await db.query("UPDATE core.business SET status='SUSPENDED',dispatch_enabled=false,revision=revision+1,recovery_epoch=recovery_epoch+1");const row=(await db.query("SELECT bool_and(status='SUSPENDED' AND NOT dispatch_enabled) inert FROM core.business")).rows[0];if(!row.inert)throw Error('restore_not_inert');}finally{await db.end();}
+  const db=new pg.Client(connection(s));await db.connect();try{
+    if((await db.query("SELECT to_regclass('auth.session') present")).rows[0].present)await db.query('DELETE FROM auth.session');
+    await db.query("UPDATE core.business SET status='SUSPENDED',dispatch_enabled=false,revision=revision+1,recovery_epoch=recovery_epoch+1");const row=(await db.query("SELECT bool_and(status='SUSPENDED' AND NOT dispatch_enabled) inert FROM core.business")).rows[0];if(!row.inert)throw Error('restore_not_inert');}finally{await db.end();}
   await fs.mkdir(path.join(s.directory,'custody'),{mode:0o700});await protect(path.join(s.directory,'custody'));for(const file of files.slice(1))await fs.writeFile(path.join(s.directory,file),await fs.readFile(path.join(directory,file)),{flag:'wx',mode:0o600});
   const custody=await openCustody(s);if(custody.archiveId!==manifest.archiveId)throw Error('restore_archive_identity_mismatch');custody.close();s.application={format:1,mode:'L2_SYNTHETIC_ONLY',restored:true};await replaceState(s);
   return {instance:s.id,directory:s.directory,coherentRestoreVerified:true,mode:'SYNTHETIC_INERT',dispatchEnabled:false,archiveAuthenticated:true,ledgerRestored:true,automaticActivation:false};

@@ -11,6 +11,7 @@ import {promisify} from 'node:util';
 import {randomInt} from 'node:crypto';
 import {provision,readState,destroy,connection,owned,verifyBackup,ready,assertPrivate} from './fixture.mjs';
 import {start,stop,stopWorker,workerState,request,backup,reset} from './runtime.mjs';
+import {freeLoopbackPort} from './command-lock.mjs';
 import {childProcess} from './child.mjs';
 import {smoke} from './smoke.mjs';
 import {UnitOfWork} from '../dist/src/infrastructure/postgres/unit-of-work.js';
@@ -93,4 +94,32 @@ test('published CLI prepare/start/smoke/backup/stop/reset commands execute with 
  const prepared=await run('prepare',['--db-port','0']);s=await readState(directory);assert.equal(prepared.instance,s.id);
  assert.equal((await run('start',['--port','0'])).interactiveBookingEnabled,false);assert.equal((await run('smoke')).result,'PASS');assert.ok((await run('backup')).bytes>0);assert.equal((await run('stop')).stopped,true);
  const resetResult=await run('reset',['--confirm',s.id]);assert.notEqual(resetResult.instance,s.id);s=await readState(directory);
+});
+
+test('DEF-α-01 native Windows mixed-case CLI and workers retain the prepared instance',
+ {skip:process.platform!=='win32'?'Requires native Windows paths and ACLs':false},async t=>{
+ const parent=await mkdtemp(path.join(tmpdir(),'nukmiris-vnext-Case Salón-'));
+ const directory=path.join(parent,'.local-demo');
+ const alternate=path.join(path.dirname(parent),path.basename(parent).replace('Case','CASE'),'.local-demo');
+ const cli=fileURLToPath(new URL('./cli.mjs',import.meta.url)),exec=promisify(execFile);
+ const run=async(command,dir,...args)=>{
+  const {stdout}=await exec(process.execPath,[cli,command,'--state-dir',dir,...args],{timeout:660000,windowsHide:true});
+  return JSON.parse(stdout);
+ };
+ const prepared=await run('prepare',directory,'--db-port','0');
+ const s=await readState(directory);
+ t.after(async()=>{await stop(s);await destroy(s);await rm(parent,{recursive:true,force:true});});
+ const file=path.join(directory,'state.json'),bytes=await readFile(file);
+ assert.ok((await readState(alternate)).directory===s.directory);
+ assert.ok(bytes.equals(await readFile(file)));
+ assert.equal((await run('start',alternate,'--port','0')).instance,prepared.instance);
+ await run('stop',alternate);
+ const appPort=String(await freeLoopbackPort());
+ assert.ok((await run('owner-init',alternate,'--confirm',prepared.instance,'--port',appPort)).upgraded);
+ assert.ok((await run('owner-start',alternate,'--port','0')).synthetic);
+ assert.equal((await run('book',alternate)).instance,prepared.instance);
+ assert.ok((await run('backup',alternate)).coherent);
+ assert.ok((await run('stop',alternate)).stopped);
+ const after=await readState(directory);
+ assert.ok(after.id===s.id&&after.directory===s.directory&&after.database===s.database);
 });
