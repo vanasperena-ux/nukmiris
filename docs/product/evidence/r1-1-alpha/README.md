@@ -4,9 +4,9 @@
 
 **Focused review completed.** [Claude’s follow-up](https://github.com/vanasperena-ux/nukmiris/pull/36#issuecomment-7932704816) on 3fc6d16 closes F-01, F-07 and the clean regression condition, confirms F-02 and F-03 and accepts the remaining dispositions. No new defect was identified. Claude recomputed all 16 digests, inspected the eight-file delta and checked the auth role on scratch PostgreSQL 16. The Node and browser evidence came from the existing logs. Claude did not rerun those suites.
 
-**α remains conditional.** [A-1 is open](WINDOWS.md). Await the owner's default Windows walkthrough on 3fc6d16 through migration 015. Keep the completed d43af45 result separate. The full integrated Windows 11/Edge gate remains at β.
+**α formally accepted on 3fc6d16.** The owner confirmed the [A-1 walkthrough](WINDOWS.md) through migration 015 without a workaround. Keep the completed d43af45 result separate. The full integrated Windows 11/Edge gate remains at β.
 
-**β remains subject to owner authorization.** The [final proposal](../../R1-PLANNING-HANDOFF.md) records B-1, B-2 and B-3 as closed in design and incorporates N-1 through N-3. Implementation tests are pending. No β merge or acceptance before A-1. [Device transport](../../R1-1-MOBILE-TRANSPORT.md) requires separate independent review and owner authorization before any connection or change. Both PRs remain drafts.
+**The owner authorized β PRs 1–3 in order under e041d63, with independent Claude review before dependent work.** The [final proposal](../../R1-PLANNING-HANDOFF.md) records B-1, B-2 and B-3 as closed in design and incorporates N-1 through N-3. Implementation tests are pending. No automatic merging. [Device transport](../../R1-1-MOBILE-TRANSPORT.md) requires separate independent review and owner authorization before any connection or change. Both PRs remain drafts.
 
 ## Evidence by revision
 
@@ -15,7 +15,7 @@
 | [R0](https://github.com/vanasperena-ux/nukmiris/commit/6fa6d16562f194bfbe67ab7399bb4e51a29934d3) | Accepted local synthetic baseline. Main and r0-local-synthetic unchanged. |
 | [114c74e](https://github.com/vanasperena-ux/nukmiris/commit/114c74e0cc7cee61280909807c4b586be0759fe2) | Initial owner observations, including A01–07 and the saved-directory workaround, remain historical. |
 | [d43af451fe07a1207c27576520ec8ab6e86378dc](https://github.com/vanasperena-ux/nukmiris/commit/d43af451fe07a1207c27576520ec8ab6e86378dc) | [Owner-reported native result](WINDOWS.md) of 3 passed, zero failures and skips, 85,291.5776 ms. **DEF-α-01 closed.** The owner also completed the default prepare, owner-init, owner-start and stop sequence in a fresh clone without `--state-dir`. [Single clean portable record](reviewed.log) completed without retries. |
-| [3fc6d16c3649466db30e21f9750eea3e0f667dd7](https://github.com/vanasperena-ux/nukmiris/commit/3fc6d16c3649466db30e21f9750eea3e0f667dd7) | [Focused correction record](correction.log) and [review delta](https://github.com/vanasperena-ux/nukmiris/compare/d43af451fe07a1207c27576520ec8ab6e86378dc...3fc6d16c3649466db30e21f9750eea3e0f667dd7). Focused code review complete. [A-1 pending](WINDOWS.md). |
+| [3fc6d16c3649466db30e21f9750eea3e0f667dd7](https://github.com/vanasperena-ux/nukmiris/commit/3fc6d16c3649466db30e21f9750eea3e0f667dd7) | [Focused correction record](correction.log) and [review delta](https://github.com/vanasperena-ux/nukmiris/compare/d43af451fe07a1207c27576520ec8ab6e86378dc...3fc6d16c3649466db30e21f9750eea3e0f667dd7). Focused code review complete. [A-1 passed](WINDOWS.md). |
 
 **Reviewed run.** A detached clean checkout of d43af45 used 3.6 GiB available disk at start, Linux Docker 29.9.2 with no running containers, pinned PostgreSQL 17.11, Node 24.22.3 and Chromium 156.0.8078.79. The runner verified the SHA, worktree, image, disk and loopback binds, then ran each command sequentially with immediate stop on error. No simultaneous suites, storage failures, port failures, retries or waiver. It rechecked container cleanup, HEAD and tracked state at the end.
 
@@ -56,7 +56,7 @@ The count of 68 passing executions includes the explicitly requested repeat of t
 | F-07 · low, closed | Ledger-driven upgrades through the new suffix of the ordered manifest. 014 retains its original SQL and digest. R0 adoption and existing 014 upgrades are both covered. | Verify drift, corrupt backup, rollback, interruption, repeated initialization, fresh login and inert restore. |
 | F-08 · informational | Trusted-computer HTTP only. Host cookies are shared across matching paths on other localhost ports. | Review the Android USB localhost option and exclusive iPhone HTTPS origin separately. Require a Secure host-only cookie, strict origin checks, fixture isolation and cleanup. |
 | §7 · listener tests | Added cross-site Fetch Metadata, duplicates, wrong media type, malformed and over-limit bodies, alternate POST Host, credential race and in-flight revocation tests. | Repeat for every new β route and issuer. |
-| Windows residual risks | NTFS supported for case variants. ReFS is unverified. Redirecting junctions fail closed. A trusted local operator remains an assumption. | [Default walkthrough closed for d43af45](WINDOWS.md). Native verification of 3fc6d16 and migration 015 remains separate, as does the integrated Windows 11/Edge gate on β. |
+| Windows residual risks | NTFS supported for case variants. ReFS is unverified. Redirecting junctions fail closed. A trusted local operator remains an assumption. | [Default walkthrough closed for d43af45](WINDOWS.md). A-1 passed on 3fc6d16 through 015. Integrated Windows 11/Edge remains a β gate. |
 
 
 ### Prior architecture conditions

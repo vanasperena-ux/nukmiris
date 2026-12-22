@@ -1,10 +1,20 @@
 # R1.1-α · Windows acceptance by revision
 
-## A-1 · Corrected candidate walkthrough pending
+## A-1 · Passed on the accepted α candidate
 
-**Open. No owner result recorded** for [3fc6d16c3649466db30e21f9750eea3e0f667dd7](https://github.com/vanasperena-ux/nukmiris/commit/3fc6d16c3649466db30e21f9750eea3e0f667dd7). This is the single remaining α condition in [Claude’s focused review](https://github.com/vanasperena-ux/nukmiris/pull/36#issuecomment-7932704816). The owner-init command and migration path changed. The earlier walkthrough cannot establish successful native initialization through 015. Only an owner report on this exact revision can close A-1.
+The owner formally accepted R1.1-α at [3fc6d16c3649466db30e21f9750eea3e0f667dd7](https://github.com/vanasperena-ux/nukmiris/commit/3fc6d16c3649466db30e21f9750eea3e0f667dd7). The owner’s PowerShell report closes the sole remaining condition from [Claude's focused review](https://github.com/vanasperena-ux/nukmiris/pull/36#issuecomment-7932704816).
 
-### Short owner procedure
+| Native Windows step on this exact revision | Owner result |
+|---|---|
+| Fresh installation and database preparation | Passed |
+| Default owner-init through migration 015 and verified backup | Passed |
+| Default owner-start | Passed |
+| Clean shutdown | Passed |
+| State-directory workaround | None required |
+
+These are owner-reported results. No additional test counts or raw PowerShell output are inferred. The separate three targeted tests below ran on d43af45. Integrated Windows 11/Edge AT-27/28 is scheduled once at the end of β.
+
+### Completed procedure retained for reproducibility
 
 Use a fresh disposable Windows NTFS verification clone of PR #36 at the full SHA above. From the clone's `vnext` directory use PowerShell, Node 24, Docker Desktop with Linux containers, adequate free disk and available default ports. Keep the same default directory throughout. Leave the original owner database and all existing profiles untouched. Stop if the SHA differs, a state directory already exists, a required port is in use or any step fails. Never reset a profile or use `--state-dir` to obtain a pass.
 
@@ -39,8 +49,6 @@ if ($LASTEXITCODE -ne 0) { throw 'Owner startup failed' }
 npm.cmd run demo:stop
 if ($LASTEXITCODE -ne 0) { throw 'Shutdown failed' }
 ```
-
-**Owner report requested.** Provide the full SHA, default-path use, preparation, upgrade and coherent private backup results, listener startup and shutdown outcomes, and confirmation that the original database was untouched. Include a sanitized failure reason if applicable. No private state, IDs, backup hashes, credentials or URLs. The result remains pending until reported. This short check does not replace the integrated Windows 11/Edge AT-27/28 regression.
 
 ## Historical DEF-α-01 evidence on d43af45
 
@@ -77,4 +85,4 @@ The owner confirmed database preparation, migration, a coherent private backup, 
 
 These are owner-reported native results. The duration above applies to the automated tests only. The [portable run](reviewed.log) retains its own platform-specific skips.
 
-This closes the DEF-α-01 Windows path condition within AT-27. Claude accepted the three targeted results as supporting evidence because fixture.mjs, runtime.test.mjs and platform.test.mjs are byte-identical in the correction. They were executed on d43af45 only. Native Windows acceptance of [3fc6d16c3649466db30e21f9750eea3e0f667dd7](https://github.com/vanasperena-ux/nukmiris/commit/3fc6d16c3649466db30e21f9750eea3e0f667dd7) and migration 015 remains unverified. The rest of AT-27, the integrated AT-28 Windows 11/Edge gate, final α acceptance and β authorization remain separate.
+This closes the DEF-α-01 Windows path condition within AT-27. Claude accepted the three targeted results as supporting evidence because fixture.mjs, runtime.test.mjs and platform.test.mjs are byte-identical in the correction. They were executed on d43af45 only. The owner subsequently confirmed the corrected default path in A-1 above.

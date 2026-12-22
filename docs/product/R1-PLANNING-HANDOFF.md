@@ -1,7 +1,8 @@
 # NukMiris R1.1 implementation proposal and independent review handoff
 
-**Planning conclusion · v1.7 · Final β proposal for owner decision**
-Design reviewed. Owner authorized α only. Partial owner walkthrough and design amendment: [R1-ALPHA-OWNER-FEEDBACK.md](R1-ALPHA-OWNER-FEEDBACK.md). Claude completed the focused review on 3fc6d16. The corrected Windows walkthrough remains open. Final α acceptance and β implementation require owner decisions.
+**v1.8 · α accepted and β implementation authorized**
+
+The owner formally accepted [3fc6d16](evidence/r1-1-alpha/WINDOWS.md) and approved the [v1.7 proposal at e041d63](https://github.com/vanasperena-ux/nukmiris/blob/e041d636eeae157f8cd403cb0aed2e62cee733c5/docs/product/R1-PLANNING-HANDOFF.md) including B-1–3 and N-1–3. Proceed in order with focused independent Claude review before dependent work. Stop at each review and final acceptance gate. Keep the [owner feedback](R1-ALPHA-OWNER-FEEDBACK.md) allocations. No automatic merges or device, trust, network or live-provider changes.
 
 [Requirements](R1-FUNCTIONAL-REQUIREMENTS.md) · [Register](NUKMIRIS_FEATURE_REGISTER.md) · [Roadmap](RELEASE_ROADMAP.md) · [Acceptance](R1-ACCEPTANCE-PLAN.md)
 
@@ -40,7 +41,7 @@ Base executable is [r0-local-synthetic](https://github.com/vanasperena-ux/nukmir
 
 ## Step 0 — Owner resolutions
 
-The owner accepted [Claude's conditional GO](https://github.com/vanasperena-ux/nukmiris/pull/35#issuecomment-7897041560) on [a883aab](https://github.com/vanasperena-ux/nukmiris/commit/a883aab61271cb5dd2807794756e5b59f9d8ec80). This supersedes A/B/C. Only α implementation is authorized after publication. Preserve the R0 tag. No merge, deployment, live providers, real data or β authorization.
+The owner accepted [Claude's conditional GO](https://github.com/vanasperena-ux/nukmiris/pull/35#issuecomment-7897041560) on [a883aab](https://github.com/vanasperena-ux/nukmiris/commit/a883aab61271cb5dd2807794756e5b59f9d8ec80). This supersedes A/B/C. The initial authorization covered α and was subsequently extended as recorded above. Preserve the R0 tag. No merge, deployment, live providers, real data or β authorization.
 
 ### B1 — Separate listeners
 
@@ -72,24 +73,24 @@ Use desktop evidence while preparing the [separate transport review](R1-1-MOBILE
 ## R1.1 candidate gates
 
 - **α — authenticated owner application.** One Draft PR. Shared migration manifest and 014 ledger, verified 013 adoption, restricted auth, CLI provisioning and revocation. Reuse existing vanilla screens and native modules, keyed Spanish strings, real counts/empty state, installed-app foundation. No framework, offline cache or push. Test the password portion of AT-03, owner portions of 01/02/26, runtime isolation, credential crossover, upgrade/restore subset of 27, responsive shell, relevant portable regressions and focused Claude security review. No staff access or later scheduling changes.
-- **β — requires separate authorization.** Synthetic Google, synthetic mailbox recovery (15 min because it changes credentials), employee-card scoped random single-use joining links (at least 128 bits, 24 h because approval remains required), approval and explicit linkage, minimal assigned reads. Store only digests, throttle and consume transactionally. No short typed codes. Suspend assigned access on staff deactivation, inform owner and test reactivation without restoring revoked grants. Migration 015 contains the authentication correction. Use subsequent migrations for membership, Mi negocio and resumable setup. Test AT-03 remainder, 04, 05 access and delivered portions of 01/02/29/31. Run integrated AT-27/28 including the full native Windows/Edge gate once at β. Both native phone passes and independent integrated review required before R1.1 acceptance.
+- **β — authorized in order.** Synthetic Google, synthetic mailbox recovery (15 min because it changes credentials), employee-card scoped random single-use joining links (at least 128 bits, 24 h because approval remains required), approval and explicit linkage, minimal assigned reads. Store only digests, throttle and consume transactionally. No short typed codes. Suspend assigned access on staff deactivation, inform owner and test reactivation without restoring revoked grants. Migration 015 contains the authentication correction. Use subsequent migrations for membership, Mi negocio and resumable setup. Test AT-03 remainder, 04, 05 access and delivered portions of 01/02/29/31. Run integrated AT-27/28 including the full native Windows/Edge gate once at β. Both native phone passes and independent integrated review required before R1.1 acceptance.
 - **Later.** R1.2 adds outcome writes, consent history, business hours enforcement and clock grid. R1.3 implements automation and customer flows. Measure capacity against the 1,000 ms budget in both increments and investigate new holds. R1.4 completes integrated Agenda operational views and manual commands. See α owner amendment for proposed catalog/consent/picker phase mapping and explicit UX follow-up approval gate. R1.5 integrates import and complete journey. No partial AT is a release pass.
 
 Keep 001–015 files immutable after application. Share ordered manifest and checksums across fresh runtime, test provisioning and upgrade. Reject unknown fingerprints or divergent ledger. Take a verified coherent backup with writers stopped. Apply numbered migrations transactionally. Replace existing functions only through subsequent numbered migrations, including RM1. On failure roll back, preserve evidence, never reactivate or replay uncertain work. Restore into an isolated inert profile and invalidate sessions.
 
-## Final β proposal for owner decision
+## Approved β implementation sequence
 
 [Claude’s focused review](https://github.com/vanasperena-ux/nukmiris/pull/36#issuecomment-7932704816) examined [3fc6d16c3649466db30e21f9750eea3e0f667dd7](https://github.com/vanasperena-ux/nukmiris/commit/3fc6d16c3649466db30e21f9750eea3e0f667dd7). F-01 and F-07 are closed, F-02 and F-03 corrected, and the [regression record](evidence/r1-1-alpha/README.md) accepted for this scope. No new code defect was reported. The review gives conditional GO for α acceptance and for the three β PRs.
 
 | Condition | Current decision | Evidence still needed |
 |---|---|---|
-| A-1 | **Open.** The [default Windows walkthrough](evidence/r1-1-alpha/WINDOWS.md) passed on d43af45. The owner will repeat it on 3fc6d16 because owner-init and the upgrade path changed. | Owner result on the exact corrected SHA. No β merge or acceptance before A-1. |
+| A-1 | **Passed.** [Owner PowerShell result](evidence/r1-1-alpha/WINDOWS.md) on 3fc6d16, including verified backup and default startup without workaround. | Integrated Windows 11/Edge at the end of β only. |
 | B-1 | **Closed in design.** PR 1 binds one membership or restricts an unbound session to four operations. | SQL and HTTP scope, rotation, isolation and expiry tests below. |
 | B-2 | **Closed in design.** Fragment delivery, immediate removal and POST exchange only. | Confidentiality, refusal and single-use tests below. |
 | B-3 | **Closed in design.** Operator-only mailbox and Google simulator with separate inventories. | Exhaustive authority and route tests below. |
 | Phones | **Blocked pending separate review and authorization.** | Approved transport plan, isolated preflight, then actual device evidence and teardown. |
 
-These design decisions precede PR 1. No β code has been authorized by this document. Ask the owner for a separate implementation decision. The integrated review and final owner gates remain. All 22 product decisions, 15 NM allocations and AT-01–31 remain. The allocation below supersedes earlier timing suggestions for the Agenda merge.
+These design decisions precede PR 1. The owner authorized implementation in sequence. Do not start PR 2 before focused independent Claude review of PR 1, or PR 3 before the corresponding PR 2 review. The integrated review and final owner gates remain. All 22 product decisions, 15 NM allocations and AT-01–31 remain. The allocation below supersedes earlier timing suggestions for the Agenda merge.
 
 ### Delivery sequence after authorization
 
@@ -182,13 +183,13 @@ Keep the familiar R0 views and Spanish labels. The β proposal includes only sma
 
 ### Proposed β PR 3 · bounded presentation and integration
 
-Only bring forward the items explicitly listed for β below, subject to scope authorization. No early merge of the dashboard and calendar. Retain the current appointment and consent functions until their replacements are accepted.
+The owner explicitly approved the β items below for PR 3, including the larger centered name, N logo, favicon, dynamic “N - Business Name” title, accessible icons, logout under Más → Mi cuenta, simpler menu labels, Agregar, short Guardar and clear feedback. Keep explicit saves. No external logo link until an official URL is approved. No early merge of the dashboard and calendar. Retain the current appointment and consent functions until their replacements are accepted.
 
 | Feedback | Proposed allocation | Acceptance focus |
 |---|---|---|
 | UX-001–002 | β short Guardar labels and save feedback. Autosave remains a proposal. | Atomic edits for prices, schedules, creation, deactivation and consent. No partial success. |
 | UX-003–005 | R1.2 schedule editing. “Agregar horario”, “No trabaja” and accessible copy are proposals. | Preserve split periods, inheritance, exceptions, outer limits and explicit confirmation of copied days. |
-| UX-006, 010–012, 015–016, 021 | β only with explicit approval. Más → Mi cuenta → Cerrar sesión, centered business name, N logo, favicon, accessible icons, concise Más labels and + Agregar, dynamic title. | Expose available actions only. Clear title and content on logout. No external link until an official URL is approved. |
+| UX-006, 010–012, 015–016, 021 | β PR 3 approved. Más → Mi cuenta → Cerrar sesión, centered business name, N logo, favicon, accessible icons, concise Más labels and + Agregar, dynamic title. | Expose available actions only. Clear title and content on logout. No external link until an official URL is approved. |
 | UX-007–009 | R1.2 customer directory, profile, owner-attested consent and withdrawal history. | En persona, Por mensaje de WhatsApp or Por teléfono, evidence, scoped number, time and actor. No inferred or transferred permission. |
 | UX-013–014, 017–020 | R1.4 Agenda/Inicio merge, Agenda · Clientes · Más, weekday/date/Hoy, counts, chronological day/week/month, bounded refresh and stale/error recovery. | Use one business-local date across rows and counts. Distinguish booking, attendance, no response and attention. No overwritten drafts. |
 | UX-022 | R1.3 empty synthetic chat until first customer input. | Preserve legitimate notices, attendance, opt-out and quiet support. |
