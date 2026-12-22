@@ -2,7 +2,7 @@
 
 **Planning version:** 1.11 (2026-12-20)
 **Status:** OWNER-APPROVED RELEASE ALLOCATION; **NOT IMPLEMENTATION AUTHORIZATION**
-**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.21
+**Master register:** [NUKMIRIS_FEATURE_REGISTER.md](NUKMIRIS_FEATURE_REGISTER.md) v1.22
 **Source decisions:** Owner allocations 2026-11-16, parity audit 2026-11-28, R0 closure and eight R1 owner workshops plus final override hierarchy 2026-12-20. Requirements planning only; no R1 implementation, live providers or deployment authorized.
 
 ## Release governance

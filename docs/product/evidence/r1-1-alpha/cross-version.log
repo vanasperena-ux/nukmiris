@@ -1,0 +1,64 @@
+Tue Dec 22 00:59:09 UTC 2026
+Source 6fa6d16562f194bfbe67ab7399bb4e51a29934d3 destination 3fc6d16c3649466db30e21f9750eea3e0f667dd7
+29.9.2
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.0G  3.5G  53% /workspace
+Loopback preflight OK
+
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+R0 -> 014 + 015 verified rows {
+  appointment: 1,
+  appointment_service: 1,
+  rc1_history: 1,
+  protection: 1,
+  operation: 1,
+  attempt: 6,
+  local_ledger: 9,
+  rm1_schedule: 1,
+  rm1_job: 4,
+  rm1_response: 1,
+  rm1_receipt: 1,
+  rm1_event: 25,
+  rm1_clock: 1,
+  permission_head: 1,
+  permission_event: 1
+}
+✔ Tagged R0 attendance across crash, 014 + 015 and alpha restart (10751.179825ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+R0 -> 014 + 015 verified rows {
+  appointment: 1,
+  appointment_service: 1,
+  rc1_history: 1,
+  protection: 1,
+  operation: 1,
+  attempt: 3,
+  local_ledger: 4,
+  rm1_schedule: 1,
+  rm1_job: 4,
+  rm1_response: 0,
+  rm1_receipt: 0,
+  rm1_event: 9,
+  rm1_clock: 1,
+  permission_head: 1,
+  permission_event: 1
+}
+{"rm1Unknown":"HELD_NO_RETRY","processRestart":"PASS","nativeWindows":"NOT_EXECUTED"}
+✔ Tagged R0 UNKNOWN across crash, 014 + 015 and alpha restart (9962.271253ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20721.552001
+Tue Dec 22 00:59:35 UTC 2026
+COMPLETE 3fc6d16c3649466db30e21f9750eea3e0f667dd7

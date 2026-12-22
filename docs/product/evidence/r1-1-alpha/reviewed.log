@@ -1,0 +1,288 @@
+Sequential run record
+
+Tue Dec 22 00:44:35 UTC 2026
+d43af451fe07a1207c27576520ec8ab6e86378dc
+6fa6d16562f194bfbe67ab7399bb4e51a29934d3
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+29.9.2 vfs linux
+sha256:99445113a4a19e82dd3713c65bd9f6fb5bf972065ab043df8d1e1c93e957da9a
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.0G  3.6G  53% /workspace
+Filesystem     Inodes  IUsed  IFree IUse% Mounted on
+overlay        524288 115288 409000   22% /workspace
+No running containers. Default ports and four sample dynamic loopback ports available. One suite at a time. Tests select free ports at runtime.
+2026-12-22T00:44:35Z typecheck npm run typecheck
+PASS typecheck exit=0
+2026-12-22T00:44:42Z scope npm run check:scope
+PASS: no HTTP/provider/env/child-process client; fs/sqlite confined to two archive adapter files; only pg and pinned Luxon, no application start command
+PASS scope exit=0
+2026-12-22T00:44:42Z runtime npm run test:runtime
+﹣ W9 native Windows rejects read-only fsync and publishes through a writable exclusive handle (0.147092ms) # SKIP
+﹣ W1 native Windows directory, child file and persisted state privacy (0.043396ms) # Native Windows ACL execution unavailable on this host
+﹣ DEF-α-01 native Windows mixed-case CLI and workers retain the prepared instance (0.258171ms) # Requires native Windows paths and ACLs
+ℹ tests 59
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 3
+PASS runtime exit=0
+2026-12-22T00:48:52Z parity node --test --test-concurrency=1 local/r0-parity.test.mjs
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS parity exit=0
+2026-12-22T00:49:22Z owner node --test --test-concurrency=1 local/owner.test.mjs
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS owner exit=0
+2026-12-22T00:49:45Z owner-browser node local/owner-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS owner-browser exit=0
+2026-12-22T00:49:58Z r0-parity-browser node local/r0-parity-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS r0-parity-browser exit=0
+2026-12-22T00:50:22Z services-browser node local/services-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS services-browser exit=0
+2026-12-22T00:50:34Z rc1-browser node local/rc1-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS rc1-browser exit=0
+2026-12-22T00:50:49Z reminders-browser node local/reminders-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS reminders-browser exit=0
+2026-12-22T00:51:08Z browser-smoke node local/browser-smoke.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS browser-smoke exit=0
+2026-12-22T00:51:30Z final-browser node local/final-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS final-browser exit=0
+Tue Dec 22 00:52:04 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.0G  3.5G  53% /workspace
+COMPLETE d43af451fe07a1207c27576520ec8ab6e86378dc
+
+
+Test results by command. Browser process diagnostics and pull notices omitted. SHA-256 below covers each unfiltered log.
+
+typecheck.log  c54b63c53ecf769f791e62b3d589fc3042ec66d706b6fa5b33faf93446b21049
+npm run typecheck
+
+scope.log  a016f0b0b2ea85cfab9c4f0ae44eb538a8c9f0458be2746bebf520dd5d892f18
+npm run check:scope
+PASS: no HTTP/provider/env/child-process client; fs/sqlite confined to two archive adapter files; only pg and pinned Luxon, no application start command
+
+runtime.log  a34f87ff06cac47da0a4f9682ee615926a808ac569413db34b4e14eff538bb86
+npm run test:runtime
+✔ W3 a live command remains exclusive; contender cannot alter metadata or execute (22.566001ms)
+✔ W3 a crashed real CLI child leaves diagnostic metadata and a new command recovers without PID killing (72.852933ms)
+✔ W3 reboot/PID reuse residue cannot brick commands; concurrent recovery has at most one owner (25.418748ms)
+✔ W3 legacy/corrupt lock is preserved with a recovery command; explicit instance confirmation is required (6.931567ms)
+✔ W9 Windows-shaped flush rejects the former read-only handle; metadata flushes its writable creator (6.435627ms)
+✔ W9 write failure preserves prior metadata, cleans only its temporary file and propagates failure (2.570069ms)
+✔ W9 sync failure preserves prior metadata, cleans only its temporary file and propagates failure (2.213619ms)
+✔ W9 close failure preserves prior metadata, cleans only its temporary file and propagates failure (3.098598ms)
+✔ W9 rename failure preserves prior metadata, cleans only its temporary file and propagates failure (3.680068ms)
+✔ W9 exclusive-create collision never removes a pre-existing temporary file (2.148411ms)
+﹣ W9 native Windows rejects read-only fsync and publishes through a writable exclusive handle (0.147092ms) # SKIP
+✔ Final three corrections through authenticated TCP HTTP: safe names, explicit summaries, durable quiet human mode (14960.639867ms)
+✔ L2 TCP/browser HTTP: real indexed archive, known/new booking, tenant auth, crash/restart and coherent inert restore (15823.619971ms)
+✔ W8 low ports and confirmed guard relocation from EACCES preserve live-command exclusion (9.350509ms)
+✔ W8 Docker Windows bind-forbidden diagnostics identify the reserved port without daemon advice (1.105553ms)
+✔ L2 published demo:book/start/stop CLI works with spaces/Unicode and reuses the original profile (9599.295231ms)
+✔ NM-035/040 authenticated details and fourth persona are scoped; no invented phone (7782.550798ms)
+✔ Additive existing-profile upgrade preserves UNKNOWN identities, history, custody and coherent inert rollback backup (18372.451234ms)
+✔ PR16 C1/C2 HTTP: conversational names cannot book and Unicode support messages remain queued (11124.219751ms)
+✔ PR16 C2 already008 profile upgrades only009 and preserves protected rows (8335.289101ms)
+✔ DEF-α-01 Windows model requires case-only paths and matching physical identity (2.031554ms)
+✔ DEF-α-01 reject a copied profile, changed identity and directory links (9.578384ms)
+✔ W1 numeric SID uses wildcard prefix; icacls and SID-normalized ACL are read back; every native process hidden (1.356252ms)
+✔ W1 refuses a successful grant with invalid ACL: extra ACE (0.33052ms)
+✔ W1 refuses a successful grant with invalid ACL: wrong SID (0.263638ms)
+✔ W1 refuses a successful grant with invalid ACL: inherited root (0.406645ms)
+✔ W1 refuses a successful grant with invalid ACL: unprotected root (0.2647ms)
+✔ W1 failed protection/pull removes only the empty root it created and permits a fresh retry (10.811378ms)
+✔ W2 explicit digest pull has a ten-minute budget and rejects a different reported image (0.54828ms)
+✔ W2 actionable sanitized Docker error: port (1.135298ms)
+✔ W2 actionable sanitized Docker error: desktop (0.308306ms)
+✔ W2 actionable sanitized Docker error: timeout (0.2049ms)
+✔ W2 actionable sanitized Docker error: missing binary (0.250579ms)
+✔ W5 Docker endpoint selection and child creation force hidden windows (0.259472ms)
+﹣ W1 native Windows directory, child file and persisted state privacy (0.043396ms) # Native Windows ACL execution unavailable on this host
+✔ W1 Azure AD numeric SID is supported without account-name resolution (0.370471ms)
+✔ G1/G2 TCP/UTC natural booking, durable clarification crash/restart, exact MOVE date navigation and cancellation (12020.214238ms)
+✔ G1 TCP new customer gives name after slot; known identity reused after process restart (10686.666829ms)
+✔ G1/G2 TCP UNKNOWN protects original identity across natural requests, navigation and actual process death (8642.792131ms)
+✔ RC1 portable TCP: known/new customers, direct move/cancel, exact history, tenant/auth, process crash and inert coherent restore (19846.311429ms)
+✔ RC1 TCP uncertain move before fake effect remains protected across process crash; no retry, false success or original-slot release (8706.784816ms)
+✔ RC1 customer overlap TCP regression: new customer books, second offer filters own ranges, other customer keeps capacity, restart stays isolated (11126.372586ms)
+✔ NM069 TCP/UTC complete four-stage reminder, attendance, owner authorization, crash/restart, coherent backup and inert restore (18397.244586ms)
+✔ NM069 TCP fake send failure remains UNKNOWN through actual process crash/restart without blind resubmit (7979.927009ms)
+✔ W8 high service ports are rejected before database or worker access (1.414731ms)
+▶ Windows-targeted local runtime over isolated TCP PostgreSQL17.11 (host execution recorded)
+  ✔ fresh isolated resources use loopback only, SCRAM, UTC and inert businesses (33.314015ms)
+  ✔ E1 every runtime connection overrides a Mexico City role default with UTC (21.690677ms)
+  ✔ W4 loopback connections ignore inherited PGSSLMODE require/verify-full (28.236292ms)
+  ✔ path/identity checks and occupied DB port fail without fallback or touching the existing fixture (3072.749892ms)
+  ✔ portable child startup, cooperative stop and owned-handle crash need no POSIX signals (205.407094ms)
+  ✔ start/health/authenticated stop/crash/restart keep the original DB and refuse an occupied service port (1546.604897ms)
+  ✔ real indexed-custody/core booking smoke and C1 work over TCP without mutating persistent demo data (746.659343ms)
+  ✔ private backup restores to a separate inert database; corruption fails closed (912.316978ms)
+  ✔ reset requires exact identity, retains backup and creates fresh isolated IDs (5777.114965ms)
+✔ Windows-targeted local runtime over isolated TCP PostgreSQL17.11 (host execution recorded) (18423.520412ms)
+✔ published CLI prepare/start/smoke/backup/stop/reset commands execute with spaces and Unicode paths (16130.178079ms)
+﹣ DEF-α-01 native Windows mixed-case CLI and workers retain the prepared instance (0.258171ms) # Requires native Windows paths and ACLs
+✔ N1 original010 profile upgrades through CLI once; rollback, all rows, ACLs, ACTIVE and UNKNOWN identities preserved (10011.188509ms)
+✔ SE1 TCP owner authorization, service/employee forms API, booking, crash/restart and coherent inert restore (15947.586036ms)
+ℹ tests 59
+ℹ suites 0
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 0
+ℹ duration_ms 245149.183959
+
+parity.log  09103745aa7fdbff421566eb01dfd1d7af7c17e5da8a5ac8da1a7f301cd6790f
+node --test --test-concurrency=1 local/r0-parity.test.mjs
+✔ G1/G2 TCP/UTC natural booking, durable clarification crash/restart, exact MOVE date navigation and cancellation (10955.35664ms)
+✔ G1 TCP new customer gives name after slot; known identity reused after process restart (9713.289735ms)
+✔ G1/G2 TCP UNKNOWN protects original identity across natural requests, navigation and actual process death (8868.237882ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29663.07309
+
+owner.log  ff22c92340cf76b7020705fb3341779002f2087261efb01d14aee3315811bf4e
+node --test --test-concurrency=1 local/owner.test.mjs
+✔ both listener inventories are explicit, with separate authority (5.331288ms)
+✔ accepted R0 to owner alpha, isolation, rotation, consent, restart and inert restore (22796.3972ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22928.503764
+
+owner-browser.log  c469b83d730e278234aa35ad786c1713112e06c866e43288d14849db7bdd7099
+node local/owner-browser.mjs
+✔ owner PWA desktop and phone widths, real catalog, history, consent and sign-out (13326.28268ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13331.948958
+
+r0-parity-browser.log  14f2b14c82fb8998b62f85ae3a82483e84308b138ee0eb99f5ddbea2759774ba
+node local/r0-parity-browser.mjs
+✔ R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation (23772.4929ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23777.491675
+
+services-browser.log  4dcecf6890047c9978980df5cf344c1e8e1517f48e52e72997d32d3332411957
+node local/services-browser.mjs
+✔ SE1 real owner forms -> service/employee -> synthetic chat booking -> appointment and tenant isolation (12461.204361ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12464.955828
+
+rc1-browser.log  ea30c1a5c4039d77f720dddc039d64b155fbcac0065eedf10cf1af88e8eb2645
+node local/rc1-browser.mjs
+✔ RC1 browser direct move/cancel -> owner calendar, grey toggle, detailed history and tenant isolation (14410.334147ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14414.05754
+
+reminders-browser.log  1e8c653ffdc489df066ec208af5dc2c85bd17f5eb29557b1331e94ade5ce21e0
+node local/reminders-browser.mjs
+✔ NM068/NM069 browser: exact copy, synthetic consent, four reminders, receipt, attendance and tenant isolation (19128.600182ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19132.348994
+
+browser-smoke.log  4128092c121a40e8115503d2d3ee92e9a8c423fd41ed704810cc3a77bdbbe726
+node local/browser-smoke.mjs
+✔ L2 real browser: known/new customer direct booking, calendar and isolated business selector (22008.206088ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22012.771044
+
+final-browser.log  9f842c5be69c73fdae7601f9cbf29bfa73f34d572a43c561a1de24fd5255e307
+node local/final-browser.mjs
+✔ Final corrections actual browser: name safety, summary trigger matrix and human-support entry (33149.742463ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33153.711197
