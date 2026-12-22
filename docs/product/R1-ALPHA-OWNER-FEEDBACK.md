@@ -20,8 +20,11 @@ Windows 11 / Microsoft Edge, fresh isolated synthetic profile, trusted computer;
 | Continuity | The two Ana appointments involved different services and were both future; this is not a failure of NM-056's later same-service, most recent eligible past appointment preference. Rescheduling retains original employee under approved rules. |
 | Remaining gates | Appointment change/cancel/history and reminder withdrawal not fully evidenced; session revocation, migration/backup, full native Windows regression and independent Claude review still gated; iPhone Safari and Android Chrome actual installation and approved connectivity remain unverified. No native smartphone/network exposure or live provider activity. |
 
-### DEF-α-01 — Windows path comparison (installation blocker with confirmed workaround)
-Fresh PowerShell path capitalization differs from stored state directory. Default route fails `node local/cli.mjs owner-init --confirm $instance` with `local_state_invalid`; stored directory explicit path succeeds. Source validation in `vnext/local/fixture.mjs` compares state.directory and resolved path exactly. Reproduce on Windows with differently capitalized paths across npm prepare and subsequent CLI. Correct consistently across prepare/init/start/stop/book/backup (and workers) while retaining identity, symlink/reparse-point, ownership, credential, ACL and unsafe path protections. Do not loosen security validation or edit state.json manually. Document the supported workaround for existing profile:
+### DEF-α-01 — Windows path comparison
+
+**[Closed for d43af45 on native Windows](evidence/r1-1-alpha/WINDOWS.md).** The owner confirmed all three targeted tests and the default walkthrough without the workaround. The newer candidate 3fc6d16 and migration 015 require separate native evidence.
+
+**Original report and workaround on 114c74e.** Fresh PowerShell path capitalization differs from stored state directory. Default route fails `node local/cli.mjs owner-init --confirm $instance` with `local_state_invalid`; stored directory explicit path succeeds. Source validation in `vnext/local/fixture.mjs` compares state.directory and resolved path exactly. Reproduce on Windows with differently capitalized paths across npm prepare and subsequent CLI. Correct consistently across prepare/init/start/stop/book/backup (and workers) while retaining identity, symlink/reparse-point, ownership, credential, ACL and unsafe path protections. Do not loosen security validation or edit state.json manually. Document the supported workaround for existing profile:
 ```powershell
 $state = Get-Content .local-demo/state.json -Raw | ConvertFrom-Json
 node local/cli.mjs owner-init --confirm $state.id --state-dir $state.directory
