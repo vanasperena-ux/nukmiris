@@ -42,6 +42,13 @@ export async function openInteractive(s){
   const check=new pg.Client(connection(s));try{await check.connect();if(s.application.ownerPort){
     const {checkLedger}=await import('./owner-admin.mjs');
     await checkLedger(check);
+    for(const p of profile.scopes){
+      const row=(await check.query(`SELECT time_zone,details->>'name' title FROM core.catalog_head
+        JOIN core.business_profile USING(business_id) WHERE business_id=$1`,[p.businessId])).rows[0];
+      p.config.timeZone=row.time_zone;
+      if(row.title)p.title=row.title;
+      scopes.find(x=>x.bindings.businessId===p.businessId).businessName=p.title;
+    }
   }
   const readiness=(await check.query("SELECT to_regclass('core.catalog_head') IS NOT NULL AND to_regclass('core.local_support_message') IS NOT NULL AND to_regprocedure('core.local_support_route_v2()') IS NOT NULL v,coalesce(obj_description(to_regprocedure('core.catalog_save(text,uuid,bigint,text,jsonb)'),'pg_proc')='SE1_N1_CREATE_ONLY_V1',false) n1,to_regclass('core.rc1_history') IS NOT NULL rc1,to_regclass('core.rm1_config') IS NOT NULL rm1")).rows[0];if(!readiness.v)throw Error('local_corrections_upgrade_required');if(!readiness.n1)throw Error('se1_n1_upgrade_required');if(!readiness.rc1)throw Error('rc1_fresh_profile_required');if(!readiness.rm1)throw Error('rm1_fresh_profile_required');}finally{await check.end();}for(const scope of scopes){scope.catalog=new ServiceCatalog(scope.config.businessId,scope.reducer,role('operator'));}const app=new InteractiveBooking(scopes);return {app,profile,async close(){await app.stop();await Promise.all([...roles.values()].map(r=>r.close()));custody.close();}};
  }catch(e){await Promise.all([...roles.values()].map(r=>r.close()));custody.close();throw e;}

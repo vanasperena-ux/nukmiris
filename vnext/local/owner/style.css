@@ -48,3 +48,9 @@ footer{border-top:1px solid #cedcd4;padding-top:16px}
 #invitation{margin-bottom:14px}
 #invitation input{width:100%}
 #team-cards .danger{color:#913628}
+#business form{display:grid;gap:1rem;max-width:42rem;margin:auto}
+#business label{display:grid;gap:.35rem}
+#business input{box-sizing:border-box;min-width:0;width:100%}
+#business .interval{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+#business .interval input{width:auto}
+#business [role=alert]{color:#922e22}

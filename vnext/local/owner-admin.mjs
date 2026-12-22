@@ -1,4 +1,5 @@
 // Operator boundary. These commands never run on the application listener.
+import path from 'node:path';
 import pg from 'pg';
 import {createHash,randomUUID} from 'node:crypto';
 import {promises as fs} from 'node:fs';
@@ -38,6 +39,19 @@ async function appliedCount(db){
 export async function checkLedger(db){
   if(await appliedCount(db)!==manifest.length)throw Error('owner_upgrade_required');
 }
+// Verify every persisted offer input and booked term on both sides of 017.
+// Include all rows, excluding only the added employee mode marker.
+async function bookingBasis(db){
+  const basis=[];
+  for(const name of ['catalog_head','employee','service','qualification','local_calendar','appointment',
+    'appointment_service','protection','rm1_schedule','rm1_job','permission_head','permission_event']){
+    const row=name==='employee'?"to_jsonb(t)-'customized'":'to_jsonb(t)';
+    const result=await db.query('SELECT ('+row+')::text AS v FROM core.'+name+' t ORDER BY v');
+    basis.push(sha(JSON.stringify(result.rows)));
+  }
+  return basis.join('/');
+}
+
 export async function upgradeOwner(s,confirmation,port=s.application?.ownerPort??3078){
   if(confirmation!==s.id||!s.application||s.application.restored||s.capacityFixture)throw Error('owner_upgrade_denied');
   if(!Number.isInteger(port)||port<1024||port>=49152||[s.port,s.commandPort,3077].includes(port))throw Error('invalid_application_port');
@@ -66,7 +80,19 @@ export async function upgradeOwner(s,confirmation,port=s.application?.ownerPort?
       }
       const record=entry=>db.query('INSERT INTO core.schema_migration(name,sha256) VALUES($1,$2)',[entry.name,entry.sha256]);
       for(let i=first;i<manifest.length;i++){
+        const business=manifest[i].name==='migrations/017-business.sql';
+        let before;
+        if(business){
+          const profile=JSON.parse(await fs.readFile(path.join(s.directory,'application.json'),'utf8'));
+          for(const scope of profile.scopes){
+            const {rows}=await db.query('SELECT time_zone FROM core.catalog_head WHERE business_id=$1',[scope.businessId]);
+            if(rows[0]?.time_zone!==scope.config.timeZone)throw Error('resolve_zone_conflict_'+scope.businessId);
+            new Intl.DateTimeFormat('es',{timeZone:scope.config.timeZone});
+          }
+          before=await bookingBasis(db);
+        }
         await db.query(scripts[i]);
+        if(business&&before!==await bookingBasis(db))throw Error('offer_or_snapshot_changed');
         if(i===bootstrap){
           // The fingerprint proves the older R0 entries. Never replay them.
           await db.query('ALTER ROLE wp1_auth PASSWORD '+pg.escapeLiteral(authPassword(s)));

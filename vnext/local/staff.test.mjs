@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID,randomBytes} from 'node:crypto';
 import pg from 'pg';
 import {localFixture,httpClient} from './test-fixture.mjs';
-import {start} from './runtime.mjs';
+import {stopWorker,start} from './runtime.mjs';
 import {freeLoopbackPort} from './command-lock.mjs';
 import {connection} from './fixture.mjs';
 import {upgradeOwner,manageOwner} from './owner-admin.mjs';
@@ -149,6 +149,8 @@ test('B-1 scoped invite, pending and employee isolation, rotation, revocation an
   await U.call('assigned',null,403,{'x-app-csrf':stale.snapshot().csrf});
   const rows=(await U.call('assigned')).appointments;
   assert.equal(rows.length,1);
+  assert.deepEqual((await U.call('assigned',{page:1})).appointments,[]);
+  await U.call('assigned',{page:-1},400);
   assert.equal(rows[0].customer,'Ana Ejemplo');
   assert.deepEqual(Object.keys(rows[0]).sort(),['customer','endAt','id','service','startAt','status','whatsapp']);
   for(const route of inventory.owner){
@@ -206,9 +208,35 @@ test('B-1 scoped invite, pending and employee isolation, rotation, revocation an
     await Y.call('join',{membership:second});
     await change(A,employee,'revoke',first);
     await X.call('assigned',null,401);
+    const replacement='next@example.test';
+    await client(origin).call('register',{email:replacement,password});
+    const N=await login(replacement);
+    await N.call('join',{token:await invite(A,employee)});
+    const old=(await team(A,employee)).request;
+    await change(A,employee,'approve',old,400);
+    await N.call('assigned',null,403);
+    await change(A,employee,'deny',old);
+    const newCard=(await A.call('team')).team.find(c=>c.employee!==employee).employee;
+    await N.call('join',{membership:await bind(A,newCard,N)});
+    assert.deepEqual((await N.call('assigned')).appointments,[]);
+    assert.equal((await db.query('SELECT resource_id FROM core.appointment')).rows[0].resource_id,employee);
     await X.call('join',{membership:second},401);
     assert.equal((await Y.call('me')).businessId,b);
-    await db.query('UPDATE core.employee SET active=false WHERE id=$1 AND business_id=$2',[other,b]);
+    const c=await httpClient(s,fixture);
+    async function op(path,body,grant){
+      const r=await fetch(c.origin+'/api/owner/'+path,{method:body?'POST':'GET',headers:{Cookie:c.cookie,
+        Origin:c.origin,'Content-Type':'application/json',...(grant?{'x-owner-session':grant.token}:{})},
+        body:body?JSON.stringify(body):undefined});
+      assert.equal(r.status,200);return r.json();
+    }
+    const grant=await op('session',{businessId:b});
+    const cat=await op('catalog',null,grant);
+    const payload={requestId:randomUUID(),expected:cat.revision,kind:'employee',
+      value:{...cat.employees.find(e=>e.id===other),active:false}};
+    const saved=await op('save',payload,grant);
+    assert.equal(saved.revision,cat.revision+1);
+    assert.deepEqual(await op('save',payload,grant),saved);
+    assert.equal((await op('catalog',null,grant)).employees.find(e=>e.id===other).active,false);
     await Y.call('me',null,401);
     await db.query('UPDATE core.employee SET active=true WHERE id=$1 AND business_id=$2',[other,b]);
     assert.equal((await login(staff).then(c=>c.call('me'))).role,'UNBOUND');
@@ -265,6 +293,11 @@ test('B-2 recovery, N-1 synthetic identity and linking boundaries',{timeout:1800
     await independent.call('google-finish',newId);
     assert.equal((await independent.call('me')).role,'UNBOUND');
     await independent.call('unlink',{email:alice,password},403);
+    const manager=await login(alice);
+    const card=(await manager.call('team')).team[0].employee;
+    await independent.call('join',{membership:await bind(manager,card,independent)});
+    await assert.rejects(auth.query('SELECT auth.unlink_google($1,$2)',[independent.ticket(),'invalid']),/reauth_required/);
+    assert.equal((await independent.call('me')).role,'EMPLOYEE');
   });
   await t.test('reject altered signed assertions, wrong audience, nonce, expiry and cross-purpose',async()=>{
     for(const field of ['aud','iss','nonce','sub','exp','purpose','signature']){
@@ -312,4 +345,61 @@ test('B-2 recovery, N-1 synthetic identity and linking boundaries',{timeout:1800
     assert.equal((await login(alice,next).then(user=>user.call('me'))).businessId,a);
     assert.equal(await mailbox(alice),undefined);
   });
+});
+
+test('Mi negocio scopes edits, preserves booked terms and resumes setup after worker restart',{timeout:120000},async t=>{
+  const {s,login,db,auth}=await setup(t,true);
+  const A=await login(alice),B=await login(bob);
+  const before=await B.call('business'),p=await A.call('business');
+  assert.equal(p.step,1);assert.equal(p.currency,'MXN');assert.equal(p.blocked,true);
+  const terms=async()=>(await db.query('SELECT * FROM core.appointment_service')).rows;
+  const snapshots=await terms();
+  assert.ok(snapshots.length);
+  await assert.rejects(auth.query('SELECT * FROM core.business_profile'),/permission denied/);
+  const {services,blocked,...save}=p;
+  save.details={name:'Salón A',category:'Uñas',phone:'5512345678',whatsapp:'5598765432',address:'Calle de prueba',
+    email:'salon@example.test',website:'https://example.test',logo:'https://example.test/n.png',map:'https://maps.google.com/'};
+  save.step=2;
+  for(const patch of [{businessId:b},{currency:'USD'},{timeZone:'UTC'},{step:3},
+    {details:{name:'Test',map:'javascript:void(0)'}},{hours:{1:[{start:'10:00',end:'09:00'}]}}])
+    await A.call('business',{...save,...patch},400);
+  const saved=await A.call('business',save);
+  await A.call('business',save,409);
+  assert.deepEqual(await B.call('business'),before);
+  const {services:other,blocked:locked,...zone}=before;
+  await B.call('business',{...zone,timeZone:'UTC',step:2});
+  await stopWorker(s);await start(s,0);
+  assert.equal((await B.call('me')).timeZone,'UTC');
+  assert.deepEqual(await A.call('business'),saved);
+  const complete=await A.call('business',{...save,version:saved.version,step:3});
+  assert.equal(complete.step,3);
+  assert.deepEqual(await terms(),snapshots);
+});
+
+test('staff competing approvals, revoke versus bind and card suspension',{timeout:120000},async t=>{
+  const {db,login,origin}=await setup(t);
+  const A=await login(alice),A2=await login(alice);
+  await client(origin).call('register',{email:staff,password});
+  const U=await login(staff);
+  const cards=(await A.call('team')).team;
+  const intents=[];
+  for(const {employee} of cards){
+    await U.call('join',{token:await invite(A,employee)});
+    intents.push((await team(A,employee)).request);
+  }
+  const race=await Promise.allSettled(cards.map(({employee},i)=>change(i?A:A2,employee,'approve',intents[i])));
+  assert.equal(race.filter(x=>x.status==='fulfilled').length,1);
+  const linked=(await A.call('team')).team.find(e=>e.binding);
+  const remaining=cards.find(c=>c.employee!==linked.employee);
+  const [binding,revoke]=await Promise.allSettled([U.call('join',{membership:linked.binding}),change(A,linked.employee,'revoke',linked.binding)]);
+  assert.equal(revoke.status,'fulfilled');
+  assert.equal((await db.query('SELECT FROM auth.session WHERE membership_id=$1',[linked.binding])).rowCount,0);
+  if(binding.status==='fulfilled')await U.call('me',null,401);
+  const V=await login(staff),card=remaining.employee;
+  await V.call('join',{token:await invite(A,card)});
+  const {request}=await team(A,card);
+  const [,disable]=await Promise.allSettled([change(A,card,'approve',request),
+    db.query('UPDATE core.employee SET active=false WHERE business_id=$1 AND id=$2',[a,card])]);
+  assert.equal(disable.status,'fulfilled');
+  assert.equal((await db.query('SELECT FROM core.membership WHERE business_id=$1 AND employee_id=$2',[a,card])).rowCount,0);
 });

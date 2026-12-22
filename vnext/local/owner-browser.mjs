@@ -57,9 +57,21 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
  }
  assert.deepEqual((await call('Page.getInstallabilityErrors')).installabilityErrors,[]);
  await evaluate("document.getElementById('email').value='demo@example.test';document.getElementById('password').value="+JSON.stringify(password)+";document.getElementById('login').requestSubmit()");
+ await until("document.getElementById('biz-save')");
+ await click('biz-save');
+ await until("document.getElementById('biz-whatsapp')");
+ await call('Page.reload');
+ await until("document.getElementById('biz-whatsapp') && document.readyState==='complete'");
+ await evaluate("document.getElementById('biz-phone').value='5512345678';document.getElementById('biz-whatsapp').value='5598765432'");
+ await click('biz-save');
  await until("document.querySelector('#next .card')&&document.querySelector('#summary strong')");
  assert.ok(await evaluate("document.body.innerText.includes('Ana Ejemplo')&&!document.body.innerText.includes('Bernard')"));
  await size(390);await capture('inicio');
+ await tab('more');await tab('business');
+ await until("document.getElementById('biz-save')?.textContent==='Guardar'");
+ assert.ok(await evaluate("document.getElementById('biz-phone').value==='5512345678' && document.getElementById('biz-whatsapp').value==='5598765432'"));
+ await size(360);await capture('business');
+ await tab('home');await until("document.querySelector('#summary strong')");
  await size(1280);await capture('desktop');
  await size(360);
  await tab('appointments');await until("document.querySelector('#appointment-list article button')");
@@ -134,7 +146,9 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
  await until("document.querySelector('#summary strong')");
  await tab('more');await tab('team');
  await until("document.querySelector('[data-action=approve]')");
- await evaluate("window.confirm=()=>true;document.querySelector('[data-action=approve]').click()");
+ assert.ok(await evaluate("document.getElementById('team-cards').innerText.includes('Correo no verificado (simulación)') && document.getElementById('team-cards').innerText.includes('Solicitud · ')"));
+ await evaluate("window.confirm=m=>{window.approval=m;return true};document.querySelector('[data-action=approve]').click()");
+ assert.ok(await evaluate("window.approval.includes('Correo no verificado (simulación)') && window.approval.includes('Solicitud · ')"));
  await until("document.querySelector('[data-action=revoke]')");
  await leave();
  await login(staffEmail,staffPassword);
@@ -175,5 +189,5 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
  const history=await call('Page.getNavigationHistory');
  assert.ok(history.entries.every(row=>links.every(v=>!row.url.includes(v))));
  assert.equal(await evaluate("sessionStorage.length+localStorage.length"),0);
- reportPass({widths:[360,390,1280],manifest:true,staff:true,fragmentChecks:true,cliOnly:true,native:false});
+ reportPass({widths:[360,390,1280],manifest:true,setupResume:true,approvalWarning:true,staff:true,fragmentChecks:true,cliOnly:true,native:false});
 });
