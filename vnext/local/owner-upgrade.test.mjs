@@ -220,3 +220,32 @@ test('016 to 017 rejects currency drift, preserves split shifts and derives dail
     assert.equal((await upgradeOwner(s,s.id)).upgraded,false);
   }finally{await db.end();}
 });
+
+test('017 to 018 applies once and preserves prior ledger, profile and page permissions',{timeout:180000},async t=>{
+  const {s}=await localFixture(t);
+  await stopWorker(s);
+  const db=new pg.Client(connection(s));await db.connect();
+  try{
+    await install014(db,s,randomUUID());
+    for(const m of manifest.slice(15,18)){
+      await db.query(await fs.readFile(new URL('../src/infrastructure/postgres/'+m.name,import.meta.url),'utf8'));
+      await db.query('INSERT INTO core.schema_migration(name,sha256) VALUES($1,$2)',[m.name,m.sha256]);
+    }
+    const profile=async()=>(await db.query('SELECT * FROM core.business_profile ORDER BY business_id')).rows;
+    const before=await profile(),prefix=await ledger(db);
+    assert.equal(prefix.length,18);
+    const result=await upgradeOwner(s,s.id);
+    assert.ok(result.backup.coherent&&result.backup.private);
+    assert.equal((await upgradeOwner(s,s.id)).upgraded,false);
+    assert.deepEqual(await profile(),before);
+    const rows=await ledger(db);
+    assert.deepEqual(rows.filter(r=>r.name!==manifest[18].name),prefix);
+    assert.equal(rows.find(r=>r.name===manifest[18].name).sha256,manifest[18].sha256);
+    for(const signature of ['auth.staff_page(bytea,integer)','auth.staff_page(bytea,integer,boolean)']){
+      const {rows:[grants]}=await db.query(`SELECT has_function_privilege('wp1_auth',$1,'EXECUTE') AS app,
+        has_function_privilege('wp1_proof',$1,'EXECUTE') AS proof,
+        has_function_privilege('wp1_tenant_a',$1,'EXECUTE') AS tenant`,[signature]);
+      assert.deepEqual(grants,{app:true,proof:false,tenant:false});
+    }
+  }finally{await db.end();}
+});

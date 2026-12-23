@@ -226,8 +226,9 @@ export async function listenOwner(s,{profile,app}){
               break;
             }
             case 'POST /app/assigned':
-              if(!exact(body,'page')||!Number.isSafeInteger(body.page)||body.page<0)return json(400);
-              result={appointments:await scalar('staff_page($1,$2)',[ticket,body.page])};
+              if(!(exact(body,'page')||(exact(body,'page','history')&&typeof body.history==='boolean'))||
+                 !Number.isSafeInteger(body.page)||body.page<0)return json(400);
+              result={appointments:await scalar('staff_page($1,$2,$3)',[ticket,body.page,body.history??false])};
               break;
             case 'GET /app/assigned':
               result={appointments:await scalar('assigned($1)',[ticket])};

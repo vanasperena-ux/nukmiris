@@ -54,3 +54,6 @@ footer{border-top:1px solid #cedcd4;padding-top:16px}
 #business .interval{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
 #business .interval input{width:auto}
 #business [role=alert]{color:#922e22}
+#assigned>div:first-child{display:flex;gap:.5rem;grid-column:1/-1}
+#assigned button[aria-pressed=true]{background:#12483f;color:white;text-decoration:underline}
+#assigned button[aria-pressed=false]{background:white;color:#12483f}

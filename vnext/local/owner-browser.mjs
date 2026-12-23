@@ -152,7 +152,11 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
  await until("document.querySelector('[data-action=revoke]')");
  await leave();
  await login(staffEmail,staffPassword);
- await until("document.getElementById('staff-schedule')?.hidden===false");
+ await until("document.getElementById('next-work')?.getAttribute('aria-pressed')==='true'");
+ await click('past-work');
+ await until("document.getElementById('past-work')?.getAttribute('aria-pressed')==='true'");
+ await click('next-work');
+ await until("document.getElementById('next-work')?.getAttribute('aria-pressed')==='true'");
  await size(360);
  assert.ok(await evaluate("!document.body.innerText.includes('Administrar')&&document.getElementById('workspace').hidden"));
  await leave();
@@ -189,5 +193,5 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
  const history=await call('Page.getNavigationHistory');
  assert.ok(history.entries.every(row=>links.every(v=>!row.url.includes(v))));
  assert.equal(await evaluate("sessionStorage.length+localStorage.length"),0);
- reportPass({widths:[360,390,1280],manifest:true,setupResume:true,approvalWarning:true,staff:true,fragmentChecks:true,cliOnly:true,native:false});
+ reportPass({widths:[360,390,1280],employeeViews:true,manifest:true,setupResume:true,approvalWarning:true,staff:true,fragmentChecks:true,cliOnly:true,native:false});
 });

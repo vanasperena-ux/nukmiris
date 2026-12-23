@@ -145,18 +145,27 @@ async function accessPanel(container){
     });
   },'google-unlink'));
 }
-async function assigned(page=0){
-  const {appointments}=await api('/app/assigned',{page});
+let assignedRequest=0;
+async function assigned(page=0,history=false){
+  const current=++assignedRequest;
+  const {appointments}=await api('/app/assigned',{page,history});
+  if(current!==assignedRequest)return;
+  const views=node('div');
+  for(const [label,past] of [['Próximas',false],['Historial',true]]){
+    const button=actionButton(label,()=>assigned(0,past),past?'past-work':'next-work');
+    button.setAttribute('aria-pressed',String(past===history));
+    views.append(button);
+  }
   const fmt=new Intl.DateTimeFormat('es-MX',{timeZone:owner.timeZone,dateStyle:'medium',timeStyle:'short'});
   $('staff-schedule').hidden=false;
-  $('assigned').replaceChildren(...appointments.map(a=>card(a.service??'Cita',[
+  $('assigned').replaceChildren(views,...appointments.map(a=>card(a.service??'Cita',[
     fmt.format(new Date(a.startAt))+' – '+fmt.format(new Date(a.endAt)),
     a.customer??'Sin nombre','WhatsApp de prueba · '+a.whatsapp,
     ({ACTIVE:'Confirmada',CANCELLED:'Cancelada',PLANNED:'En preparación'})[a.status]
   ])));
-  if(page)$('assigned').append(actionButton('Anterior',()=>assigned(page-1)));
-  if(appointments.length===25)$('assigned').append(actionButton('Siguiente',()=>assigned(page+1)));
-  if(!appointments.length)$('assigned').append(node('p','No tienes citas asignadas.'));
+  if(page)$('assigned').append(actionButton('Anterior',()=>assigned(page-1,history)));
+  if(appointments.length===25)$('assigned').append(actionButton('Siguiente',()=>assigned(page+1,history)));
+  if(!appointments.length)$('assigned').append(node('p',history?'No hay citas anteriores en esta página.':'No hay citas próximas en esta página.'));
 }
 async function teamAccess(){
   const {team}=await api('/app/team');
