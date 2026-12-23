@@ -74,6 +74,15 @@ Repeat with defaults OFF plus an explicit customer ON, and defaults ON with all 
 - AT-04/05/31 β. Scoped invitation race, expiry, deactivated employee denial, authorized reactivation and revoked linkage. Preserve effective zones, reject zone edits with future commitments and incompatible active currencies, preserve prices, capture hours envelope and existing customized hours without changing offers. Enforcement pending R1.2.
 - AT-10/28 R1.2. On a 30-minute grid 09:10 opening intentionally changes from 09:10 to 09:30. Assert aligned equivalence. Rerun capacity in R1.2 and R1.3, investigate new deadline holds.
 
+## Integrated β Windows 11 and Edge additions
+
+Pending for the final integrated candidate. Keep the existing operator, browser history, installed-mode and expiry checks. Use an isolated synthetic profile and record the exact SHA, Windows and Edge versions and observed outcomes. [Focused Linux evidence](evidence/r1-1-beta-2/CORRECTIONS.md) is separate.
+
+- [ ] AT-01/31. Save step one in Mi negocio, close the application, stop and restart the worker, then reopen as the same owner. Resume at “Revisa el horario”, finish, and return via Más → Configuración → Mi negocio. Confirm persisted values in the correct business.
+- [ ] AT-27/31. Change timezone on a business without future bookings. Restart. Compare a customer offer and the date and time of a newly generated synthetic reminder against the new local zone and the stored instant.
+- [ ] AT-03/31. Rename the business. Without a worker restart check a fresh customer greeting and reminder preview for the new name. Check that another business is unchanged.
+- [ ] AT-02/05. On an approved employee card with at least 30 past bookings and three future ones, open Mis citas. Confirm Próximas is selected, ongoing and future work appears first, and Historial shows newest first across two disjoint pages at a frozen clock. Check revocation before requesting another page.
+
 ## Required release evidence
 - Codex plans fixtures before coding; test negative cases via backend/API, not UI affordances alone. Tests above are requirements-level, not results.
 - Document implementation status by each NM ID and phase; distinguish simulated from live evidence. Record commands, raw logs, pass/fail/skip, exact SHA, environments, known limitations (no blanket skip or implicit waiver).

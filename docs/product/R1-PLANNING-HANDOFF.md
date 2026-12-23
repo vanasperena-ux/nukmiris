@@ -6,7 +6,7 @@ The owner formally accepted [3fc6d16](evidence/r1-1-alpha/WINDOWS.md) and approv
 
 [Requirements](R1-FUNCTIONAL-REQUIREMENTS.md) · [Register](NUKMIRIS_FEATURE_REGISTER.md) · [Roadmap](RELEASE_ROADMAP.md) · [Acceptance](R1-ACCEPTANCE-PLAN.md)
 
-**Current stop.** [PR 1 independent GO and findings](evidence/r1-1-beta-1/REVIEW.md). The owner authorized [draft PR 2](https://github.com/vanasperena-ux/nukmiris/pull/38) on that exact parent. [PR 2 evidence, coverage matrix and independent review request](evidence/r1-1-beta-2/README.md). Await focused Claude review before PR 3. No merges.
+**Current stop.** [PR 1 GO](evidence/r1-1-beta-1/REVIEW.md) stands. Claude gave [conditional GO on PR 2](https://github.com/vanasperena-ux/nukmiris/pull/38#issuecomment-8000090750), closing β1-01 to β1-03. [Corrections and focused verification request](evidence/r1-1-beta-2/CORRECTIONS.md). Await independent verification before PR 3. No merges.
 
 ## Decision record
 
@@ -178,6 +178,11 @@ Provide owner-only setup and **Configuración → Mi negocio** using the same pr
 For existing profiles, preflight effective zone, active currencies, existing staff intervals and future commitments. Report conflicts with affected records and actionable corrections. Never silently normalize incompatible data. Derive each weekday envelope from the earliest opening and latest closing, with no hours on an empty day. Preserve employee breaks, absences and split schedules as customized. Compare the same fixed-clock offers and all existing appointment terms before and after migration. A changed offer is a blocker. Use MXN for new businesses unless configured otherwise. Preserve the effective currency for existing services, reject incompatible active-service currencies and never convert prices. Prevent timezone edits with future non-cancelled appointments. Reject ambiguous or missing local instants. Capture business hours now and enforce the outer booking limit in R1.2. No premature claim of complete AT-31.
 
 Keep the familiar R0 views and Spanish labels. The β proposal includes only small presentation changes listed below. Keep current Inicio and Agenda separate until the R1.4 redesign. Never display unavailable counts or unfinished functions.
+
+### R1.2 handoff · NM-060 and AT-08/31
+
+- **β2-03 · New employee schedules.** Migration 017 defaults customized to true, including newly created cards. Keep migrated employee intervals, breaks and split shifts customized. When inheritance is activated, explicitly initialize new cards to inherit business hours through catalog creation or a subsequent migration. Verify new inherited, new custom and migrated custom schedules through edits and restart. Do not change 017 or reset existing cards.
+- **β2-04 · Initial opening envelope.** The proposed hours in “Revisa el horario” include inactive cards. The owner can edit them and they do not constrain R1.1 bookings. Before R1.2 enforcement, flag days widened solely by inactive cards for owner review. Test inactive-only days, wider inactive shifts, reactivation and confirmed hours. Never overwrite confirmed hours, qualify an inactive employee or move booked appointments automatically.
 
 ### Independent mobile transport review before any connection
 

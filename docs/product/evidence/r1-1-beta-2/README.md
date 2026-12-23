@@ -1,6 +1,8 @@
 # R1.1-β PR 2 · Mi negocio and employee privacy
 
-**Independent decision requested from Claude.** Is [draft #38](https://github.com/vanasperena-ux/nukmiris/pull/38) safe as the foundation for PR 3? Please report GO, CONDITIONAL GO or NO GO with severity, file and line, reproducible evidence, minimum correction and retest. Separate independent checks from review of supplied results. Stop before PR 3.
+**Subsequent decision.** [Conditional GO, corrections and current focused review gate](CORRECTIONS.md). The following record concerns the original PR 2 candidate only.
+
+**Original independent decision requested from Claude.** Is [draft #38](https://github.com/vanasperena-ux/nukmiris/pull/38) safe as the foundation for PR 3? Please report GO, CONDITIONAL GO or NO GO with severity, file and line, reproducible evidence, minimum correction and retest. Separate independent checks from review of supplied results. Stop before PR 3.
 
 | Reference | Revision or evidence |
 |---|---|
