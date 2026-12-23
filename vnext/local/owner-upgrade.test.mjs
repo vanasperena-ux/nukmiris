@@ -174,7 +174,78 @@ test('015 to 016 rolls back as a unit and preserves only proven owner bindings a
     assert.equal((await db.query('SELECT membership_id FROM auth.session')).rows[0].membership_id,owner.id);
     assert.equal((await db.query('SELECT business FROM auth.resolve($1)',[ticket])).rows[0].business,'synthetic-a');
     assert.equal((await upgradeOwner(s,s.id)).upgraded,false);
-    assert.deepEqual((await ledger(db)).filter(row=>row.name!==manifest[16].name),original);
+    assert.deepEqual((await ledger(db)).filter(row=>original.some(old=>old.name===row.name)),original);
     await assert.rejects(db.query('UPDATE auth.session SET account_id=$1',[orphan]),/foreign key/);
+  }finally{await db.end();}
+});
+
+test('016 to 017 rejects currency drift, preserves split shifts and derives daily envelopes',{timeout:180000},async t=>{
+  const {s}=await localFixture(t);
+  await stopWorker(s);
+  const db=new pg.Client(connection(s));await db.connect();
+  try{
+    await install014(db,s,randomUUID());
+    for(const m of manifest.slice(15,17)){
+      await db.query(await fs.readFile(new URL('../src/infrastructure/postgres/'+m.name,import.meta.url),'utf8'));
+      await db.query('INSERT INTO core.schema_migration(name,sha256) VALUES($1,$2)',[m.name,m.sha256]);
+    }
+    const prefix=await ledger(db);
+    const split={1:[{start:'08:30',end:'12:00'},{start:'14:30',end:'18:00'}]};
+    await db.query("UPDATE core.employee SET hours=$1 WHERE business_id='synthetic-a'",[split]);
+    await db.query("UPDATE core.service SET currency='USD' WHERE business_id='synthetic-a'");
+    await db.query("INSERT INTO core.service VALUES('synthetic-a','mixed','Test','',15,0,0,'MXN',true)");
+    await assert.rejects(upgradeOwner(s,s.id),/mixed active currencies/);
+    assert.deepEqual(await ledger(db),prefix);
+    assert.equal((await db.query("SELECT to_regclass('core.business_profile') v")).rows[0].v,null);
+    await db.query("UPDATE core.service SET active=false WHERE id='mixed'");
+    await db.query(`INSERT INTO core.staff_event(business_id,employee_id,applicant,action)
+      SELECT 'synthetic-a',$1,id,'approve' FROM auth.account`,[s.seed.ids['synthetic-a'].resource]);
+    await db.query(`WITH extra AS (INSERT INTO auth.account DEFAULT VALUES RETURNING id)
+      INSERT INTO core.staff_event(business_id,employee_id,applicant,action)
+      SELECT 'synthetic-a',$1,id,'approve' FROM extra`,[s.seed.ids['synthetic-a'].resource]);
+    await assert.rejects(upgradeOwner(s,s.id),/ambiguous employee identity/);
+    assert.deepEqual(await ledger(db),prefix);
+    // Discard only this fixture's fabricated conflict.
+    await db.query("DELETE FROM core.staff_event WHERE action='approve'");
+    const upgrade=await upgradeOwner(s,s.id);
+    assert.ok(upgrade.backup.coherent&&upgrade.backup.private);
+    const {rows}=await db.query("SELECT hours,customized FROM core.employee WHERE business_id='synthetic-a'");
+    assert.ok(rows.length);
+    for(const row of rows){assert.equal(row.customized,true);assert.deepEqual(row.hours,split);}
+    const profile=(await db.query("SELECT * FROM core.business_profile WHERE business_id='synthetic-a'")).rows[0];
+    assert.equal(profile.currency,'USD');
+    assert.deepEqual(profile.hours,{1:[{start:'08:30',end:'18:00'}]});
+    await assert.rejects(db.query("UPDATE core.service SET active=true WHERE id='mixed'"),/incompatible_currency/);
+    assert.deepEqual((await ledger(db)).filter(row=>prefix.some(old=>old.name===row.name)),prefix);
+    assert.equal((await upgradeOwner(s,s.id)).upgraded,false);
+  }finally{await db.end();}
+});
+
+test('017 to 018 applies once and preserves prior ledger, profile and page permissions',{timeout:180000},async t=>{
+  const {s}=await localFixture(t);
+  await stopWorker(s);
+  const db=new pg.Client(connection(s));await db.connect();
+  try{
+    await install014(db,s,randomUUID());
+    for(const m of manifest.slice(15,18)){
+      await db.query(await fs.readFile(new URL('../src/infrastructure/postgres/'+m.name,import.meta.url),'utf8'));
+      await db.query('INSERT INTO core.schema_migration(name,sha256) VALUES($1,$2)',[m.name,m.sha256]);
+    }
+    const profile=async()=>(await db.query('SELECT * FROM core.business_profile ORDER BY business_id')).rows;
+    const before=await profile(),prefix=await ledger(db);
+    assert.equal(prefix.length,18);
+    const result=await upgradeOwner(s,s.id);
+    assert.ok(result.backup.coherent&&result.backup.private);
+    assert.equal((await upgradeOwner(s,s.id)).upgraded,false);
+    assert.deepEqual(await profile(),before);
+    const rows=await ledger(db);
+    assert.deepEqual(rows.filter(r=>r.name!==manifest[18].name),prefix);
+    assert.equal(rows.find(r=>r.name===manifest[18].name).sha256,manifest[18].sha256);
+    for(const signature of ['auth.staff_page(bytea,integer)','auth.staff_page(bytea,integer,boolean)']){
+      const {rows:[grants]}=await db.query(`SELECT has_function_privilege('wp1_auth',$1,'EXECUTE') AS app,
+        has_function_privilege('wp1_proof',$1,'EXECUTE') AS proof,
+        has_function_privilege('wp1_tenant_a',$1,'EXECUTE') AS tenant`,[signature]);
+      assert.deepEqual(grants,{app:true,proof:false,tenant:false});
+    }
   }finally{await db.end();}
 });

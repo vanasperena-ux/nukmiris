@@ -66,5 +66,13 @@
   {
     "name": "migrations/016-staff-access.sql",
     "sha256": "4c29c0933400a2aae6ddadf1a96d54ca41cffcc015f968d85bb84307cac9efe6"
+  },
+  {
+    "name": "migrations/017-business.sql",
+    "sha256": "993e56ee39552650e5c9a0108f26279b54ed0f006c1012a04c86006acda018a0"
+  },
+  {
+    "name": "migrations/018-staff-history.sql",
+    "sha256": "405838ecef09c09ae73223a7bcf31486ad0b38fea7fba7d4a3684b66dc6962a0"
   }
 ]

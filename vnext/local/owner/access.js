@@ -145,22 +145,36 @@ async function accessPanel(container){
     });
   },'google-unlink'));
 }
-async function assigned(){
-  const {appointments}=await api('/app/assigned');
+let assignedRequest=0;
+async function assigned(page=0,history=false){
+  const current=++assignedRequest;
+  const {appointments}=await api('/app/assigned',{page,history});
+  if(current!==assignedRequest)return;
+  const views=node('div');
+  for(const [label,past] of [['Próximas',false],['Historial',true]]){
+    const button=actionButton(label,()=>assigned(0,past),past?'past-work':'next-work');
+    button.setAttribute('aria-pressed',String(past===history));
+    views.append(button);
+  }
   const fmt=new Intl.DateTimeFormat('es-MX',{timeZone:owner.timeZone,dateStyle:'medium',timeStyle:'short'});
   $('staff-schedule').hidden=false;
-  $('assigned').replaceChildren(...appointments.map(a=>card(a.service??'Cita',[
+  $('assigned').replaceChildren(views,...appointments.map(a=>card(a.service??'Cita',[
     fmt.format(new Date(a.startAt))+' – '+fmt.format(new Date(a.endAt)),
     a.customer??'Sin nombre','WhatsApp de prueba · '+a.whatsapp,
     ({ACTIVE:'Confirmada',CANCELLED:'Cancelada',PLANNED:'En preparación'})[a.status]
   ])));
-  if(!appointments.length)$('assigned').append(node('p','No tienes citas asignadas.'));
+  if(page)$('assigned').append(actionButton('Anterior',()=>assigned(page-1,history)));
+  if(appointments.length===25)$('assigned').append(actionButton('Siguiente',()=>assigned(page+1,history)));
+  if(!appointments.length)$('assigned').append(node('p',history?'No hay citas anteriores en esta página.':'No hay citas próximas en esta página.'));
 }
 async function teamAccess(){
   const {team}=await api('/app/team');
   const cards=team.map(e=>{
     const details=[e.active?'Disponible':'Inactivo'];
-    if(e.identity)details.push((e.issuer==='local'?'Correo · ':'Google de prueba · ')+e.identity);
+    const identity=e.identity?(e.issuer==='local'?'Correo no verificado (simulación) · ':'Google de prueba · ')+e.identity:'';
+    const when=e.requestedAt?'Solicitud · '+new Date(e.requestedAt).toLocaleString('es-MX',{timeZone:owner.timeZone})+' · '+owner.timeZone:'';
+    if(identity)details.push(identity);
+    if(when)details.push(when);
     if(e.role==='OWNER')details.push('Propietario');
     if(e.role==='EMPLOYEE')details.push('Acceso '+e.binding.slice(0,8));
     if(e.status==='PENDING')details.push('Acceso solicitado');
@@ -168,7 +182,7 @@ async function teamAccess(){
     const panel=card(e.name,details);
     function add(text,action,reference=null){
       const button=actionButton(text,async()=>{
-        if(action!=='invite'&&!confirm(text+' · '+e.name+(e.identity?' · '+e.identity:'')+'?'))return;
+        if(action!=='invite'&&!confirm((action==='approve'?'Confirma que es la misma persona de la ficha y de sus citas anteriores. ':'')+text+' · '+e.name+(identity?' · '+identity:'')+(when?' · '+when:'')+'?'))return;
         $('invitation').replaceChildren();
         const result=await api('/app/team',{employee:e.employee,action,reference});
         await teamAccess();

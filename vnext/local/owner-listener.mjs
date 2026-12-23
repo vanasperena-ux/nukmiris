@@ -1,3 +1,4 @@
+import {validBusiness} from './business.mjs';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {deliver,verifyGoogle} from './synthetic-identity.mjs';
@@ -16,9 +17,9 @@ export const inventory={
     'POST /app/recover','POST /app/reset-start','POST /app/reset','POST /app/google-start','POST /app/google-finish'],
   session:['GET /app/me','POST /app/logout','POST /app/join','GET /app/request-status'],
   bound:['POST /app/link-start','POST /app/link-finish','POST /app/unlink'],
-  employee:['GET /app/assigned'],
+  employee:['GET /app/assigned','POST /app/assigned'],
   owner:['GET /app/catalog','POST /app/save','GET /app/appointments','GET /app/consent','POST /app/consent',
-    'GET /app/team','POST /app/team']
+    'GET /app/team','POST /app/team','GET /app/business','POST /app/business']
 };
 const routes=new Set(Object.values(inventory).flat());
 const cookieValue=(req,name)=>{
@@ -165,7 +166,7 @@ export async function listenOwner(s,{profile,app}){
           cookies.push(cookie+'='+fresh+attrs+seconds);
           return {csrf:csrf(fresh)};
         };
-        let result;
+        let result,userBusiness;
         if(action==='login'||oneUse){
           const ok=oneUse?await scalar('finish_google($1,$2,$3,$4,$5,$6)',
             [body.id,digest(browser),oneUse,link?ticket:null,candidate??null,digest(fresh)]):
@@ -183,7 +184,7 @@ export async function listenOwner(s,{profile,app}){
           // Keep the resolved session row locked through the scoped operation.
           const user=(await db.query('SELECT * FROM auth.current_session($1)',[ticket])).rows[0];
           if(!user)return json(401);
-          const businessId=user.business;
+          const businessId=user.business;userBusiness=businessId;
           const p=profile.scopes.find(x=>x.businessId===businessId);
           if(user.role&&!p)return json(403);
           if(!session&&!user.role)return json(403);
@@ -216,6 +217,18 @@ export async function listenOwner(s,{profile,app}){
               await scalar('unlink_google($1,$2)',[ticket,candidate]);
               cookies.push(cookie+'='+attrs+0);
               result={signedOut:true};
+              break;
+            case 'GET /app/business':
+            case 'POST /app/business': {
+              if(req.method==='POST'&&!validBusiness(body))return json(400);
+              result=await scalar('business($1,$2)',[ticket,body]);
+              if(!result.details.name)result.details.name=p.title;
+              break;
+            }
+            case 'POST /app/assigned':
+              if(!(exact(body,'page')||(exact(body,'page','history')&&typeof body.history==='boolean'))||
+                 !Number.isSafeInteger(body.page)||body.page<0)return json(400);
+              result={appointments:await scalar('staff_page($1,$2,$3)',[ticket,body.page,body.history??false])};
               break;
             case 'GET /app/assigned':
               result={appointments:await scalar('assigned($1)',[ticket])};
@@ -260,6 +273,11 @@ export async function listenOwner(s,{profile,app}){
           }
         }
         await db.query('COMMIT');
+        if(route==='POST /app/business'){
+          const scope=profile.scopes.find(x=>x.businessId===userBusiness);
+          scope.config.timeZone=result.timeZone;
+          scope.title=result.details.name;
+        }
         committed=true;
         if(expensive)attempts.pop();
         if(cookies.length)res.setHeader('Set-Cookie',cookies);

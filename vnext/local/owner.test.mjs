@@ -25,10 +25,10 @@ test('both listener inventories are explicit, with separate authority',async()=>
   const paths=new Set([...code.matchAll(/'(\/[^']*)'/g)].map(m=>m[1]).filter(x=>x!=='/api/owner/'));
   assert.deepEqual(paths,new Set(fixturePaths));
   assert.deepEqual(inventory.session,['GET /app/me','POST /app/logout','POST /app/join','GET /app/request-status']);
-  assert.deepEqual(inventory.employee,['GET /app/assigned']);
+  assert.deepEqual(inventory.employee,['GET /app/assigned','POST /app/assigned']);
   assert.deepEqual(inventory.bound,['POST /app/link-start','POST /app/link-finish','POST /app/unlink']);
   assert.deepEqual(inventory.owner,['GET /app/catalog','POST /app/save',
-    'GET /app/appointments','GET /app/consent','POST /app/consent','GET /app/team','POST /app/team']);
+    'GET /app/appointments','GET /app/consent','POST /app/consent','GET /app/team','POST /app/team','GET /app/business','POST /app/business']);
   assert.deepEqual(inventory.public,['GET /','GET /fragment.js','GET /app.js','GET /access.js','GET /es.js','GET /style.css','GET /views.js',
     'GET /base.css','GET /manifest.webmanifest','GET /icon.svg','GET /192.png','GET /512.png','POST /app/login',
     'POST /app/register','POST /app/recover','POST /app/reset-start','POST /app/reset',
@@ -41,6 +41,7 @@ async function snapshot(db){
     'local_calendar','permission_head','permission_event','rm1_schedule','rm1_job','attempt','mutation_guard','seal']){
     result[table]=(await db.query('SELECT to_jsonb(t) v FROM core.'+table+' t ORDER BY to_jsonb(t)::text')).rows;
   }
+  for(const row of result.employee)delete row.v.customized;
   return result;
 }
 
@@ -59,6 +60,7 @@ test('accepted R0 to owner alpha, isolation, rotation, consent, restart and iner
     return fixture.until(v=>v.inputs.some(i=>i.id===input.inputId&&i.state==='DONE')&&
       v.replies.some(r=>r.sequence===v.inputs.find(i=>i.id===input.inputId)?.sequence));
   }
+  assert.equal((await control('ADVANCE',{at:new Date(Date.now()+60000).toISOString()})).status,200);
   const initial=await send('TEXT','cita');
   await send('ACTION',last(initial).choices[0].id);
   await fixture.until(v=>last(v)?.outcome==='CONFIRMED');

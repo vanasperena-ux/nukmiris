@@ -89,6 +89,7 @@ async function show(tab){
   try{
     if(tab==='home'){await refresh();await overview(current);}
     if(tab==='appointments')await appointments();
+    if(tab==='business')await businessForm(current);
     if(tab==='team')await teamAccess();
     if(tab==='identity')await accessPanel($('owner-access'));
     if(tab==='clients')await contacts(current);
@@ -112,7 +113,9 @@ async function enter(){
   }
   businesses=[{id:me.businessId,timeZone:me.timeZone}];
   $('workspace').hidden=false;
-  await show('home');
+  const profile=await api('/app/business');
+  owner.currency=profile.currency;
+  await show(profile.step===3?'home':'business');
 }
 $('login').onsubmit=async e=>{
   e.preventDefault();
@@ -147,3 +150,80 @@ enter().catch(()=>{
   $('entry').hidden=false;
   displayLink();
 });
+
+// The persisted step belongs to the business. Leaving a form never saves it.
+async function businessForm(current){
+  const p=await api('/app/business');
+  if(current!==version)return;
+  const section=$('business'),form=node('form'),fields={},blocks=[];
+  const heading=node('h1','Mi negocio');
+  section.replaceChildren(heading,form);
+  const input=(key,label,value='',type='text')=>{
+    const box=node('label',label),field=node('input');
+    field.id='biz-'+key;field.type=type;field.value=value;
+    box.append(field);form.append(box);fields[key]=field;
+    return field;
+  };
+  form.append(node('h2',p.step===3?'Datos del negocio':p.step===1?'1 de 2 · Datos del negocio':'2 de 2 · Revisa el horario'));
+  input('name','Nombre comercial',p.details.name).required=true;
+  const zone=input('zone','Zona horaria',p.timeZone);
+  zone.required=true;zone.readOnly=p.blocked;
+  const options=node('datalist');options.id='zones';zone.setAttribute('list','zones');
+  for(const name of ['UTC',...Intl.supportedValuesOf('timeZone')])options.append(node('option',name));
+  form.append(options);
+  if(p.blocked)form.append(node('p','Hay citas pendientes. No puedes cambiar la zona horaria hasta que terminen o se cancelen.'));
+  const currency=input('currency','Moneda (por ejemplo, MXN)',p.currency);
+  currency.required=true;currency.maxLength=3;
+  if(p.services.length)form.append(node('p','Moneda de los servicios activos: '+p.currency+'. Para cambiarla, desactiva primero los servicios incompatibles. No se convierten precios.'));
+  if(p.step!==1){
+    form.append(node('h2','Horario de atención'),node('p','Se aplicará a la disponibilidad en la próxima versión. Se conservan los horarios de cada empleado. Deja sin intervalos los días de cierre.'));
+    for(const [i,name] of days.entries()){
+      const box=node('div'),rows=node('div');
+      box.className='day';rows.className='intervals';
+      for(const w of p.hours[i+1]??[])interval(rows,w.start,w.end);
+      box.append(node('strong',name),rows,actionButton('Agregar intervalo',()=>interval(rows)));
+      form.append(box);blocks.push(rows);
+    }
+    form.append(node('h2','Información opcional'));
+    for(const [key,label,type] of [['category','Categoría'],['logo','Logo (URL HTTPS)','url'],['address','Dirección'],
+      ['map','Enlace de Google Maps','url'],['phone','Teléfono público','tel'],['email','Correo electrónico','email'],
+      ['website','Sitio web','url'],['whatsapp','WhatsApp de integración (separado del teléfono público)','tel']]){
+      input(key,label,p.details[key],type);
+    }
+    form.append(node('p','Usa de 7 a 15 dígitos en los teléfonos. Solo se guardan los datos. No se conecta ningún servicio.'));
+  }
+  const submit=node('button',['','Guardar y continuar','Finalizar configuración','Guardar'][p.step]);
+  submit.type='submit';submit.id='biz-save';
+  const message=node('p');message.setAttribute('role','alert');
+  form.append(message,submit);
+  if(p.step!==3)form.append(actionButton('Continuar después',()=>show('home')));
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    const details={...p.details};
+    for(const [key,f] of Object.entries(fields))if(!['zone','currency'].includes(key))details[key]=f.value.trim();
+    const hours=blocks.length?{}:p.hours;
+    for(const [i,rows] of blocks.entries()){
+      const list=[...rows.children].map(row=>{
+        const [a,b]=row.querySelectorAll('input');return {start:a.value,end:b.value};
+      });
+      if(list.some((w,j)=>w.start>=w.end||(j&&w.start<list[j-1].end))){
+        message.textContent=days[i]+': revisa el orden y evita que se superpongan los intervalos.';return;
+      }
+      if(list.length)hours[i+1]=list;
+    }
+    if(blocks.length&&!Object.keys(hours).length){message.textContent='Agrega al menos un intervalo.';return;}
+    submit.disabled=true;
+    try{
+      const saved=await api('/app/business',{version:p.version,step:Math.min(3,p.step+1),
+        details,hours,timeZone:zone.value.trim(),currency:currency.value.trim().toUpperCase()});
+      if(current!==version)return;
+      owner.currency=saved.currency;owner.timeZone=businesses[0].timeZone=saved.timeZone;
+      $('title').textContent=owner.title=saved.details.name;
+      await show(p.step===2?'home':'business');
+      notice('Datos guardados.');
+    }catch(e){
+      message.textContent=e.status===409?'Hay cambios recientes. Vuelve a abrir Mi negocio.':
+        'No se pudo guardar. Revisa la zona, la moneda, los teléfonos y los enlaces HTTPS.';
+    }finally{submit.disabled=false;}
+  };
+}
