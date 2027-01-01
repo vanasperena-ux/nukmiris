@@ -6,7 +6,7 @@ The owner formally accepted [3fc6d16](evidence/r1-1-alpha/WINDOWS.md) and approv
 
 [Requirements](R1-FUNCTIONAL-REQUIREMENTS.md) · [Register](NUKMIRIS_FEATURE_REGISTER.md) · [Roadmap](RELEASE_ROADMAP.md) · [Acceptance](R1-ACCEPTANCE-PLAN.md)
 
-**Current stop.** [PR 1 GO](evidence/r1-1-beta-1/REVIEW.md) stands. Claude gave [conditional GO on PR 2](https://github.com/vanasperena-ux/nukmiris/pull/38#issuecomment-8000090750), closing β1-01 to β1-03. [Corrections and focused verification request](evidence/r1-1-beta-2/CORRECTIONS.md). Await independent verification before PR 3. No merges.
+**Current stop.** [PR 1 GO](evidence/r1-1-beta-1/REVIEW.md) and [PR 2 focused GO](https://github.com/vanasperena-ux/nukmiris/pull/38#issuecomment-8287477405) authorize the reviewed dependency chain. [Draft PR 3](https://github.com/vanasperena-ux/nukmiris/pull/39) at [f87c9dd](https://github.com/vanasperena-ux/nukmiris/commit/f87c9dd20a7e1b82b0e9ed1e4ca999b1be2059c1) awaits independent review. [Portable results and matrix](evidence/r1-1-beta-3/README.md) · [Pending integrated Windows 11/Edge walkthrough](evidence/r1-1-beta-3/WINDOWS.md). No final acceptance, merges or device authorization.
 
 ## Decision record
 
@@ -188,9 +188,9 @@ Keep the familiar R0 views and Spanish labels. The β proposal includes only sma
 
 [Transport assessment and security review checklist](R1-1-MOBILE-TRANSPORT.md) covers the proposed one-port Android USB localhost route, restricted HTTPS fallback and iPhone Personal Hotspot option. None is authorized. Require a reviewed cookie and origin boundary, verification of fixture exclusion, a negative test from an isolated second client, and a teardown plan. No public tunnel. No device, certificate, listener, firewall or network changes under this handoff. Fail closed if iPhone hostname resolution, root constraints or Android cookie isolation cannot be demonstrated.
 
-### Proposed β PR 3 · bounded presentation and integration
+### β PR 3 · bounded presentation and integration
 
-The owner explicitly approved the β items below for PR 3, including the larger centered name, N logo, favicon, dynamic “N - Business Name” title, accessible icons, logout under Más → Mi cuenta, simpler menu labels, Agregar, short Guardar and clear feedback. Keep explicit saves. No external logo link until an official URL is approved. No early merge of the dashboard and calendar. Retain the current appointment and consent functions until their replacements are accepted.
+The owner explicitly approved the β items below for PR 3, including the larger centered name, N logo, favicon, dynamic “N – Business Name” title, accessible icons, logout under Más → Mi cuenta, simpler menu labels, Agregar, short Guardar and clear feedback. Keep explicit saves. No external logo link until an official URL is approved. No early merge of the dashboard and calendar. Retain the current appointment and consent functions until their replacements are accepted.
 
 | Feedback | Proposed allocation | Acceptance focus |
 |---|---|---|

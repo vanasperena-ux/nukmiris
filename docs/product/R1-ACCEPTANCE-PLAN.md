@@ -76,12 +76,16 @@ Repeat with defaults OFF plus an explicit customer ON, and defaults ON with all 
 
 ## Integrated β Windows 11 and Edge additions
 
+[PR 3 status and 31-scenario matrix](evidence/r1-1-beta-3/README.md) · [Reproducible PowerShell and manual walkthrough](evidence/r1-1-beta-3/WINDOWS.md).
+
 Pending for the final integrated candidate. Keep the existing operator, browser history, installed-mode and expiry checks. Use an isolated synthetic profile and record the exact SHA, Windows and Edge versions and observed outcomes. [Focused Linux evidence](evidence/r1-1-beta-2/CORRECTIONS.md) is separate.
 
 - [ ] AT-01/31. Save step one in Mi negocio, close the application, stop and restart the worker, then reopen as the same owner. Resume at “Revisa el horario”, finish, and return via Más → Configuración → Mi negocio. Confirm persisted values in the correct business.
 - [ ] AT-27/31. Change timezone on a business without future bookings. Restart. Compare a customer offer and the date and time of a newly generated synthetic reminder against the new local zone and the stored instant.
 - [ ] AT-03/31. Rename the business. Without a worker restart check a fresh customer greeting and reminder preview for the new name. Check that another business is unchanged.
 - [ ] AT-02/05. On an approved employee card with at least 30 past bookings and three future ones, open Mis citas. Confirm Próximas is selected, ongoing and future work appears first, and Historial shows newest first across two disjoint pages at a frozen clock. Check revocation before requesting another page.
+- [ ] AT-03/04/26. Verify case-varied operator commands, fragment confidentiality in global history and address suggestions, installed relaunch and membership rotation preserving absolute expiry. Confirm sign-out, Back and old-tab denial for each role.
+- [ ] UX-001/002/006/010–012/015/016/021. Check header and favicon, title changes, accessible focus and labels, Más → Mi cuenta → Cerrar sesión, + Agregar, Guardar and honest pending/success/failure feedback. No implicit save or logo navigation.
 
 ## Required release evidence
 - Codex plans fixtures before coding; test negative cases via backend/API, not UI affordances alone. Tests above are requirements-level, not results.

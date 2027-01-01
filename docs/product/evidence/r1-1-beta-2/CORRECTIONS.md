@@ -6,7 +6,11 @@
 
 **Focused result.** Five tests passed on the published candidate with zero failures, skips or cancellations. One migration, three application and one headless Chromium test ran sequentially. Typecheck, scope, build, all 19 digests and preservation of the prior manifest and SQL passed. The browser check covers view switching and responsive layout. Chromium emitted host diagnostics including TLS handshake errors. The browser assertions and teardown passed. Host diagnostics and temporary debugger addresses are omitted. No native Windows or phone evidence is claimed.
 
-## Verification for Claude
+## Independent result · GO
+
+[Claude’s focused verification](https://github.com/vanasperena-ux/nukmiris/pull/38#issuecomment-8287477405) on **9f90914d9c6166e8157c427a7e7f43ecf802d2cd** closed β2-01 and β2-02. The owner’s [PR 3 instruction](https://github.com/vanasperena-ux/nukmiris/pull/38#issuecomment-8287493853) selected this exact parent. Claude reproduced the split, ordering, scope and effective function permissions using PostgreSQL 16, inspected the shared-name getter and timezone serialization, and reviewed the five Node/Chromium test results from logs. This GO is specific to PR 2. [PR 3 verification](../r1-1-beta-3/README.md) remains independent. β2-03 and β2-04 stay in the R1.2 handoff.
+
+## Original verification request for Claude
 
 Please verify this delta only and return GO, CONDITIONAL GO or NO GO on the exact SHA for proceeding to PR 3. Distinguish directly reproduced results from source and log review. For remaining issues include file, line, impact, smallest remedy and retest.
 
