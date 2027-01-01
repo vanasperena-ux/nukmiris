@@ -1,6 +1,11 @@
 # R1.1-β · Windows 11 and Edge verification
 
-**Pending and blocked on review.** See the [separate browser-smoke timeout](CORRECTION.md). No native execution is recorded here. These steps are for a disposable integrated acceptance run after independent review. The [α PowerShell result](../r1-1-alpha/WINDOWS.md) covers α only. The [additional PR 2 scenarios](../../R1-ACCEPTANCE-PLAN.md#integrated-β-windows-11-and-edge-additions) remain required.
+**Pending and blocked on review.** See the [smoke correction and integrated evidence](SMOKE.md). No native execution is recorded here. These steps are for a disposable integrated acceptance run after independent review. The [α PowerShell result](../r1-1-alpha/WINDOWS.md) covers α only. The [additional PR 2 scenarios](../../R1-ACCEPTANCE-PLAN.md#integrated-β-windows-11-and-edge-additions) remain required.
+
+Before final acceptance, record explicit owner acknowledgement of each R0 test-only change separately.
+
+- [ ] Parity synchronization on 7cec6d8 at the former lines 125 and 160. Same status requirement and wait budget.
+- [ ] Smoke date selection on 2f98b21 at the former line 24. Same exact button count and subsequent checks.
 
 ## 1. Isolate and pin
 
@@ -8,7 +13,7 @@ Use a fresh NTFS clone in a mixed-case folder, Node 24, Docker Desktop in Linux 
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$sha = '7cec6d897852987f5ff0000f8453d3d244820309'
+$sha = '2f98b213a014aad5acfcdd51575a4f2cd19e9621'
 git fetch origin refs/pull/39/head
 if ($LASTEXITCODE -ne 0 -or (git rev-parse FETCH_HEAD) -ne $sha) { throw 'Check review SHA' }
 if (git status --porcelain) { throw 'Use a fresh clone' }
@@ -47,6 +52,8 @@ foreach ($script in 'typecheck','check:scope','build','test:runtime','test:capac
   npm.cmd run $script
   Assert-NukMirisExit
 }
+node --test --test-concurrency=1 --test-name-pattern="L1 fixed-clock smoke:" dist/test/l1-availability.test.js
+Assert-NukMirisExit
 node --test --test-concurrency=1 local/owner-upgrade.test.mjs local/owner.test.mjs local/staff.test.mjs
 Assert-NukMirisExit
 foreach ($suite in 'r0-parity-browser','services-browser','rc1-browser','reminders-browser','browser-smoke','final-browser','capacity-browser','owner-browser') {
@@ -59,7 +66,9 @@ foreach ($suite in 'r0-parity-browser','services-browser','rc1-browser','reminde
 }
 ```
 
-For browser-smoke.mjs line 24, record the local clock, first offered date, enabled choices and customer overlap constraints. Preserve any failure. Never change the clock or skip a check to obtain a pass.
+Require three named fixed-clock passes from the compiled test file (14:00 one-slot, 13:00 multi-slot, 14:30 exhausted). Each must check the next business day. Keep these separate from the native runtime counts. The direct command avoids the Linux Unix-socket harness on Windows.
+
+For browser-smoke.mjs record serverNow, business timezone, booked start, booked date, offered labels and selected label. Verify the first offered day different from the booked date is typed, exactly three choices are enabled and the two times belong to that day. Confirm the remaining help, customer and isolation checks finish. Preserve any failure. Never change the clock or skip a check to obtain a pass.
 
 Check the seven R0 browser suites and the additional owner suite independently. At the two corrected r0-parity-browser.mjs waits (139 and 175), verify “Conectado” within the existing 200 × 50 ms budget after delayed responses. A transient processing message is permitted. Stop on a timeout. Record elapsed time, status and sanitized bound input states and IDs. Preserve redacted child stderr for any startup failure. Treat a stuck turn as a possible worker defect. Keep all failures and do not widen the budget. Record availability deadline failures even if a diagnostic rerun passes. Do not increase time budgets, replay uncertain appointments, retry UNKNOWN sends or treat an unresolved provider effect as success.
 

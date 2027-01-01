@@ -1,5 +1,7 @@
 # PR 3 · Focused correction and retest
 
+**Historical evidence on 7cec6d8.** See the [subsequent test-only correction](SMOKE.md).
+
 **Integrated gate blocked by an independent smoke-test timeout.** All 12 parity invocations passed. See the investigation below.
 
 **[7cec6d897852987f5ff0000f8453d3d244820309](https://github.com/vanasperena-ux/nukmiris/commit/7cec6d897852987f5ff0000f8453d3d244820309) · Independent review pending.** [Claude’s source assessment](https://github.com/vanasperena-ux/nukmiris/pull/39#issuecomment-8288806408) gave the presentation GO and portable gate CONDITIONAL GO on f87c9dd. [Instructions](https://github.com/vanasperena-ux/nukmiris/pull/39#issuecomment-8288830851) · [Exact delta](https://github.com/vanasperena-ux/nukmiris/compare/f87c9dd20a7e1b82b0e9ed1e4ca999b1be2059c1...7cec6d897852987f5ff0000f8453d3d244820309).
@@ -69,7 +71,7 @@ A separate diagnostic fixture reproduced the timeout with the original selection
 
 The fixture clock was 13:41 in Mexico City. The test books the earliest start, then requests another appointment for that same customer. The [profile](https://github.com/vanasperena-ux/nukmiris/blob/7cec6d897852987f5ff0000f8453d3d244820309/vnext/local/interactive-profile.mjs#L18-L20) uses a 30-minute grid, 60-minute service and 15-minute buffer with 17:00 close. At 14:00 the first reservation blocks that customer through 15:15 across both employees. Only 15:30 still fits. The [offer logic](https://github.com/vanasperena-ux/nukmiris/blob/7cec6d897852987f5ff0000f8453d3d244820309/vnext/src/application/availability-oracle.ts#L23-L27) shows up to two times and a navigation action. Waiting longer cannot supply another slot.
 
-The read-only oracle comparison recreated two choices at the diagnostic clock, three one hour earlier and three on the next open date at both times. The first standalone comparison used an incorrect compiled import path and failed before execution. Both that error and corrected output are included. The model uses one all-resource busy interval representing the customer's protected range. It supplements the browser reproduction.
+The read-only oracle comparison recreated two choices at the diagnostic clock, three one hour earlier and three on the next open date at both times. [oracle.log](corrected.log#L761-L780) failed with ERR_MODULE_NOT_FOUND before running the comparison. [model.log](corrected.log#L781-L786) contains the successful standalone reproduction using dist/src. Both are diagnostic only. The model uses one all-resource busy interval representing the customer's protected range. It supplements the browser reproduction.
 
 **Proposed narrow follow-up for review.** Type the second offered date in this fresh fixture so a full day is available, keeping exactly three enabled choices and all subsequent checks. Add a deterministic single-slot assertion for the late-day case. Keep overlap, buffer and closing-time enforcement unchanged. A separate in-memory diagnostic changed only the typed selection to the second offered date. It passed through all later assertions in 45,684.763 ms. This is evidence for the proposal only. No such change was committed. The original failure stands.
 

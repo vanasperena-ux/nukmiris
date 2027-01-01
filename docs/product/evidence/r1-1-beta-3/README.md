@@ -1,6 +1,6 @@
 # R1.1-β PR 3 · Integrated review gate
 
-**Current review.** [Corrected candidate 7cec6d8, retest and review request](CORRECTION.md) · [Pending Windows and Edge checklist](WINDOWS.md). The matrix below retains the same 31 scenarios. AT-28 remains partial. The parity retest passed, but the separate browser-smoke timeout blocks native verification pending review.
+**Current review.** [Smoke correction, retest and review request on 2f98b21](SMOKE.md) · [Pending Windows and Edge checklist](WINDOWS.md). The matrix retains all 31 scenarios. AT-28 remains partial pending review and native verification. See the [earlier parity correction and smoke failure](CORRECTION.md) for the prior gate.
 
 ## Original submission on f87c9dd
 
@@ -81,7 +81,7 @@ The [31 approved scenarios](../../R1-ACCEPTANCE-PLAN.md) remain the acceptance c
 | 21–22 | Partial | Existing attendance and UNKNOWN safety only. R1 suppression and override matrix remains. |
 | 23–25 | Deferred | Customer directory and historical import remain separate. |
 | 26–27 | Partial | Current local tenant, role, backup, migration and protected-state coverage. Future surfaces and native upgrade checks remain. |
-| 28 | Partial | See the [parity retest](CORRECTION.md) for current results. Native Windows 11 and Edge still required. |
+| 28 | Partial | See the [smoke retest](SMOKE.md) for current results. Native Windows 11 and Edge still required. |
 | 29 | Pending | Both actual phones, installed sessions and later end-to-end operations remain. |
 | 30–31 | Partial | Existing consent and profile forms. Full provenance, shared scheduling enforcement and mobile verification remain. |
 
