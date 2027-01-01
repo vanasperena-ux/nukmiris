@@ -6,7 +6,7 @@ The owner formally accepted [3fc6d16](evidence/r1-1-alpha/WINDOWS.md) and approv
 
 [Requirements](R1-FUNCTIONAL-REQUIREMENTS.md) · [Register](NUKMIRIS_FEATURE_REGISTER.md) · [Roadmap](RELEASE_ROADMAP.md) · [Acceptance](R1-ACCEPTANCE-PLAN.md)
 
-**Current stop.** [PR 1 GO](evidence/r1-1-beta-1/REVIEW.md) and [PR 2 focused GO](https://github.com/vanasperena-ux/nukmiris/pull/38#issuecomment-8287477405) authorize the reviewed dependency chain. [Draft PR 3](https://github.com/vanasperena-ux/nukmiris/pull/39) at [f87c9dd](https://github.com/vanasperena-ux/nukmiris/commit/f87c9dd20a7e1b82b0e9ed1e4ca999b1be2059c1) awaits independent review. [Portable results and matrix](evidence/r1-1-beta-3/README.md) · [Pending integrated Windows 11/Edge walkthrough](evidence/r1-1-beta-3/WINDOWS.md). No final acceptance, merges or device authorization.
+**Current stop.** [PR 1 GO](evidence/r1-1-beta-1/REVIEW.md) and [PR 2 focused GO](https://github.com/vanasperena-ux/nukmiris/pull/38#issuecomment-8287477405) authorize the reviewed dependency chain. [Draft PR 3](https://github.com/vanasperena-ux/nukmiris/pull/39) at [7cec6d8](https://github.com/vanasperena-ux/nukmiris/commit/7cec6d897852987f5ff0000f8453d3d244820309) awaits [focused review](evidence/r1-1-beta-3/CORRECTION.md) after [Claude’s conditional GO](https://github.com/vanasperena-ux/nukmiris/pull/39#issuecomment-8288806408). Record owner acknowledgement of the R0 test-only change before final acceptance. [Portable results and matrix](evidence/r1-1-beta-3/README.md) · [Pending integrated Windows 11/Edge walkthrough](evidence/r1-1-beta-3/WINDOWS.md). No final acceptance, merges or device authorization.
 
 ## Decision record
 

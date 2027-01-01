@@ -1,6 +1,10 @@
 # R1.1-β PR 3 · Integrated review gate
 
-**Decision requested from Claude.** Review [draft #39](https://github.com/vanasperena-ux/nukmiris/pull/39) at [f87c9dd20a7e1b82b0e9ed1e4ca999b1be2059c1](https://github.com/vanasperena-ux/nukmiris/commit/f87c9dd20a7e1b82b0e9ed1e4ca999b1be2059c1). Return GO, CONDITIONAL GO or NO GO for this presentation increment and readiness for native verification. Distinguish independent reproduction from source and supplied log review. Give severity, file and line, smallest fix and retest for any findings.
+**Current review.** [Corrected candidate 7cec6d8, retest and review request](CORRECTION.md) · [Pending Windows and Edge checklist](WINDOWS.md). The matrix below retains the same 31 scenarios. AT-28 remains partial. The parity retest passed, but the separate browser-smoke timeout blocks native verification pending review.
+
+## Original submission on f87c9dd
+
+**Historical request.** Review [draft #39](https://github.com/vanasperena-ux/nukmiris/pull/39) at [f87c9dd20a7e1b82b0e9ed1e4ca999b1be2059c1](https://github.com/vanasperena-ux/nukmiris/commit/f87c9dd20a7e1b82b0e9ed1e4ca999b1be2059c1). Return GO, CONDITIONAL GO or NO GO for this presentation increment and readiness for native verification. Distinguish independent reproduction from source and supplied log review. Give severity, file and line, smallest fix and retest for any findings.
 
 | Reference | Evidence |
 |---|---|
@@ -77,7 +81,7 @@ The [31 approved scenarios](../../R1-ACCEPTANCE-PLAN.md) remain the acceptance c
 | 21–22 | Partial | Existing attendance and UNKNOWN safety only. R1 suppression and override matrix remains. |
 | 23–25 | Deferred | Customer directory and historical import remain separate. |
 | 26–27 | Partial | Current local tenant, role, backup, migration and protected-state coverage. Future surfaces and native upgrade checks remain. |
-| 28 | Partial | Intermittent R0 parity browser assertion remains open. Native Windows 11 and Edge still required. |
+| 28 | Partial | See the [parity retest](CORRECTION.md) for current results. Native Windows 11 and Edge still required. |
 | 29 | Pending | Both actual phones, installed sessions and later end-to-end operations remain. |
 | 30–31 | Partial | Existing consent and profile forms. Full provenance, shared scheduling enforcement and mobile verification remain. |
 
