@@ -93,13 +93,34 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
    assert.ok(await evaluate("document.querySelector('nav [aria-current=page]') && !document.getElementById('logout').offsetWidth"));
  };
  await shell(390);await capture('inicio');
+ // Shift+Tab from Agenda to the current Inicio button exercises keyboard modality.
+ await evaluate("document.querySelector('nav button:nth-of-type(2)').focus()");
+ for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
+ assert.ok(await evaluate("document.activeElement.matches('nav [aria-current=page]:focus-visible')"));
+ assert.match(await evaluate("getComputedStyle(document.activeElement).boxShadow"),/rgb\(255, 255, 255\).*3px inset/);
+ await capture('focus');
  await tab('more');await tab('business');
  await until("document.getElementById('biz-save')?.textContent==='Guardar'");
  assert.ok(await evaluate("document.getElementById('biz-phone').value==='5512345678' && document.getElementById('biz-whatsapp').value==='5598765432'"));
  await size(360);await capture('business');
  await evaluate("document.getElementById('biz-name').value='Salón Primavera'");
  assert.ok(await evaluate("!document.title.includes('Primavera')"));
- await click('biz-save');
+ // Keep the original intervals and validate the retry synchronously before the response.
+ assert.deepEqual(await evaluate(`(()=>{
+   const form=document.querySelector('#business form'),message=form.querySelector('[role=alert]');
+   const input=form.querySelector('.intervals input'),start=input.value;
+   input.value='23:59';
+   form.requestSubmit();
+   const invalid=message.matches('.error')&&message.textContent.includes('revisa el orden');
+   input.value=start;
+   const rows=[...form.querySelectorAll('.intervals')].map(box=>[box,[...box.children]]);
+   for(const [box] of rows)box.replaceChildren();
+   form.requestSubmit();
+   const empty=message.matches('.error')&&message.textContent==='Agrega al menos un intervalo.';
+   for(const [box,children] of rows)box.append(...children);
+   form.requestSubmit();
+   return [invalid,empty,message.className,message.textContent];
+ })()`),[true,true,'','Guardando…']);
  await until("document.title==='N – Salón Primavera' && document.getElementById('notice').innerText.includes('guardados')");
  await tab('more');await capture('more');
  await tab('home');await until("document.querySelector('#summary strong')");
@@ -223,5 +244,5 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
  const history=await call('Page.getNavigationHistory');
  assert.ok(history.entries.every(row=>links.every(v=>!row.url.includes(v))));
  assert.equal(await evaluate("sessionStorage.length+localStorage.length"),0);
- reportPass({widths:[360,390,1280],presentation:true,employeeViews:true,manifest:true,setupResume:true,approvalWarning:true,staff:true,fragmentChecks:true,cliOnly:true,native:false});
+ reportPass({widths:[360,390,1280],presentation:true,keyboardFocus:true,validationRetry:true,employeeViews:true,manifest:true,setupResume:true,approvalWarning:true,staff:true,fragmentChecks:true,cliOnly:true,native:false});
 });

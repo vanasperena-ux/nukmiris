@@ -14,7 +14,21 @@ test('R0 G1/G2 browser natural intents, clarification, active date navigation, n
  const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
  await call('Emulation.setDeviceMetricsOverride',{width:1320,height:930,deviceScaleFactor:1,mobile:false});
  const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error('browser evaluation failed');return r.result?.value;};
- const until=async expression=>{for(let i=0;i<200;i++){try{if(await evaluate(expression))return;}catch{}await wait(50);}throw Error('browser condition timed out: '+expression+' status='+await evaluate("document.getElementById('status')?.textContent"));};
+ const until=async expression=>{
+   for(let i=0;i<200;i++){try{if(await evaluate(expression))return;}catch{}await wait(50);}
+   const status=await evaluate("document.getElementById('status')?.textContent");
+   // Only after failure, collect scoped IDs and states without payloads or session tokens.
+   const diagnostic=await evaluate(`(async()=>{
+     const bound=session;
+     if(!bound)return 'unbound';
+     const state=await Promise.race([api('/api/state',undefined,bound),new Promise(r=>setTimeout(()=>r(null),1000))]);
+     if(!state)return 'snapshot unavailable';
+     if(session!==bound||state.businessId!==bound.businessId||state.subject!==bound.subject)return 'scope changed';
+     return {businessId:state.businessId,subject:state.subject,pendingEffects:state.pendingEffects,
+       inputs:state.inputs.map(({id,state})=>({id,state}))};
+   })()`).catch(()=>'snapshot unavailable');
+   throw Error('browser condition timed out: '+expression+' status='+status+' diagnostic='+JSON.stringify(diagnostic));
+ };
  const send=value=>evaluate("document.getElementById('message').value="+JSON.stringify(value)+";document.getElementById('composer').requestSubmit();true");
  await until("document.getElementById('status')?.textContent.includes('Conectado')");
  const latest="document.querySelector('#messages .message:last-child')";
@@ -122,7 +136,7 @@ test('R0 G1/G2 browser natural intents, clarification, active date navigation, n
  await probe('release','old-send-error',true);
  await delivered('old-send-error');
  await until("inFlight.size===0");
- assert.match(await evaluate("document.getElementById('status').textContent"),/Conectado/);
+ await until("document.getElementById('status').textContent.startsWith('Conectado')");
  assert.equal(await evaluate("document.getElementById('messages').textContent"),bView);
  assert.equal(await evaluate("document.getElementById('appointment-detail').hidden"),true);
  assert.equal(await evaluate("document.querySelectorAll('#calendar .appointment').length"),0);
@@ -157,7 +171,8 @@ test('R0 G1/G2 browser natural intents, clarification, active date navigation, n
  await delivered('old-detail-error');
  await delivered('known-snapshot');
  await evaluate('Promise.all([switchProbe.details[2],switchProbe.transitions[2]])');
- assert.match(await evaluate("document.getElementById('status').textContent"),/Conectado/);
+ // HTTP 202 and an enabled composer may precede the worker's DONE snapshot.
+ await until("document.getElementById('status').textContent.startsWith('Conectado')");
  assert.match(await evaluate("document.getElementById('messages').textContent"),/María Fernández/);
  await select('persona','known');
  await readyFor('synthetic-a','customer-synthetic-a');

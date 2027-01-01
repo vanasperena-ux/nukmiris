@@ -213,6 +213,8 @@ async function businessForm(current){
   if(p.step!==3)form.append(actionButton('Continuar después',()=>show('home')));
   form.onsubmit=async event=>{
     event.preventDefault();
+    message.className='';
+    message.textContent='';
     const details={...p.details};
     for(const [key,f] of Object.entries(fields))if(!['zone','currency'].includes(key))details[key]=f.value.trim();
     const hours=blocks.length?{}:p.hours;
@@ -221,11 +223,15 @@ async function businessForm(current){
         const [a,b]=row.querySelectorAll('input');return {start:a.value,end:b.value};
       });
       if(list.some((w,j)=>w.start>=w.end||(j&&w.start<list[j-1].end))){
+        message.className='error';
         message.textContent=days[i]+': revisa el orden y evita que se superpongan los intervalos.';return;
       }
       if(list.length)hours[i+1]=list;
     }
-    if(blocks.length&&!Object.keys(hours).length){message.textContent='Agrega al menos un intervalo.';return;}
+    if(blocks.length&&!Object.keys(hours).length){
+      message.className='error';
+      message.textContent='Agrega al menos un intervalo.';return;
+    }
     submit.disabled=true;message.textContent='Guardando…';
     try{
       const saved=await api('/app/business',{version:p.version,step:Math.min(3,p.step+1),
