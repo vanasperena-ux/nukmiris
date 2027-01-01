@@ -47,6 +47,24 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
  }
  await until("document.getElementById('entry')?.hidden===false");
  await size(390);
+ const signedOut=async()=>{
+   await until("document.getElementById('entry')?.hidden===false");
+   assert.equal(await evaluate("document.title"),'N – Iniciar sesión');
+   assert.ok(await evaluate("!document.body.textContent.includes('Salón Primavera')&&!document.body.textContent.includes('Ana Ejemplo')"));
+ };
+ await signedOut();
+ assert.ok(await evaluate("document.querySelector('link[rel=icon]').href.endsWith('/icon.svg') && !document.querySelector('header a')"));
+ const signOut=async()=>{
+   if(await evaluate("document.getElementById('workspace').hidden")){
+     await evaluate("document.querySelector('#personal-more summary').click();document.querySelector('#personal-account summary').click()");
+     await click('personal-logout');
+   }else{
+     await tab('more');await tab('identity');
+     assert.ok(await evaluate("document.querySelector('#identity #logout').offsetWidth>0"));
+     await click('logout');
+   }
+   await signedOut();
+ };
  await capture('login');
  assert.equal(await evaluate("document.querySelector('link[rel=manifest]').href"),url+'manifest.webmanifest');
  const manifest=await call('Page.getAppManifest');
@@ -66,22 +84,37 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
  await click('biz-save');
  await until("document.querySelector('#next .card')&&document.querySelector('#summary strong')");
  assert.ok(await evaluate("document.body.innerText.includes('Ana Ejemplo')&&!document.body.innerText.includes('Bernard')"));
- await size(390);await capture('inicio');
+ const shell=async width=>{
+   await size(width);
+   assert.ok(await evaluate("Math.abs(document.getElementById('title').getBoundingClientRect().x+document.getElementById('title').offsetWidth/2-document.documentElement.clientWidth/2)<2"));
+   assert.equal(await evaluate("document.title==='N – '+document.getElementById('title').textContent"),true);
+   assert.equal(await evaluate("document.querySelectorAll('nav button svg[aria-hidden=true]').length"),4);
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('nav button')].map(b=>b.textContent)"),['Inicio','Agenda','Clientes','Más']);
+   assert.ok(await evaluate("document.querySelector('nav [aria-current=page]') && !document.getElementById('logout').offsetWidth"));
+ };
+ await shell(390);await capture('inicio');
  await tab('more');await tab('business');
  await until("document.getElementById('biz-save')?.textContent==='Guardar'");
  assert.ok(await evaluate("document.getElementById('biz-phone').value==='5512345678' && document.getElementById('biz-whatsapp').value==='5598765432'"));
  await size(360);await capture('business');
+ await evaluate("document.getElementById('biz-name').value='Salón Primavera'");
+ assert.ok(await evaluate("!document.title.includes('Primavera')"));
+ await click('biz-save');
+ await until("document.title==='N – Salón Primavera' && document.getElementById('notice').innerText.includes('guardados')");
+ await tab('more');await capture('more');
  await tab('home');await until("document.querySelector('#summary strong')");
- await size(1280);await capture('desktop');
+ await shell(1280);await capture('desktop');
  await size(360);
  await tab('appointments');await until("document.querySelector('#appointment-list article button')");
  await evaluate("document.querySelector('#appointment-list article button').click()");
  await until("document.querySelector('#appointment-history').innerText.includes('Cita creada')");
  await size(390);await capture('agenda');
  await tab('more');await tab('services');await until("document.querySelector('#service-list article')");
+ assert.deepEqual(await evaluate("[...document.querySelectorAll('#new-service,#new-employee,#service-form button[type=submit],#employee-form button[type=submit]')].map(b=>b.textContent)"),['+ Agregar','Guardar','+ Agregar','Guardar']);
  await click('new-service');
  await evaluate("document.getElementById('service-name').value='Consulta';document.getElementById('service-form').requestSubmit()");
  await until("document.getElementById('service-list').innerText.includes('Consulta')");
+ await until("document.getElementById('notice').textContent.startsWith('Guardado')");
  await size(390);await capture('servicios');
  await tab('more');await tab('employees');await until("document.querySelector('#employee-list button')");
  await evaluate("document.querySelector('#employee-list button').click()");
@@ -94,8 +127,8 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
  await until("document.getElementById('contacts').innerText.includes('Autorizado')");
  await call('Page.reload');
  await until("document.querySelector('#summary strong')");
- await click('logout');
- await until("document.getElementById('entry')?.hidden===false");
+ await until("document.title==='N – Salón Primavera'");
+ await signOut();
  assert.equal(await evaluate("sessionStorage.length+localStorage.length"),0);
  // Only observe request targets and headers. Never write links, cookies or request bodies to test logs.
  const paths=[];
@@ -113,10 +146,7 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
    await type('email',email);await type('password',value);
    await evaluate("document.getElementById('login').requestSubmit()");
  };
- const leave=async()=>{
-   await click('logout');
-   await until("document.getElementById('entry')?.hidden===false");
- };
+ const leave=signOut;
  const operator=async(command,...args)=>{
    const result=await run(process.execPath,['local/cli.mjs',command,'--state-dir',s.directory,'--confirm',s.id,...args]);
    return JSON.parse(result.stdout);
@@ -193,5 +223,5 @@ test('owner PWA desktop and phone widths, real catalog, history, consent and sig
  const history=await call('Page.getNavigationHistory');
  assert.ok(history.entries.every(row=>links.every(v=>!row.url.includes(v))));
  assert.equal(await evaluate("sessionStorage.length+localStorage.length"),0);
- reportPass({widths:[360,390,1280],employeeViews:true,manifest:true,setupResume:true,approvalWarning:true,staff:true,fragmentChecks:true,cliOnly:true,native:false});
+ reportPass({widths:[360,390,1280],presentation:true,employeeViews:true,manifest:true,setupResume:true,approvalWarning:true,staff:true,fragmentChecks:true,cliOnly:true,native:false});
 });

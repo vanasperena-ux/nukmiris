@@ -1,8 +1,12 @@
 :root{background:#f7f7f1;color:#163d35;font-family:system-ui,sans-serif}
 body{min-height:100dvh;overflow-wrap:anywhere}
-header{background:#12483f;flex-direction:row;align-items:center;padding-block:18px}
+header{background:#12483f;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;padding-block:12px}
+#title{text-align:center;font-size:clamp(22px,4.8vw,32px);line-height:1.2;text-wrap:balance}
+header img{border:1px solid #ffffff4d;border-radius:13px}
 header strong{letter-spacing:-1px}
-#logout{color:white;background:transparent;border-color:#739e91}
+#logout,#personal-logout{color:#923625;margin-top:20px;border-color:#c88c81}
+#personal-more summary{padding:14px 4px;cursor:pointer;font-weight:600}
+#personal-account{padding:0 16px 16px;background:white;border-radius:12px}
 main{max-width:1020px}
 #login{max-width:410px;margin:7vh auto;padding:clamp(20px,5vw,40px);box-shadow:0 12px 50px #163d3510}
 #login button{width:100%}
@@ -11,7 +15,10 @@ button{min-height:44px;font-weight:600}
 input,textarea{font-size:16px}
 button:hover{box-shadow:0 0 0 2px #68a898}
 nav{margin-top:0;border:0}
-nav button{flex:1}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #985116;outline-offset:3px}
+#notice{position:sticky;top:8px;z-index:1;box-shadow:0 2px 8px #163d3514}
 #notice:empty{display:none}
 h1{letter-spacing:-1px}
 #summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#12483f;color:white;border-radius:18px;padding:24px 12px;margin-bottom:32px}
@@ -22,12 +29,13 @@ h1{letter-spacing:-1px}
 .card{border-radius:16px}
 .card h3{margin-bottom:4px}
 #contacts button{margin-top:10px}
-#more button{padding:25px;text-align:left}
+#more button{padding:20px;text-align:left;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+#more button::after{content:"";width:8px;height:8px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
 footer{border-top:1px solid #cedcd4;padding-top:16px}
 @media(max-width:600px){
  main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
  nav{position:fixed;bottom:0;left:0;width:100%;z-index:2;background:white;border-top:1px solid #cedcd4;margin:0;gap:3px;padding:9px 6px calc(9px + env(safe-area-inset-bottom))}
- nav button{padding:8px 1px;font-size:14px;border:0}
+ nav button{flex-direction:column;gap:3px;padding:8px 1px;font-size:14px;border:0}
  h1{font-size:24px;margin:0}
  .heading{gap:12px}
  #summary{margin-top:18px;font-size:13px}
@@ -53,7 +61,7 @@ footer{border-top:1px solid #cedcd4;padding-top:16px}
 #business input{box-sizing:border-box;min-width:0;width:100%}
 #business .interval{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
 #business .interval input{width:auto}
-#business [role=alert]{color:#922e22}
+#business .error{color:#922e22}
 #assigned>div:first-child{display:flex;gap:.5rem;grid-column:1/-1}
 #assigned button[aria-pressed=true]{background:#12483f;color:white;text-decoration:underline}
 #assigned button[aria-pressed=false]{background:white;color:#12483f}
