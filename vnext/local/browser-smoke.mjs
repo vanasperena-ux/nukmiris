@@ -1,5 +1,6 @@
 // Actual browser interaction through Chromium/Edge CDP. No external page/provider.
 import {test} from 'node:test';
+import {shortDate} from '../dist/src/domain/short-date.js';
 import assert from 'node:assert/strict';
 import {browserFixture} from './browser-test-fixture.mjs';
 import {promises as fs} from 'node:fs';
@@ -21,7 +22,25 @@ test('L2 real browser: known/new customer direct booking, calendar and isolated 
  await evaluate("document.querySelector('.appointment').click();true");await until("!document.getElementById('appointment-detail').hidden && document.getElementById('appointment-detail').textContent.includes('Ana Ejemplo')");assert.equal(await evaluate("document.getElementById('appointment-detail').textContent.includes('Cita general')"),true);
  await send('menu');await until("Array.from(document.querySelectorAll('.choices button:not(:disabled)')).some(b=>b.textContent==='Agendar una cita')");assert.equal(await evaluate("Array.from(document.querySelectorAll('.choices button:not(:disabled)')).map(b=>b.textContent).join('|')"),'Agendar una cita|Reagendar / cancelar|Hablar con alguien');
  await evaluate("document.querySelector('.choices button:not(:disabled)').click();true");await until("Array.from(document.querySelectorAll('.choices button:not(:disabled)')).some(b=>b.textContent==='Más opciones')");await evaluate("Array.from(document.querySelectorAll('.choices button:not(:disabled)')).find(b=>b.textContent==='Más opciones').click();true");await until("Array.from(document.querySelectorAll('.choices button:not(:disabled)')).some(b=>b.textContent==='Elegir fecha')");await evaluate("Array.from(document.querySelectorAll('.choices button:not(:disabled)')).find(b=>b.textContent==='Elegir fecha').click();true");await until("document.querySelectorAll('.whatsapp-list li button:not(:disabled)').length>=4");assert.equal(await evaluate("document.querySelectorAll('.choices button:not(:disabled)').length"),0);
- const ownDate=await evaluate("document.querySelector('.whatsapp-list li button:not(:disabled)').textContent");await send(ownDate);await until("document.querySelectorAll('.choices button:not(:disabled)').length===3");
+ // The booked day may have just one remaining start. Type a different offered day.
+ const {serverNow,timeZone,starts,dates}=await evaluate(`(async()=>{
+   const bound=session,state=await api('/api/state',undefined,bound);
+   if(session!==bound||state.businessId!==bound.businessId||state.subject!==bound.subject)throw Error('scope');
+   return {serverNow:state.serverNow,timeZone:businesses.find(b=>b.id===bound.businessId).timeZone,
+     starts:state.appointments.map(a=>a.start_at),
+     dates:[...document.querySelectorAll('.whatsapp-list li button:not(:disabled)')].map(b=>b.textContent)};
+ })()`);
+ assert.equal(starts.length,1);
+ assert.equal(timeZone,'America/Mexico_City');
+ const bookedDate=shortDate(starts[0],timeZone,false);
+ const otherDate=dates.find(label=>label!==bookedDate&&label!=='Más fechas'&&label!=='Fechas anteriores');
+ assert.ok(otherDate,'expected an offered date outside the booked day');
+ assert.notEqual(otherDate,bookedDate);
+ console.log(JSON.stringify({serverNow,timeZone,bookedStart:starts[0],bookedDate,dates,otherDate}));
+ await send(otherDate);
+ await until("document.querySelectorAll('.choices button:not(:disabled)').length===3");
+ const offered=await evaluate("Array.from(document.querySelectorAll('.choices button:not(:disabled)'),b=>b.textContent)");
+ assert.ok(offered.slice(0,2).every(label=>label.startsWith(otherDate+' ')),'both times belong to the typed date');
  await send('humano');await until("document.getElementById('messages').textContent.includes('Escribe tu mensaje.')");const botCount=await evaluate("document.querySelectorAll('.message:not(.customer)').length");await send('Necesito ayuda');await until("Array.from(document.querySelectorAll('.message.customer')).some(e=>e.textContent.includes('Necesito ayuda')) && document.getElementById('status').textContent.includes('Conectado')");assert.equal(await evaluate("document.querySelectorAll('.message:not(.customer)').length"),botCount);await send('menu ½');await until("Array.from(document.querySelectorAll('.message.customer')).some(e=>e.textContent.includes('menu ½')) && document.getElementById('status').textContent.includes('Conectado')");assert.equal(await evaluate("document.querySelectorAll('.message:not(.customer)').length"),botCount);await send('menu');await until("Array.from(document.querySelectorAll('.choices button:not(:disabled)')).some(b=>b.textContent==='Agendar una cita')");
  await evaluate("document.getElementById('persona').value='new';document.getElementById('persona').dispatchEvent(new Event('change'));true");await until("!document.querySelector('.message.customer') && !document.getElementById('message').disabled");await send('cita');await until("document.querySelectorAll('.choices button:not(:disabled)').length===3");await evaluate("document.querySelector('.choices button:not(:disabled)').click();true");await until("document.getElementById('messages').textContent.includes('nombre completo')");await send('gracias');await until("document.getElementById('messages').textContent.includes('ambos apellidos si los tienes')");assert.equal(await evaluate("document.querySelectorAll('.appointment').length"),1);assert.equal(await evaluate("!!document.querySelector('.confirmed')"),false);await send('Hola!');await until("Array.from(document.querySelectorAll('.choices button:not(:disabled)')).some(b=>b.textContent==='Agendar una cita')");await send('horarios');await until("Array.from(document.querySelectorAll('.choices button:not(:disabled)')).some(b=>b.textContent==='Más opciones')");await evaluate("document.querySelector('.choices button:not(:disabled)').click();true");await until("Array.from(document.querySelectorAll('.message:not(.customer)')).at(-1).textContent.includes('nombre completo')");await send('María Ejemplo');await until("document.querySelector('.confirmed') && document.querySelectorAll('.appointment').length===2");
  await evaluate("document.getElementById('messages').scrollTop=document.getElementById('messages').scrollHeight;true");await wait(200);

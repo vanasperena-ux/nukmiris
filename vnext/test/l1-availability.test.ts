@@ -58,3 +58,30 @@ test('L1 oracle dates page forward/back, TTL and foreign tenant actions fail wit
 test('L1 DST gap never shifts an offered nonexistent wall-clock time',async()=>{
  const c=l1Config('America/New_York');c.hours=Object.fromEntries([1,2,3,4,5,6,7].map(d=>[d,[{start:'01:00',end:'04:00'}]]));c.employees=[{...c.employees[0]!,hours:c.hours}];c.service={...c.service,durationMinutes:30,bufferMinutes:0};const slots=await searchAvailability(c,new FakeAvailabilityCalendar(),'2030-03-09T00:00:00Z',{date:'2030-03-10'});assert.ok(slots.length);assert.ok(slots.every(s=>DateTime.fromISO(s.startAt).setZone(c.timeZone).hour!==2));assert.ok(slots.every(s=>Date.parse(s.endAt)>Date.parse(s.startAt)));
 });
+
+for(const scenario of [
+ {clock:'19:41:48',start:'14:00',choices:['vie 1 ene 15:30','Elegir otra fecha']},
+ {clock:'18:41:48',start:'13:00',choices:['vie 1 ene 14:30','vie 1 ene 15:00','Más horarios']},
+ {clock:'20:01:00',start:'14:30',choices:['Elegir otra fecha']}
+])test(`L1 fixed-clock smoke: booked ${scenario.start} in Mexico City, same-customer date choices and next opening`,async()=>{
+ const clock='2027-01-01T'+scenario.clock+'Z';
+ const c=l1Config(),calendar=new FakeAvailabilityCalendar();
+ const hours=Object.fromEntries([1,2,3,4,5,6].map(d=>[d,[{start:'09:00',end:'17:00'}]]));
+ c.hours=hours;
+ c.employees=['employee-a','employee-b'].map(id=>({id,hours,serviceIds:[c.service.id],absences:[]}));
+ const [first]=await searchAvailability(c,calendar,clock,{date:'2027-01-01'});
+ assert.ok(first);
+ assert.equal(DateTime.fromISO(first.startAt).setZone(c.timeZone).toFormat('HH:mm'),scenario.start);
+ assert.equal(Date.parse(first.endAt)-Date.parse(first.startAt),60*60000);
+ assert.equal(first.bufferMinutes,15);
+ // Same-customer protection occupies both resources, with the buffer applied once.
+ calendar.events=[busy('same-customer',first.startAt,first.endAt,{bufferMinutes:first.bufferMinutes})];
+ const oracle=new AvailabilityOracle(c,calendar,()=>clock);
+ await oracle.open();
+ const dates=(await oracle.openDateSelection()).choices.map(choice=>choice.title);
+ assert.equal(dates.includes('vie 1 ene'),scenario.start!=='14:30');
+ assert.ok(dates.includes('sáb 2 ene'));
+ assert.deepEqual((await oracle.date('2027-01-01')).choices.map(choice=>choice.title),scenario.choices);
+ assert.deepEqual((await oracle.date('2027-01-02')).choices.map(choice=>choice.title),
+   ['sáb 2 ene 09:00','sáb 2 ene 09:30','Más horarios']);
+});
