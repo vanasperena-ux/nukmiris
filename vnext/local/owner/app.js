@@ -1,9 +1,14 @@
 // Shared views keep a stable in-memory request ID on transport failure.
 // No credentials or private form data in Web Storage.
 function saveRetry(){}
+function businessTitle(name){
+  $('title').textContent=name;
+  document.title='N – '+name;
+}
 let version=0;
 async function api(route,body,bound=owner){
   const path=route.replace('/api/owner/','/app/');
+  if(body&&['/app/save','/app/consent'].includes(path))notice('Guardando…');
   const r=await fetch(path,{
     method:body?'POST':'GET',credentials:'same-origin',
     headers:{...(body?{'Content-Type':'application/json'}:{}),...(bound?{'X-App-CSRF':bound.csrf}:{})},
@@ -79,7 +84,7 @@ async function show(tab){
   closeFlow();
   notice('');
   for(const section of document.querySelectorAll('#workspace > section'))section.hidden=section.id!==tab;
-  const selected=['services','employees'].includes(tab)?'more':tab;
+  const selected=['services','employees','team','identity','business'].includes(tab)?'more':tab;
   for(const b of document.querySelectorAll('nav button')){
     b.classList.toggle('active',b.dataset.tab===selected);
     if(b.dataset.tab===selected)b.setAttribute('aria-current','page');
@@ -101,8 +106,7 @@ async function enter(){
   const me=await api('/app/me',null,null);
   owner=me;
   $('entry').hidden=true;
-  $('logout').hidden=false;
-  $('title').textContent=me.title??'Mi cuenta';
+  businessTitle(me.title??'Mi cuenta');
   closeFlow();
   displayLink();
   if(me.role!=='OWNER'){
@@ -127,9 +131,19 @@ $('login').onsubmit=async e=>{
   }catch(error){$('problem').textContent=error.message;}
   finally{button.disabled=false;$('password').value='';}
 };
-$('logout').onclick=async()=>{
-  try{await api('/app/logout',{});location.replace('/');}
-  catch(e){notice(e.message,true);}
+for(const button of [$('logout'),$('personal-logout')])button.onclick=async()=>{
+  button.disabled=true;
+  try{
+    await api('/app/logout',{});
+    ++version;
+    owner=null;
+    document.title='N – Iniciar sesión';
+    document.body.replaceChildren();
+    location.replace('/');
+  }catch(e){
+    button.disabled=false;
+    $('access-result').textContent=e.message;
+  }
 };
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>show(b.dataset.tab);
 $('reload').onclick=()=>show('home');
@@ -199,6 +213,8 @@ async function businessForm(current){
   if(p.step!==3)form.append(actionButton('Continuar después',()=>show('home')));
   form.onsubmit=async event=>{
     event.preventDefault();
+    message.className='';
+    message.textContent='';
     const details={...p.details};
     for(const [key,f] of Object.entries(fields))if(!['zone','currency'].includes(key))details[key]=f.value.trim();
     const hours=blocks.length?{}:p.hours;
@@ -207,21 +223,27 @@ async function businessForm(current){
         const [a,b]=row.querySelectorAll('input');return {start:a.value,end:b.value};
       });
       if(list.some((w,j)=>w.start>=w.end||(j&&w.start<list[j-1].end))){
+        message.className='error';
         message.textContent=days[i]+': revisa el orden y evita que se superpongan los intervalos.';return;
       }
       if(list.length)hours[i+1]=list;
     }
-    if(blocks.length&&!Object.keys(hours).length){message.textContent='Agrega al menos un intervalo.';return;}
-    submit.disabled=true;
+    if(blocks.length&&!Object.keys(hours).length){
+      message.className='error';
+      message.textContent='Agrega al menos un intervalo.';return;
+    }
+    submit.disabled=true;message.textContent='Guardando…';
     try{
       const saved=await api('/app/business',{version:p.version,step:Math.min(3,p.step+1),
         details,hours,timeZone:zone.value.trim(),currency:currency.value.trim().toUpperCase()});
-      if(current!==version)return;
+      if(!owner)return;
       owner.currency=saved.currency;owner.timeZone=businesses[0].timeZone=saved.timeZone;
-      $('title').textContent=owner.title=saved.details.name;
+      owner.title=saved.details.name;businessTitle(owner.title);
+      if(current!==version)return;
       await show(p.step===2?'home':'business');
       notice('Datos guardados.');
     }catch(e){
+      message.className='error';
       message.textContent=e.status===409?'Hay cambios recientes. Vuelve a abrir Mi negocio.':
         'No se pudo guardar. Revisa la zona, la moneda, los teléfonos y los enlaces HTTPS.';
     }finally{submit.disabled=false;}
