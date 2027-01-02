@@ -7,7 +7,7 @@ import {isolated} from './fixture.mjs';
 const status = {stage:'preflight',clean:false,leafRuns:0};
 process.exitCode=1;
 try {
-  if (process.versions.node.split('.')[0]!=='24' || process.argv.length!==3 ||
+  if (process.version!=='v24.21.0' || process.argv.length!==3 ||
       process.argv[2]!=='--one-disposable' || process.env.NODE_OPTIONS ||
       existsSync(new URL('../.local-demo',import.meta.url))) throw Error('preflight');
   const {smoke}=await loadObserved();
