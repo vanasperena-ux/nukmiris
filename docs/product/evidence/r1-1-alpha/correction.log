@@ -1,0 +1,204 @@
+Sequential run record
+
+Tue Dec 22 00:55:32 UTC 2026
+3fc6d16c3649466db30e21f9750eea3e0f667dd7
+6fa6d16562f194bfbe67ab7399bb4e51a29934d3
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+29.9.2 vfs linux
+sha256:99445113a4a19e82dd3713c65bd9f6fb5bf972065ab043df8d1e1c93e957da9a
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.0G  3.5G  53% /workspace
+Filesystem     Inodes  IUsed  IFree IUse% Mounted on
+overlay        524288 115449 408839   23% /workspace
+No running containers. Default ports and four sample dynamic loopback ports available. One suite at a time. Tests select free ports at runtime.
+2026-12-22T00:55:32Z typecheck npm run typecheck
+PASS typecheck exit=0
+2026-12-22T00:55:37Z scope npm run check:scope
+PASS: no HTTP/provider/env/child-process client; fs/sqlite confined to two archive adapter files; only pg and pinned Luxon, no application start command
+PASS scope exit=0
+2026-12-22T00:55:37Z build npm run build
+PASS build exit=0
+2026-12-22T00:55:42Z integrity python3 /workspace/R1-prebeta/correction/../integrity.py
+PASS: 001-014 and roles.sql byte-identical, 16/16 digests match, previous manifest is an exact prefix, R0 application and domain unchanged
+PASS integrity exit=0
+2026-12-22T00:55:42Z owner node --test --test-concurrency=1 local/owner.test.mjs local/owner-upgrade.test.mjs
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS owner exit=0
+2026-12-22T00:56:43Z path node --test --test-concurrency=1 local/platform.test.mjs local/command-lock.test.mjs
+﹣ W9 native Windows rejects read-only fsync and publishes through a writable exclusive handle (0.126371ms) # SKIP
+﹣ W1 native Windows directory, child file and persisted state privacy (0.051878ms) # Native Windows ACL execution unavailable on this host
+ℹ tests 27
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+PASS path exit=0
+2026-12-22T00:56:43Z parity node --test --test-concurrency=1 local/r0-parity.test.mjs local/reminders.test.mjs local/rc1.test.mjs
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS parity exit=0
+2026-12-22T00:58:22Z owner-browser node local/owner-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS owner-browser exit=0
+2026-12-22T00:58:36Z rc1-browser node local/rc1-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS rc1-browser exit=0
+2026-12-22T00:58:49Z reminders-browser node local/reminders-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS reminders-browser exit=0
+Tue Dec 22 00:59:09 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.0G  3.5G  53% /workspace
+COMPLETE 3fc6d16c3649466db30e21f9750eea3e0f667dd7
+
+
+Test results by command. Browser process diagnostics and pull notices omitted. SHA-256 below covers each unfiltered log.
+
+typecheck.log  c54b63c53ecf769f791e62b3d589fc3042ec66d706b6fa5b33faf93446b21049
+npm run typecheck
+
+scope.log  a016f0b0b2ea85cfab9c4f0ae44eb538a8c9f0458be2746bebf520dd5d892f18
+npm run check:scope
+PASS: no HTTP/provider/env/child-process client; fs/sqlite confined to two archive adapter files; only pg and pinned Luxon, no application start command
+
+build.log  3f0d39dafb4005195dcd75353c250073a3a1e3f4cbcfca78ae7a8eb8955f9833
+npm run build
+
+integrity.log  ecc1432223a979ef18409218665aa09bc8f89bdf86ef9923f5dc29c307d89cde
+python3 /workspace/R1-prebeta/correction/../integrity.py
+PASS: 001-014 and roles.sql byte-identical, 16/16 digests match, previous manifest is an exact prefix, R0 application and domain unchanged
+
+owner.log  3b64c8fb4a4007ecf0b8e0ca56b1ca3bb0fa68b3249a46327b8f6c3df9b8f007
+node --test --test-concurrency=1 local/owner.test.mjs local/owner-upgrade.test.mjs
+✔ F-07 existing 014 upgrade rejects drift, rolls back 015 and keeps an inert recovery copy (16565.079773ms)
+✔ F-07 R0 adoption verifies files and backup, rejects partial application and recovers after commit (8360.785772ms)
+✔ both listener inventories are explicit, with separate authority (3.672725ms)
+▶ accepted R0 to owner alpha, isolation, rotation, consent, restart and inert restore
+  ✔ F-01 login role sees only salt and parameters and cannot issue using lookup output (721.605127ms)
+  ✔ owner listener denies cross-site, duplicate, malformed, oversized and wrong-host requests (15.071266ms)
+  ✔ revocation waits for an admitted owner write, then denies reads and mutations (99.300707ms)
+  ✔ password rotation queued before in-flight login rejects the stale derivation (1869.502373ms)
+  ✔ F-03 successful login prunes only that account’s expired sessions (344.380087ms)
+  ✔ F-02 abandoned transaction releases the session before the operator timeout (10042.910056ms)
+✔ accepted R0 to owner alpha, isolation, rotation, consent, restart and inert restore (35858.418126ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61032.147648
+
+path.log  703b3fb9477a5392e6e503b1c5b47809295f0c5d5506419638fd96f2b07f0580
+node --test --test-concurrency=1 local/platform.test.mjs local/command-lock.test.mjs
+✔ W3 a live command remains exclusive; contender cannot alter metadata or execute (17.8102ms)
+✔ W3 a crashed real CLI child leaves diagnostic metadata and a new command recovers without PID killing (70.620697ms)
+✔ W3 reboot/PID reuse residue cannot brick commands; concurrent recovery has at most one owner (25.806801ms)
+✔ W3 legacy/corrupt lock is preserved with a recovery command; explicit instance confirmation is required (5.492673ms)
+✔ W9 Windows-shaped flush rejects the former read-only handle; metadata flushes its writable creator (4.595241ms)
+✔ W9 write failure preserves prior metadata, cleans only its temporary file and propagates failure (1.772521ms)
+✔ W9 sync failure preserves prior metadata, cleans only its temporary file and propagates failure (1.708785ms)
+✔ W9 close failure preserves prior metadata, cleans only its temporary file and propagates failure (2.353991ms)
+✔ W9 rename failure preserves prior metadata, cleans only its temporary file and propagates failure (2.298516ms)
+✔ W9 exclusive-create collision never removes a pre-existing temporary file (1.485977ms)
+﹣ W9 native Windows rejects read-only fsync and publishes through a writable exclusive handle (0.126371ms) # SKIP
+✔ DEF-α-01 Windows model requires case-only paths and matching physical identity (2.051914ms)
+✔ DEF-α-01 reject a copied profile, changed identity and directory links (14.764233ms)
+✔ W1 numeric SID uses wildcard prefix; icacls and SID-normalized ACL are read back; every native process hidden (1.298394ms)
+✔ W1 refuses a successful grant with invalid ACL: extra ACE (0.292152ms)
+✔ W1 refuses a successful grant with invalid ACL: wrong SID (0.267344ms)
+✔ W1 refuses a successful grant with invalid ACL: inherited root (0.279272ms)
+✔ W1 refuses a successful grant with invalid ACL: unprotected root (0.243388ms)
+✔ W1 failed protection/pull removes only the empty root it created and permits a fresh retry (11.373613ms)
+✔ W2 explicit digest pull has a ten-minute budget and rejects a different reported image (0.42272ms)
+✔ W2 actionable sanitized Docker error: port (0.894213ms)
+✔ W2 actionable sanitized Docker error: desktop (0.274716ms)
+✔ W2 actionable sanitized Docker error: timeout (0.190008ms)
+✔ W2 actionable sanitized Docker error: missing binary (0.163027ms)
+✔ W5 Docker endpoint selection and child creation force hidden windows (0.33679ms)
+﹣ W1 native Windows directory, child file and persisted state privacy (0.051878ms) # Native Windows ACL execution unavailable on this host
+✔ W1 Azure AD numeric SID is supported without account-name resolution (0.346864ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 313.428535
+
+parity.log  dc8ffcc40c5f61d937c7784f2ad9a13b3a6cc2c31c2f9b38e26d09b9c3d9ab26
+node --test --test-concurrency=1 local/r0-parity.test.mjs local/reminders.test.mjs local/rc1.test.mjs
+✔ G1/G2 TCP/UTC natural booking, durable clarification crash/restart, exact MOVE date navigation and cancellation (12237.531586ms)
+✔ G1 TCP new customer gives name after slot; known identity reused after process restart (9350.825029ms)
+✔ G1/G2 TCP UNKNOWN protects original identity across natural requests, navigation and actual process death (8428.145409ms)
+✔ RC1 portable TCP: known/new customers, direct move/cancel, exact history, tenant/auth, process crash and inert coherent restore (20073.228872ms)
+✔ RC1 TCP uncertain move before fake effect remains protected across process crash; no retry, false success or original-slot release (9194.724801ms)
+✔ RC1 customer overlap TCP regression: new customer books, second offer filters own ranges, other customer keeps capacity, restart stays isolated (12023.555807ms)
+✔ NM069 TCP/UTC complete four-stage reminder, attendance, owner authorization, crash/restart, coherent backup and inert restore (18876.851236ms)
+✔ NM069 TCP fake send failure remains UNKNOWN through actual process crash/restart without blind resubmit (8681.102642ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99237.68127
+
+owner-browser.log  20aa26dd4a9c420853d5378bd8775b155565d0967a421274c279fa8d864c5dbf
+node local/owner-browser.mjs
+✔ owner PWA desktop and phone widths, real catalog, history, consent and sign-out (13311.712832ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13315.86253
+
+rc1-browser.log  c0d981e292406c73d7e56723974488d4a9a518b8df6b7279d6c47a17d1425cd6
+node local/rc1-browser.mjs
+✔ RC1 browser direct move/cancel -> owner calendar, grey toggle, detailed history and tenant isolation (13255.69402ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13260.161358
+
+reminders-browser.log  fe9913a6b83f885c28e5739d2c545187ed6a8de7b8f7af423702604e8185dedd
+node local/reminders-browser.mjs
+✔ NM068/NM069 browser: exact copy, synthetic consent, four reminders, receipt, attendance and tenant isolation (19539.595126ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19543.390669

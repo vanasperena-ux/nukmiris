@@ -1,0 +1,95 @@
+PR #38 focused correction | Linux | 5 passed, 0 failed, cancelled or skipped
+Run stdout with trailing spaces trimmed. Suite summaries and selected test output follow.
+The test-name-pattern containing spaces was a single argument. See CORRECTIONS.md.
+Wed Dec 23 17:25:17 UTC 2026
+9f90914d9c6166e8157c427a7e7f43ecf802d2cd
+6fa6d16562f194bfbe67ab7399bb4e51a29934d3
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+29.9.2 vfs linux
+sha256:99445113a4a19e82dd3713c65bd9f6fb5bf972065ab043df8d1e1c93e957da9a
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.0G  3.5G  54% /workspace
+Filesystem     Inodes  IUsed  IFree IUse% Mounted on
+overlay        524288 118344 405944   23% /workspace
+No running containers. Default ports and four sample dynamic loopback ports available. One suite at a time. Tests select free ports at runtime.
+2026-12-23T17:25:18Z typecheck npm run typecheck
+PASS typecheck exit=0
+2026-12-23T17:25:35Z scope npm run check:scope
+PASS: no HTTP/provider/env/child-process client; fs/sqlite confined to two archive adapter files; only pg and pinned Luxon, no application start command
+PASS scope exit=0
+2026-12-23T17:25:35Z build npm run build
+PASS build exit=0
+2026-12-23T17:25:50Z integrity python3 /workspace/b2fix/evidence/../integrity.py
+PASS: 001-017 and roles.sql byte-identical, 19/19 digests match, previous manifest is an exact prefix, R0 application and domain unchanged
+PASS integrity exit=0
+2026-12-23T17:25:51Z migrations node --test --test-concurrency=1 --test-name-pattern=017 to 018 local/owner-upgrade.test.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS migrations exit=0
+2026-12-23T17:26:20Z access node --test --test-concurrency=1 --test-name-pattern=β2 local/staff.test.mjs
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS access exit=0
+2026-12-23T17:28:01Z browser node local/owner-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS browser exit=0
+Wed Dec 23 17:28:53 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.0G  3.5G  54% /workspace
+COMPLETE 9f90914d9c6166e8157c427a7e7f43ecf802d2cd
+
+--- migrations ---
+✔ 017 to 018 applies once and preserves prior ledger, profile and page permissions (28340.698655ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28666.541609
+--- access ---
+✔ β2-01 Mis citas splits ongoing and future work from paginated history and rechecks access (35199.471365ms)
+✔ β2-02 rename reaches a new greeting, confirmation and synthetic reminder without restart (27730.009117ms)
+✔ β2 timezone validation and queued zone edit versus customer booking (38148.89118ms)
+ℹ DB only posix/Mexico/General, ICU only SystemV/EST5
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101436.156709
+--- browser ---
+{"widths":[360,390,1280],"employeeViews":true,"manifest":true,"setupResume":true,"approvalWarning":true,"staff":true,"fragmentChecks":true,"cliOnly":true,"native":false}
+✔ owner PWA desktop and phone widths, real catalog, history, consent and sign-out (51599.129212ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51616.686239
+
+Raw private log digests (SHA-256 before filtering, specific to this execution)
+55764fc1d666778c14182eb0cedc5715b533cd1d8ebefca7c1b8a5882aba11a7  access.log
+9237b10050823e4043c9a1e28c4d9a00c164d53bcd68d97fef5cd9042b0d90a7  browser.log
+3f0d39dafb4005195dcd75353c250073a3a1e3f4cbcfca78ae7a8eb8955f9833  build.log
+3daefab8fc1374705c9a84ed61bf22d97aa86a192f3b47c83164a7770ce01884  integrity.log
+dc7e8c8205ca3eabe9bc0c546ce7c47e0e58317e56c90022396d8c15e8d06d53  migrations.log
+7d8d5ed4c146f6e9fe9d7fabfa4230cb634795aaef3e4ad3f09dc9cc3549c3b1  run.log
+a016f0b0b2ea85cfab9c4f0ae44eb538a8c9f0458be2746bebf520dd5d892f18  scope.log
+c54b63c53ecf769f791e62b3d589fc3042ec66d706b6fa5b33faf93446b21049  typecheck.log

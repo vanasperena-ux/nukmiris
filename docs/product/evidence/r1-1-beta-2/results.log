@@ -1,0 +1,230 @@
+Reviewed PR 1 | services, N1, parity, RC1, reminders | 10 pass
+612153be81192ddb8a9c7a4063dd0f7e5ff15bc3
+{"r0ParityTcp":"PASS","naturalIntent":"BOOK_CONTEXT_MOVE_CANCEL","clarification":"DURABLE_OPAQUE_RESTART","typedDateNavigation":"BOOK_AND_MOVE","identity":"ORIGINAL_EVENT_EMPLOYEE","tenantIsolation":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timeZone":"UTC","nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ G1/G2 TCP/UTC natural booking, durable clarification crash/restart, exact MOVE date navigation and cancellation (10541.485299ms)
+{"r0NewCustomer":"PASS","nameTiming":"AFTER_SLOT","restart":"IDENTITY_REUSED_NO_RENAME","nativeWindows":"NOT_EXECUTED"}
+✔ G1 TCP new customer gives name after slot; known identity reused after process restart (11102.00901ms)
+{"r0Unknown":"HELD_NO_RETRY","processCrashRestart":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT_EXECUTED"}
+✔ G1/G2 TCP UNKNOWN protects original identity across natural requests, navigation and actual process death (11567.501509ms)
+{"rc1Tcp":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timezone":"UTC","nativeWindows":"NOT_EXECUTED","sameAppointmentEmployeeEvent":true,"provenHistory":4,"crashRestart":"PASS","coherentRestore":"INERT","realProviders":false}
+✔ RC1 portable TCP: known/new customers, direct move/cancel, exact history, tenant/auth, process crash and inert coherent restore (23633.260252ms)
+{"rc1Unknown":"HELD","restart":"NO_RETRY","nativeWindows":"NOT_EXECUTED"}
+✔ RC1 TCP uncertain move before fake effect remains protected across process crash; no retry, false success or original-slot release (9937.176603ms)
+{"rc1CustomerOverlap":"PASS","newThenKnown":true,"sameCustomer":"NO_EXACT_PARTIAL_OR_BUFFER_OVERLAP","differentCustomers":"SAME_TIME_DISTINCT_EMPLOYEES","requestReplay":"ONE_IDENTITY","restart":"PASS","tenantIsolation":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT_EXECUTED","ownerProfileAccessed":false}
+✔ RC1 customer overlap TCP regression: new customer books, second offer filters own ranges, other customer keeps capacity, restart stays isolated (12964.623837ms)
+{"rm1Tcp":"PASS","stages":[168,24,22,2],"delivery":"EXPLICIT_CORRELATED_SIMULATED_RECEIPT","attendance":"EXACT_ONCE","restart":"PERSISTENT_NO_DUPLICATE","backup":"COHERENT_INERT_RESTORE","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timeZone":"UTC","nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ NM069 TCP/UTC complete four-stage reminder, attendance, owner authorization, crash/restart, coherent backup and inert restore (21216.297641ms)
+{"rm1Unknown":"HELD_NO_RETRY","processRestart":"PASS","nativeWindows":"NOT_EXECUTED"}
+✔ NM069 TCP fake send failure remains UNKNOWN through actual process crash/restart without blind resubmit (10099.03404ms)
+{"N1Upgrade":"PASS","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","platform":"linux","nativeWindows":"NOT_EXECUTED","applied":["011-solo-qualification-creation-only.sql"],"allCoreTablesPreserved":52,"functionIdentityOwnerAclPreserved":true,"ddlRollback":"PASS","repeatUpgrade":"NO_OP","reapplyMigration":"NO_DATA_CHANGE","activeBooking":"PRESERVED","unknownBooking":"PROTECTED","automaticActivation":false}
+✔ N1 original010 profile upgrades through CLI once; rollback, all rows, ACLs, ACTIVE and UNKNOWN identities preserved (13312.077927ms)
+{"servicesOwner":"PASS","nativeWindows":"NOT_EXECUTED","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timezone":"UTC","bookings":1,"historySnapshot":"PRESERVED","restart":"PASS","coherentRestore":"INERT"}
+✔ SE1 TCP owner authorization, service/employee forms API, booking, crash/restart and coherent inert restore (20901.051884ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146254.356146
+
+PR 2 | 31 passed including parent tests | 0 failed, skipped or cancelled
+Runner clock and stdout, trailing whitespace removed
+Tue Dec 22 19:01:39 UTC 2026
+e73360bde15d0f11b7f971b9b2e5f195ac1331cd
+6fa6d16562f194bfbe67ab7399bb4e51a29934d3
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+29.9.2 vfs linux
+sha256:99445113a4a19e82dd3713c65bd9f6fb5bf972065ab043df8d1e1c93e957da9a
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.0G  3.5G  54% /workspace
+Filesystem     Inodes  IUsed  IFree IUse% Mounted on
+overlay        524288 117414 406874   23% /workspace
+No running containers. Default ports and four sample dynamic loopback ports available. One suite at a time. Tests select free ports at runtime.
+2026-12-22T19:01:39Z typecheck npm run typecheck
+PASS typecheck exit=0
+2026-12-22T19:01:45Z scope npm run check:scope
+PASS: no HTTP/provider/env/child-process client; fs/sqlite confined to two archive adapter files; only pg and pinned Luxon, no application start command
+PASS scope exit=0
+2026-12-22T19:01:45Z build npm run build
+PASS build exit=0
+2026-12-22T19:01:51Z integrity python3 /workspace/b2/evidence/../integrity.py
+PASS: 001-016 and roles.sql byte-identical, 18/18 digests match, previous manifest is an exact prefix, R0 application and domain unchanged
+PASS integrity exit=0
+2026-12-22T19:01:51Z migrations node --test --test-concurrency=1 local/owner-upgrade.test.mjs
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS migrations exit=0
+2026-12-22T19:02:46Z access node --test --test-concurrency=1 local/staff.test.mjs
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS access exit=0
+2026-12-22T19:03:49Z owner node --test --test-concurrency=1 local/owner.test.mjs
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS owner exit=0
+2026-12-22T19:04:32Z browser node local/owner-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS browser exit=0
+2026-12-22T19:04:56Z custody bash /workspace/b2/evidence/../cross-version.sh e73360bde15d0f11b7f971b9b2e5f195ac1331cd
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS custody exit=0
+Tue Dec 22 19:05:30 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.0G  3.5G  54% /workspace
+COMPLETE e73360bde15d0f11b7f971b9b2e5f195ac1331cd
+
+--- migrations ---
+✔ F-07 existing 014 upgrade rejects drift, rolls back 015 and keeps an inert recovery copy (21746.941415ms)
+✔ F-07 R0 adoption verifies files and backup, rejects partial application and recovers after commit (11747.755377ms)
+✔ 015 to 016 rolls back as a unit and preserves only proven owner bindings and session ages (9626.962191ms)
+✔ 016 to 017 rejects currency drift, preserves split shifts and derives daily envelopes (11090.060547ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54362.168626
+
+--- access ---
+▶ B-1 scoped invite, pending and employee isolation, rotation, revocation and suspension
+  ✔ no tenant route or SQL authority before approval (79.185362ms)
+  ✔ B-3 no operator routes for anonymous, unbound, owner or fixture callers (116.022843ms)
+  ✔ no-store and no-referrer on shell, assets, errors and invalid link targets (12.379633ms)
+  ✔ expiry, cancellation, denial, reassignment guard and single redemption (80.844906ms)
+  ✔ B-3 employee cannot access synthetic operator endpoints (83.638591ms)
+  ✔ two memberships, one winning selection, no tenant crossover, N-3 expiry (864.281948ms)
+  ✔ same account is owner in A, employee in B and never inherits owner powers in B (671.004665ms)
+  ✔ revoking A leaves B intact, deactivation requires new approval (1878.661435ms)
+✔ B-1 scoped invite, pending and employee isolation, rotation, revocation and suspension (16724.553188ms)
+▶ B-2 recovery, N-1 synthetic identity and linking boundaries
+  ✔ login role cannot write authorization proofs, choose reset tokens or use subject alone (10.687198ms)
+  ✔ link requires both proofs, signed state, browser cookie and one-time consumption (4534.591674ms)
+  ✔ reject altered signed assertions, wrong audience, nonce, expiry and cross-purpose (284.507604ms)
+  ✔ uniform response, expired links, browser challenge, invalidation and recovery (3024.982388ms)
+✔ B-2 recovery, N-1 synthetic identity and linking boundaries (18267.080221ms)
+✔ Mi negocio scopes edits, preserves booked terms and resumes setup after worker restart (12627.364401ms)
+✔ staff competing approvals, revoke versus bind and card suspension (15374.331244ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63154.719997
+
+--- owner ---
+✔ both listener inventories are explicit, with separate authority (4.542226ms)
+▶ accepted R0 to owner alpha, isolation, rotation, consent, restart and inert restore
+  ✔ F-01 login role sees only salt and parameters and cannot issue using lookup output (715.205349ms)
+  ✔ owner listener denies cross-site, duplicate, malformed, oversized and wrong-host requests (90.960123ms)
+  ✔ revocation waits for an admitted owner write, then denies reads and mutations (111.174285ms)
+  ✔ password rotation queued before in-flight login rejects the stale derivation (2229.026401ms)
+  ✔ F-03 successful login prunes only that account’s expired sessions (407.507173ms)
+  ✔ F-02 abandoned transaction releases the session before the operator timeout (10066.965431ms)
+✔ accepted R0 to owner alpha, isolation, rotation, consent, restart and inert restore (43227.272226ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43430.903338
+
+--- browser ---
+{"widths":[360,390,1280],"manifest":true,"setupResume":true,"approvalWarning":true,"staff":true,"fragmentChecks":true,"cliOnly":true,"native":false}
+✔ owner PWA desktop and phone widths, real catalog, history, consent and sign-out (23168.946983ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23175.449406
+
+--- custody ---
+Source 6fa6d16562f194bfbe67ab7399bb4e51a29934d3 destination e73360bde15d0f11b7f971b9b2e5f195ac1331cd
+Loopback preflight OK
+R0 -> 014 + 015 + 016 + 017 verified rows {
+  appointment: 1,
+  appointment_service: 1,
+  rc1_history: 1,
+  protection: 1,
+  operation: 1,
+  attempt: 6,
+  local_ledger: 9,
+  rm1_schedule: 1,
+  rm1_job: 4,
+  rm1_response: 1,
+  rm1_receipt: 1,
+  rm1_event: 25,
+  rm1_clock: 1,
+  permission_head: 1,
+  permission_event: 1
+}
+✔ Tagged R0 attendance across crash, 014 + 015 + 016 + 017 and beta restart (14967.701195ms)
+R0 -> 014 + 015 + 016 + 017 verified rows {
+  appointment: 1,
+  appointment_service: 1,
+  rc1_history: 1,
+  protection: 1,
+  operation: 1,
+  attempt: 3,
+  local_ledger: 4,
+  rm1_schedule: 1,
+  rm1_job: 4,
+  rm1_response: 0,
+  rm1_receipt: 0,
+  rm1_event: 9,
+  rm1_clock: 1,
+  permission_head: 1,
+  permission_event: 1
+}
+{"rm1Unknown":"HELD_NO_RETRY","processRestart":"PASS","nativeWindows":"NOT_EXECUTED"}
+✔ Tagged R0 UNKNOWN across crash, 014 + 015 + 016 + 017 and beta restart (12366.797285ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27340.637181
+COMPLETE e73360bde15d0f11b7f971b9b2e5f195ac1331cd
+
+Raw file SHA-256 before filtering
+81a170ebf815c4f9896f8a657a298d2012eb1c5804399622451f09795201b1a3  r0
+fb5017aa53ffaea5310f48cc6aa608cb3c4fb4ddcf3fe3ee7cfebd3b3c172ee5  evidence/access.log
+0dba1c514761839da347000b63dece72b2457ddce5ecbb3eca299e2236f5358d  evidence/browser.log
+3f0d39dafb4005195dcd75353c250073a3a1e3f4cbcfca78ae7a8eb8955f9833  evidence/build.log
+86bd8c8e5f4a36577615e34b2bfa4622a16eda3bc7ab1abd728e548d29475cb2  evidence/custody.log
+b680146e4f5bb150faa873a9d5267cc2275d196399f57f8d112cd927ba78bf3c  evidence/integrity.log
+6a1bb8c5f147378102a55dfc711cb9bc259bef24ff438d942a37412e138fe40c  evidence/migrations.log
+226973e64f8c858f4ac516dc90d45aedfd3e59cec75b7763a3f943333e7a09f2  evidence/owner.log
+ddb53d8a1feeb4a2f7b0ef8317f08a494b6cdb47432462961e4764bab6319694  evidence/run.log
+a016f0b0b2ea85cfab9c4f0ae44eb538a8c9f0458be2746bebf520dd5d892f18  evidence/scope.log
+c54b63c53ecf769f791e62b3d589fc3042ec66d706b6fa5b33faf93446b21049  evidence/typecheck.log

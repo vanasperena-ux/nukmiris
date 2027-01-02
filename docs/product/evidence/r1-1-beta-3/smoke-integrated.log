@@ -1,0 +1,571 @@
+Implementation 2f98b213a014aad5acfcdd51575a4f2cd19e9621
+
+--- streak.log · original SHA-256 f3b3f73a868fe80f12ce3febd02d42b82dd4e82f8fb8dc0a879b527bbdb7237c ---
+Fri Jan  1 20:03:55 UTC 2027
+2f98b213a014aad5acfcdd51575a4f2cd19e9621
+6fa6d16562f194bfbe67ab7399bb4e51a29934d3
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+29.9.2 vfs linux
+sha256:99445113a4a19e82dd3713c65bd9f6fb5bf972065ab043df8d1e1c93e957da9a
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.1G  3.4G  55% /workspace
+Filesystem     Inodes  IUsed  IFree IUse% Mounted on
+overlay        524288 122636 401652   24% /workspace
+No running containers. Default ports and four sample dynamic loopback ports available. One suite at a time. Tests select free ports at runtime.
+2027-01-01T20:03:55Z build-before npm run build
+PASS build-before exit=0
+2027-01-01T20:04:05Z smoke-1 node local/browser-smoke.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS smoke-1 exit=0
+2027-01-01T20:04:37Z smoke-2 node local/browser-smoke.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS smoke-2 exit=0
+2027-01-01T20:05:11Z smoke-3 node local/browser-smoke.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS smoke-3 exit=0
+COMPLETE 2f98b213a014aad5acfcdd51575a4f2cd19e9621
+
+--- build-before.log · original SHA-256 3f0d39dafb4005195dcd75353c250073a3a1e3f4cbcfca78ae7a8eb8955f9833 ---
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+
+--- smoke-1.log · original SHA-256 c8183c69b414d71e511b9a7780b9a8b80afdc4ed73ec122f373b7b7407051f0b ---
+{"serverNow":"2027-01-01T20:04:25.915Z","timeZone":"America/Mexico_City","bookedStart":"2027-01-01T20:30:00.000Z","bookedDate":"vie 1 ene","dates":["sáb 2 ene","lun 4 ene","mar 5 ene","Más fechas"],"otherDate":"sáb 2 ene"}
+{"browser":"Chromium/Edge CDP","platform":"linux","knownBooking":"PASS","newNameAfterSlot":"PASS","directSelection":"PASS","calendarBookings":2,"businessIsolation":"PASS","loopbackOnly":true,"postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT RUN"}
+✔ L2 real browser: known/new customer direct booking, calendar and isolated business selector (32123.832992ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32137.570856
+
+--- smoke-2.log · original SHA-256 44e34810cb0d3c74211da78bd122d4844e1fc1988df49181be409dd2e27cbd64 ---
+{"serverNow":"2027-01-01T20:04:59.783Z","timeZone":"America/Mexico_City","bookedStart":"2027-01-01T20:30:00.000Z","bookedDate":"vie 1 ene","dates":["sáb 2 ene","lun 4 ene","mar 5 ene","Más fechas"],"otherDate":"sáb 2 ene"}
+{"browser":"Chromium/Edge CDP","platform":"linux","knownBooking":"PASS","newNameAfterSlot":"PASS","directSelection":"PASS","calendarBookings":2,"businessIsolation":"PASS","loopbackOnly":true,"postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT RUN"}
+✔ L2 real browser: known/new customer direct booking, calendar and isolated business selector (33499.573195ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33504.529959
+
+--- smoke-3.log · original SHA-256 d5ecf2d2b3bc7ce61bbc6b5b782fdc08708315720ffd4dddec49f16ff733daf6 ---
+{"serverNow":"2027-01-01T20:05:32.338Z","timeZone":"America/Mexico_City","bookedStart":"2027-01-01T20:30:00.000Z","bookedDate":"vie 1 ene","dates":["sáb 2 ene","lun 4 ene","mar 5 ene","Más fechas"],"otherDate":"sáb 2 ene"}
+{"browser":"Chromium/Edge CDP","platform":"linux","knownBooking":"PASS","newNameAfterSlot":"PASS","directSelection":"PASS","calendarBookings":2,"businessIsolation":"PASS","loopbackOnly":true,"postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT RUN"}
+✔ L2 real browser: known/new customer direct booking, calendar and isolated business selector (31611.567856ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31616.840929
+
+--- run.log · original SHA-256 7063a0a54c619fb652ff85c85e7e573ca2812998f1cde64e7638db4a8a154d7c ---
+Fri Jan  1 20:07:43 UTC 2027
+2f98b213a014aad5acfcdd51575a4f2cd19e9621
+6fa6d16562f194bfbe67ab7399bb4e51a29934d3
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+29.9.2 vfs linux
+sha256:99445113a4a19e82dd3713c65bd9f6fb5bf972065ab043df8d1e1c93e957da9a
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.1G  3.4G  55% /workspace
+Filesystem     Inodes  IUsed  IFree IUse% Mounted on
+overlay        524288 124213 400075   24% /workspace
+No running containers. Default ports and four sample dynamic loopback ports available. One suite at a time. Tests select free ports at runtime.
+2027-01-01T20:07:43Z typecheck npm run typecheck
+PASS typecheck exit=0
+2027-01-01T20:07:51Z scope npm run check:scope
+PASS: no HTTP/provider/env/child-process client; fs/sqlite confined to two archive adapter files; only pg and pinned Luxon, no application start command
+PASS scope exit=0
+2027-01-01T20:07:52Z build npm run build
+PASS build exit=0
+2027-01-01T20:08:01Z integrity python3 /workspace/b3smoke/evidence/../integrity.py
+PASS: 001-018 and roles.sql byte-identical, 19/19 digests match, previous manifest is unchanged, R0 application and domain unchanged
+PASS integrity exit=0
+2027-01-01T20:08:02Z runtime npm run test:runtime
+﹣ W9 native Windows rejects read-only fsync and publishes through a writable exclusive handle (0.174654ms) # SKIP
+﹣ W1 native Windows directory, child file and persisted state privacy (0.039832ms) # Native Windows ACL execution unavailable on this host
+﹣ DEF-α-01 native Windows mixed-case CLI and workers retain the prepared instance (0.173287ms) # Requires native Windows paths and ACLs
+ℹ tests 59
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 3
+PASS runtime exit=0
+2027-01-01T20:15:46Z migrations node --test --test-concurrency=1 local/owner-upgrade.test.mjs
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS migrations exit=0
+2027-01-01T20:17:20Z access node --test --test-concurrency=1 local/staff.test.mjs
+ℹ tests 19
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS access exit=0
+2027-01-01T20:19:53Z owner node --test --test-concurrency=1 local/owner.test.mjs
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS owner exit=0
+2027-01-01T20:20:49Z browser node local/owner-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS browser exit=0
+2027-01-01T20:21:23Z r0-parity-browser node local/r0-parity-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS r0-parity-browser exit=0
+2027-01-01T20:21:55Z services-browser node local/services-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS services-browser exit=0
+2027-01-01T20:22:15Z rc1-browser node local/rc1-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS rc1-browser exit=0
+2027-01-01T20:22:39Z reminders-browser node local/reminders-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS reminders-browser exit=0
+2027-01-01T20:23:06Z browser-smoke node local/browser-smoke.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS browser-smoke exit=0
+2027-01-01T20:23:37Z final-browser node local/final-browser.mjs
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS final-browser exit=0
+2027-01-01T20:24:19Z custody bash /workspace/b3smoke/evidence/../cross-version.sh 2f98b213a014aad5acfcdd51575a4f2cd19e9621
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+PASS custody exit=0
+Fri Jan  1 20:25:09 UTC 2027
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.1G  3.4G  55% /workspace
+COMPLETE 2f98b213a014aad5acfcdd51575a4f2cd19e9621
+
+--- capacity-run.log · original SHA-256 c5f9e11554b86cec5f309d75043c8ea7199554612474566c5f7b2f681104296f ---
+Fri Jan  1 20:25:09 UTC 2027
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.1G  3.4G  55% /workspace
+2f98b213a014aad5acfcdd51575a4f2cd19e9621
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69741.304388
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30065.103528
+Fri Jan  1 20:26:49 UTC 2027
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.1G  3.4G  55% /workspace
+2f98b213a014aad5acfcdd51575a4f2cd19e9621
+COMPLETE 2f98b213a014aad5acfcdd51575a4f2cd19e9621
+
+--- typecheck.log · original SHA-256 c54b63c53ecf769f791e62b3d589fc3042ec66d706b6fa5b33faf93446b21049 ---
+> nukmiris-wp1-synthetic-core@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+--- scope.log · original SHA-256 a016f0b0b2ea85cfab9c4f0ae44eb538a8c9f0458be2746bebf520dd5d892f18 ---
+> nukmiris-wp1-synthetic-core@0.0.0 check:scope
+> node scripts/check-scope.mjs
+PASS: no HTTP/provider/env/child-process client; fs/sqlite confined to two archive adapter files; only pg and pinned Luxon, no application start command
+
+--- build.log · original SHA-256 3f0d39dafb4005195dcd75353c250073a3a1e3f4cbcfca78ae7a8eb8955f9833 ---
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+
+--- integrity.log · original SHA-256 cc42065199e343edfaf5237891d34044b72c661a28994fca7ee198f69cc9f9f7 ---
+PASS: 001-018 and roles.sql byte-identical, 19/19 digests match, previous manifest is unchanged, R0 application and domain unchanged
+
+--- runtime.log · original SHA-256 dbefb0c5dceb77475426c65bd9a3d68ad9582f6ae046b833e90e55c6887fa234 ---
+> nukmiris-wp1-synthetic-core@0.0.0 test:runtime
+> npm run build && node --test --test-concurrency=1 local/platform.test.mjs local/command-lock.test.mjs local/runtime.test.mjs local/interactive.test.mjs local/final-functional.test.mjs local/services.test.mjs local/services-n1.test.mjs local/rc1.test.mjs local/reminders.test.mjs local/r0-parity.test.mjs
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+✔ W3 a live command remains exclusive; contender cannot alter metadata or execute (36.681587ms)
+✔ W3 a crashed real CLI child leaves diagnostic metadata and a new command recovers without PID killing (149.730938ms)
+✔ W3 reboot/PID reuse residue cannot brick commands; concurrent recovery has at most one owner (29.202861ms)
+✔ W3 legacy/corrupt lock is preserved with a recovery command; explicit instance confirmation is required (9.178049ms)
+✔ W9 Windows-shaped flush rejects the former read-only handle; metadata flushes its writable creator (9.558334ms)
+✔ W9 write failure preserves prior metadata, cleans only its temporary file and propagates failure (3.804802ms)
+✔ W9 sync failure preserves prior metadata, cleans only its temporary file and propagates failure (2.331153ms)
+✔ W9 close failure preserves prior metadata, cleans only its temporary file and propagates failure (4.258254ms)
+✔ W9 rename failure preserves prior metadata, cleans only its temporary file and propagates failure (6.55057ms)
+✔ W9 exclusive-create collision never removes a pre-existing temporary file (2.533475ms)
+﹣ W9 native Windows rejects read-only fsync and publishes through a writable exclusive handle (0.174654ms) # SKIP
+{"finalFunctional":"PASS","platform":"linux","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","realHttp":true,"existingBookings":2,"invalidNameEffects":0,"directCitaAgendarAll":true,"menuBookingNoRepeat":true,"humanEntryNoSummary":true,"quietQueueRestart":true,"validNameDirectBooking":true,"stableRequestReplay":true,"tenantIsolation":true,"ownerProfileAccessed":false,"nativeWindows":"NOT RUN"}
+✔ Final three corrections through authenticated TCP HTTP: safe names, explicit summaries, durable quiet human mode (30903.181618ms)
+{"interactiveLocal":"PASS","platform":"linux","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","tcp":true,"restart":true,"coherentBackup":true,"inertRestore":true,"bookings":2,"realProviders":false,"nativeWindows":"NOT RUN"}
+✔ L2 TCP/browser HTTP: real indexed archive, known/new booking, tenant auth, crash/restart and coherent inert restore (31703.711338ms)
+✔ W8 low ports and confirmed guard relocation from EACCES preserve live-command exclusion (13.799273ms)
+✔ W8 Docker Windows bind-forbidden diagnostics identify the reserved port without daemon advice (1.320474ms)
+✔ L2 published demo:book/start/stop CLI works with spaces/Unicode and reuses the original profile (17365.470439ms)
+✔ NM-035/040 authenticated details and fourth persona are scoped; no invented phone (14417.653118ms)
+{"additiveUpgrade":"PASS","platform":"linux","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","protectedUnknownPreserved":true,"identityPreserved":true,"coherentBackup":true,"rollbackInert":true,"realProviders":false}
+✔ Additive existing-profile upgrade preserves UNKNOWN identities, history, custody and coherent inert rollback backup (30381.212868ms)
+✔ PR16 C1/C2 HTTP: conversational names cannot book and Unicode support messages remain queued (17416.619298ms)
+✔ PR16 C2 already008 profile upgrades only009 and preserves protected rows (15464.085243ms)
+✔ DEF-α-01 Windows model requires case-only paths and matching physical identity (4.046637ms)
+✔ DEF-α-01 reject a copied profile, changed identity and directory links (26.065885ms)
+✔ W1 numeric SID uses wildcard prefix; icacls and SID-normalized ACL are read back; every native process hidden (1.723999ms)
+✔ W1 refuses a successful grant with invalid ACL: extra ACE (0.44715ms)
+✔ W1 refuses a successful grant with invalid ACL: wrong SID (3.150403ms)
+✔ W1 refuses a successful grant with invalid ACL: inherited root (0.360343ms)
+✔ W1 refuses a successful grant with invalid ACL: unprotected root (0.261206ms)
+✔ W1 failed protection/pull removes only the empty root it created and permits a fresh retry (18.692576ms)
+✔ W2 explicit digest pull has a ten-minute budget and rejects a different reported image (0.558289ms)
+✔ W2 actionable sanitized Docker error: port (1.055895ms)
+✔ W2 actionable sanitized Docker error: desktop (0.403357ms)
+✔ W2 actionable sanitized Docker error: timeout (0.215853ms)
+✔ W2 actionable sanitized Docker error: missing binary (0.223962ms)
+✔ W5 Docker endpoint selection and child creation force hidden windows (0.269129ms)
+﹣ W1 native Windows directory, child file and persisted state privacy (0.039832ms) # Native Windows ACL execution unavailable on this host
+✔ W1 Azure AD numeric SID is supported without account-name resolution (0.67415ms)
+{"r0ParityTcp":"PASS","naturalIntent":"BOOK_CONTEXT_MOVE_CANCEL","clarification":"DURABLE_OPAQUE_RESTART","typedDateNavigation":"BOOK_AND_MOVE","identity":"ORIGINAL_EVENT_EMPLOYEE","tenantIsolation":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timeZone":"UTC","nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ G1/G2 TCP/UTC natural booking, durable clarification crash/restart, exact MOVE date navigation and cancellation (23163.022996ms)
+{"r0NewCustomer":"PASS","nameTiming":"AFTER_SLOT","restart":"IDENTITY_REUSED_NO_RENAME","nativeWindows":"NOT_EXECUTED"}
+✔ G1 TCP new customer gives name after slot; known identity reused after process restart (17261.595462ms)
+{"r0Unknown":"HELD_NO_RETRY","processCrashRestart":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT_EXECUTED"}
+✔ G1/G2 TCP UNKNOWN protects original identity across natural requests, navigation and actual process death (17139.635738ms)
+{"rc1Tcp":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timezone":"UTC","nativeWindows":"NOT_EXECUTED","sameAppointmentEmployeeEvent":true,"provenHistory":4,"crashRestart":"PASS","coherentRestore":"INERT","realProviders":false}
+✔ RC1 portable TCP: known/new customers, direct move/cancel, exact history, tenant/auth, process crash and inert coherent restore (34942.691664ms)
+{"rc1Unknown":"HELD","restart":"NO_RETRY","nativeWindows":"NOT_EXECUTED"}
+✔ RC1 TCP uncertain move before fake effect remains protected across process crash; no retry, false success or original-slot release (16516.302706ms)
+{"rc1CustomerOverlap":"PASS","newThenKnown":true,"sameCustomer":"NO_EXACT_PARTIAL_OR_BUFFER_OVERLAP","differentCustomers":"SAME_TIME_DISTINCT_EMPLOYEES","requestReplay":"ONE_IDENTITY","restart":"PASS","tenantIsolation":"PASS","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT_EXECUTED","ownerProfileAccessed":false}
+✔ RC1 customer overlap TCP regression: new customer books, second offer filters own ranges, other customer keeps capacity, restart stays isolated (20461.155813ms)
+{"rm1Tcp":"PASS","stages":[168,24,22,2],"delivery":"EXPLICIT_CORRELATED_SIMULATED_RECEIPT","attendance":"EXACT_ONCE","restart":"PERSISTENT_NO_DUPLICATE","backup":"COHERENT_INERT_RESTORE","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timeZone":"UTC","nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ NM069 TCP/UTC complete four-stage reminder, attendance, owner authorization, crash/restart, coherent backup and inert restore (33142.494758ms)
+{"rm1Unknown":"HELD_NO_RETRY","processRestart":"PASS","nativeWindows":"NOT_EXECUTED"}
+✔ NM069 TCP fake send failure remains UNKNOWN through actual process crash/restart without blind resubmit (16635.920148ms)
+✔ W8 high service ports are rejected before database or worker access (1.530999ms)
+▶ Windows-targeted local runtime over isolated TCP PostgreSQL17.11 (host execution recorded)
+  ✔ fresh isolated resources use loopback only, SCRAM, UTC and inert businesses (58.617123ms)
+  ✔ E1 every runtime connection overrides a Mexico City role default with UTC (36.590392ms)
+  ✔ W4 loopback connections ignore inherited PGSSLMODE require/verify-full (47.028634ms)
+  ✔ path/identity checks and occupied DB port fail without fallback or touching the existing fixture (5373.712385ms)
+  ✔ portable child startup, cooperative stop and owned-handle crash need no POSIX signals (330.450313ms)
+  ✔ start/health/authenticated stop/crash/restart keep the original DB and refuse an occupied service port (2284.581311ms)
+  ✔ real indexed-custody/core booking smoke and C1 work over TCP without mutating persistent demo data (1457.192573ms)
+  ✔ private backup restores to a separate inert database; corruption fails closed (1925.039102ms)
+  ✔ reset requires exact identity, retains backup and creates fresh isolated IDs (12893.079106ms)
+{"platform":"linux","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","tcp":true,"utc":true,"nativeWindows":"NOT RUN","generatedStatePublished":false}
+✔ Windows-targeted local runtime over isolated TCP PostgreSQL17.11 (host execution recorded) (37420.916022ms)
+✔ published CLI prepare/start/smoke/backup/stop/reset commands execute with spaces and Unicode paths (29429.568249ms)
+﹣ DEF-α-01 native Windows mixed-case CLI and workers retain the prepared instance (0.173287ms) # Requires native Windows paths and ACLs
+{"N1Upgrade":"PASS","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","platform":"linux","nativeWindows":"NOT_EXECUTED","applied":["011-solo-qualification-creation-only.sql"],"allCoreTablesPreserved":52,"functionIdentityOwnerAclPreserved":true,"ddlRollback":"PASS","repeatUpgrade":"NO_OP","reapplyMigration":"NO_DATA_CHANGE","activeBooking":"PRESERVED","unknownBooking":"PROTECTED","automaticActivation":false}
+✔ N1 original010 profile upgrades through CLI once; rollback, all rows, ACLs, ACTIVE and UNKNOWN identities preserved (18026.90815ms)
+{"servicesOwner":"PASS","nativeWindows":"NOT_EXECUTED","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","timezone":"UTC","bookings":1,"historySnapshot":"PRESERVED","restart":"PASS","coherentRestore":"INERT"}
+✔ SE1 TCP owner authorization, service/employee forms API, booking, crash/restart and coherent inert restore (30611.562357ms)
+ℹ tests 59
+ℹ suites 0
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 0
+ℹ duration_ms 454641.39511
+
+--- migrations.log · original SHA-256 0802381d3b0e045d5498cb73e7aeb71b90583d8bd5d702f659872ef72ff90700 ---
+✔ F-07 existing 014 upgrade rejects drift, rolls back 015 and keeps an inert recovery copy (30515.31923ms)
+✔ F-07 R0 adoption verifies files and backup, rejects partial application and recovers after commit (16306.12572ms)
+✔ 015 to 016 rolls back as a unit and preserves only proven owner bindings and session ages (15678.11673ms)
+✔ 016 to 017 rejects currency drift, preserves split shifts and derives daily envelopes (16307.213635ms)
+✔ 017 to 018 applies once and preserves prior ledger, profile and page permissions (15095.174358ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94170.912964
+
+--- owner.log · original SHA-256 cec8dbab3c691f157770e2f1923a908ac3b55f06fb9da1eff2b73e4cfc7a491e ---
+✔ both listener inventories are explicit, with separate authority (7.376941ms)
+▶ accepted R0 to owner alpha, isolation, rotation, consent, restart and inert restore
+  ✔ F-01 login role sees only salt and parameters and cannot issue using lookup output (922.449993ms)
+  ✔ owner listener denies cross-site, duplicate, malformed, oversized and wrong-host requests (136.976164ms)
+  ✔ revocation waits for an admitted owner write, then denies reads and mutations (167.620224ms)
+  ✔ password rotation queued before in-flight login rejects the stale derivation (2989.631466ms)
+  ✔ F-03 successful login prunes only that account’s expired sessions (550.708469ms)
+  ✔ F-02 abandoned transaction releases the session before the operator timeout (10082.092019ms)
+✔ accepted R0 to owner alpha, isolation, rotation, consent, restart and inert restore (55966.764867ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56217.3234
+
+--- access.log · original SHA-256 c85de7c968b712b88c516a11670b48f4a008820b015c459431f9e8cded7e449c ---
+▶ B-1 scoped invite, pending and employee isolation, rotation, revocation and suspension
+  ✔ no tenant route or SQL authority before approval (148.640902ms)
+  ✔ B-3 no operator routes for anonymous, unbound, owner or fixture callers (267.249917ms)
+  ✔ no-store and no-referrer on shell, assets, errors and invalid link targets (42.486129ms)
+  ✔ expiry, cancellation, denial, reassignment guard and single redemption (161.427314ms)
+  ✔ B-3 employee cannot access synthetic operator endpoints (207.83407ms)
+  ✔ two memberships, one winning selection, no tenant crossover, N-3 expiry (1133.63075ms)
+  ✔ same account is owner in A, employee in B and never inherits owner powers in B (766.366761ms)
+  ✔ revoking A leaves B intact, deactivation requires new approval (3001.597564ms)
+✔ B-1 scoped invite, pending and employee isolation, rotation, revocation and suspension (26819.504368ms)
+▶ B-2 recovery, N-1 synthetic identity and linking boundaries
+  ✔ login role cannot write authorization proofs, choose reset tokens or use subject alone (10.425238ms)
+  ✔ link requires both proofs, signed state, browser cookie and one-time consumption (6213.620354ms)
+  ✔ reject altered signed assertions, wrong audience, nonce, expiry and cross-purpose (513.669461ms)
+  ✔ uniform response, expired links, browser challenge, invalidation and recovery (4734.171836ms)
+✔ B-2 recovery, N-1 synthetic identity and linking boundaries (26990.786594ms)
+✔ Mi negocio scopes edits, preserves booked terms and resumes setup after worker restart (20739.577299ms)
+✔ staff competing approvals, revoke versus bind and card suspension (19506.749635ms)
+✔ β2-01 Mis citas splits ongoing and future work from paginated history and rechecks access (19383.818189ms)
+✔ β2-02 rename reaches a new greeting, confirmation and synthetic reminder without restart (20220.164261ms)
+✔ β2 timezone validation and queued zone edit versus customer booking (18894.54874ms)
+ℹ DB only posix/Mexico/General, ICU only SystemV/EST5
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153000.601458
+
+--- capacity.log · original SHA-256 3cbfb62c244501159ab148513c6839b9c29c19bf66c7f8766468993ce28fba5b ---
+✔ capacity fixture refuses owner paths, existing directories, links and unsupported/shared ports before provisioning (23.966444ms)
+{"capacity":"PASS","platform":"linux","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","savedServerAction":true,"customers":4,"employees":2,"targetAppointments":2,"staleAfterFull":"REJECTED","sameRequestIdentity":true,"newRequestReplays":2,"crashRestart":true,"durationMinutes":60,"bufferMinutes":15,"nextGridOffsetMinutes":90,"c4BookingAttempts":0,"c4Appointments":0,"otherBusinessOperational":true,"unrelatedCustomerOperational":true,"ownerBrowserAcceptance":"PENDING","nativeWindows":"NOT RUN"}
+✔ NM040/042 Test17C: real stale C4 offer cannot exceed two employees; replay/restart, buffers and tenant control (21399.693356ms)
+✔ capacity near-simultaneous three-customer admission to two places never overbooks (17138.682316ms)
+✔ capacity CLI status/stop/start/reset use only marked fixture, preserve prior evidence and work with Unicode/spaces (30982.014398ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69741.304388
+
+--- browser.log · original SHA-256 edca55b78661781ea0fd0c4919473fe4a97e859f8c88b35f6e75d62304f500f2 ---
+{"widths":[360,390,1280],"presentation":true,"keyboardFocus":true,"validationRetry":true,"employeeViews":true,"manifest":true,"setupResume":true,"approvalWarning":true,"staff":true,"fragmentChecks":true,"cliOnly":true,"native":false}
+✔ owner PWA desktop and phone widths, real catalog, history, consent and sign-out (33599.921752ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33606.014138
+
+--- r0-parity-browser.log · original SHA-256 f287389c020de936ce0aafabf0a1645edd24dbf9e4aab48bdecfea6990ee4e9c ---
+{"r0ParityBrowser":"PASS","browser":"Chromium CDP","knownAndNew":"DIRECT_NO_EXTRA_CONFIRMATION","clarification":"RELEVANT_ONLY","reschedule":"EXACT_ORIGINAL_EMPLOYEE","typedDateNavigation":"BOOK_AND_MOVE","human":"QUIET_MENU_EXIT","mobile":"390px PASS","tenantSwitch":{"directions":"A_TO_B_AND_B_TO_A","persona":"PASS","rapidSwitch":"LATEST_ONLY","delayedResponses":"SUCCESS_AND_ERROR_DISCARDED","sessionFailure":"CLEARED_AND_BLOCKED","snapshotFailure":"CLEARED_BLOCKED_AND_RECOVERED","transitionRequests":0},"nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation (31313.096501ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31317.692585
+
+--- services-browser.log · original SHA-256 929c50060ef3da05f5ac248f1acb1ba9e934dab17126e17dfd090774e679fb8b ---
+{"browser":"Chromium CDP","ownerForms":"PASS","serviceSelection":"PASS","qualifiedEmployee":"Carolina","booking":"ONE_SERVICE_DIRECT_SELECTION","appointmentVisibility":"PASS","tenantIsolation":"PASS","mobile":"390px PASS","nativeWindows":"NOT_EXECUTED"}
+✔ SE1 real owner forms -> service/employee -> synthetic chat booking -> appointment and tenant isolation (19957.836965ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19965.002193
+
+--- rc1-browser.log · original SHA-256 fc4c342334e2211114e7489b07216c621406440a94f963c22f20455f4b61097a ---
+{"rc1Browser":"PASS","browser":"Chromium CDP","soleAppointmentSelection":"EXPLICIT","move":"DIRECT_SAME_EMPLOYEE","cancel":"DIRECT","history":"CREATE_MOVE_CANCEL","cancelledToggle":"OFF_DEFAULT_GREY_LAST_BOOKED_TIME","tenantIsolation":"PASS","mobile":"390px PASS","nativeWindows":"NOT_EXECUTED"}
+✔ RC1 browser direct move/cancel -> owner calendar, grey toggle, detailed history and tenant isolation (23644.884368ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23654.911818
+
+--- reminders-browser.log · original SHA-256 1de2c88c40060b9b73a9079a6c559f732ce3dfaa6c0f80dc8f94a567d6fc8197 ---
+{"rm1Browser":"PASS","copy":"NM068_MENU_AND_INITIAL_OFFER","controls":"EXPLICIT_PERMISSION_AND_DURABLE_CLOCK","stages":[168,24,22,2],"receipt":"EXPLICIT_SIMULATED_DELIVERY","attendance":"EXACT_FOLLOWUP_BUTTON","tenantIsolation":"PASS","mobile":"390px PASS","nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ NM068/NM069 browser: exact copy, synthetic consent, four reminders, receipt, attendance and tenant isolation (27352.530318ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27359.223038
+
+--- browser-smoke.log · original SHA-256 eddb68d7e410f66611f9e8d72ef35be5016d8577a3ff89900a7d04d610ac3888 ---
+{"serverNow":"2027-01-01T20:23:26.496Z","timeZone":"America/Mexico_City","bookedStart":"2027-01-01T20:30:00.000Z","bookedDate":"vie 1 ene","dates":["sáb 2 ene","lun 4 ene","mar 5 ene","Más fechas"],"otherDate":"sáb 2 ene"}
+{"browser":"Chromium/Edge CDP","platform":"linux","knownBooking":"PASS","newNameAfterSlot":"PASS","directSelection":"PASS","calendarBookings":2,"businessIsolation":"PASS","loopbackOnly":true,"postgres":"17.11 (Debian 17.11-1.pgdg12+2)","nativeWindows":"NOT RUN"}
+✔ L2 real browser: known/new customer direct booking, calendar and isolated business selector (30606.63426ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30611.099704
+
+--- final-browser.log · original SHA-256 16ffdec0af528b7acd0efd59cf4dc6bcf3c6d39bb12e72237dee159a34db6948 ---
+{"finalBrowser":"PASS","platform":"linux","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","realBrowser":true,"invalidNameNoBooking":true,"nameClarification":true,"validDirectBooking":true,"twoUpcomingOnCitaAndAgendar":true,"menuNavigationNoRepeat":true,"dateContinuationNoRepeat":true,"humanEntryNoSummary":true,"quietSupport":true,"menuExitRestoresAll":true,"ownerProfileAccessed":false,"ownerCapacityRetestRequired":false,"nativeWindows":"NOT RUN"}
+✔ Final corrections actual browser: name safety, summary trigger matrix and human-support entry (42196.049478ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42202.405724
+
+--- capacity-browser.log · original SHA-256 b79ddb329220048badb14f46df74c971f5c5ce2ac543524f766c41e4d44b7166 ---
+{"capacityBrowser":"PASS","platform":"linux","node":"v24.22.3","postgres":"17.11 (Debian 17.11-1.pgdg12+2)","realServerOffer":true,"oldButtonStillClickable":true,"targetAppointments":2,"employees":2,"durationMinutes":60,"bufferMinutes":15,"staleBookingRejected":true,"c4Attempts":0,"c4Appointments":0,"replayAndCrashRestart":true,"freshAlternativeOffsetMinutes":90,"businessIsolation":true,"screenshots":4,"ownerBrowserAcceptance":"PENDING","nativeWindows":"NOT RUN"}
+✔ actual capacity browser: saved C4 offer, two bookings, clickable stale rejection, restart and fresh alternatives (30058.135035ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30065.103528
+
+--- custody.log · original SHA-256 058ef4c037e2607c6024e7ac3fb64953aea5cbca6f9de74988cecdab9abf5ce4 ---
+Fri Jan  1 20:24:19 UTC 2027
+Source 6fa6d16562f194bfbe67ab7399bb4e51a29934d3 destination 2f98b213a014aad5acfcdd51575a4f2cd19e9621
+29.9.2
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.1G  3.4G  55% /workspace
+Loopback preflight OK
+> nukmiris-wp1-synthetic-core@0.0.0 build
+> tsc -p tsconfig.json
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+R0 -> 014 + 015 + 016 + 017 + 018 verified rows {
+  appointment: 1,
+  appointment_service: 1,
+  rc1_history: 1,
+  protection: 1,
+  operation: 1,
+  attempt: 6,
+  local_ledger: 8,
+  rm1_schedule: 1,
+  rm1_job: 4,
+  rm1_response: 1,
+  rm1_receipt: 1,
+  rm1_event: 25,
+  rm1_clock: 1,
+  permission_head: 1,
+  permission_event: 1
+}
+✔ Tagged R0 attendance across crash, 014 + 015 + 016 + 017 + 018 and beta restart (20818.26597ms)
+Pulling/verifying pinned PostgreSQL image (first download budget: 10 minutes).
+R0 -> 014 + 015 + 016 + 017 + 018 verified rows {
+  appointment: 1,
+  appointment_service: 1,
+  rc1_history: 1,
+  protection: 1,
+  operation: 1,
+  attempt: 3,
+  local_ledger: 4,
+  rm1_schedule: 1,
+  rm1_job: 4,
+  rm1_response: 0,
+  rm1_receipt: 0,
+  rm1_event: 9,
+  rm1_clock: 1,
+  permission_head: 1,
+  permission_event: 1
+}
+{"rm1Unknown":"HELD_NO_RETRY","processRestart":"PASS","nativeWindows":"NOT_EXECUTED"}
+✔ Tagged R0 UNKNOWN across crash, 014 + 015 + 016 + 017 + 018 and beta restart (18502.993872ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39328.726394
+Fri Jan  1 20:25:09 UTC 2027
+COMPLETE 2f98b213a014aad5acfcdd51575a4f2cd19e9621
+
+--- resume.log · original SHA-256 02466730bd84abf59653bc511109a29be1732376037d476d3a194b0fe1d7f030 ---
+Fri Jan  1 20:33:42 UTC 2027
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  4.4G  3.1G  59% /workspace
+ALL COMPLETE 2f98b213a014aad5acfcdd51575a4f2cd19e9621

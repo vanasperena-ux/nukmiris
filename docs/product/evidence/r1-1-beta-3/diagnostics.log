@@ -1,0 +1,47 @@
+--- observer · original SHA-256 857c5cbcc99753eecfa259f9e76235aabe60c3280710e74d4b83d3fa9ef82e22 ---
+✖ R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation (14256.035615ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14262.190146
+✖ failing tests:
+✖ R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation (14256.035615ms)
+  Error: local_child_failed:
+--- parent · original SHA-256 9534339de03d16aecc5c93ce1f8a2c0fd6c3adfa70b9105e0faf2c6530340f37 ---
+Parent 9f90914d9c6166e8157c427a7e7f43ecf802d2cd
+{"r0ParityBrowser":"PASS","browser":"Chromium CDP","knownAndNew":"DIRECT_NO_EXTRA_CONFIRMATION","clarification":"RELEVANT_ONLY","reschedule":"EXACT_ORIGINAL_EMPLOYEE","typedDateNavigation":"BOOK_AND_MOVE","human":"QUIET_MENU_EXIT","mobile":"390px PASS","tenantSwitch":{"directions":"A_TO_B_AND_B_TO_A","persona":"PASS","rapidSwitch":"LATEST_ONLY","delayedResponses":"SUCCESS_AND_ERROR_DISCARDED","sessionFailure":"CLEARED_AND_BLOCKED","snapshotFailure":"CLEARED_BLOCKED_AND_RECOVERED","transitionRequests":0},"nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation (34923.733772ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34930.281033
+--- observer2 · original SHA-256 b5f9de9805efd9a87b685f444b790d26f4436a6eef86e74af868b904a27f80dd ---
+{"r0ParityBrowser":"PASS","browser":"Chromium CDP","knownAndNew":"DIRECT_NO_EXTRA_CONFIRMATION","clarification":"RELEVANT_ONLY","reschedule":"EXACT_ORIGINAL_EMPLOYEE","typedDateNavigation":"BOOK_AND_MOVE","human":"QUIET_MENU_EXIT","mobile":"390px PASS","tenantSwitch":{"directions":"A_TO_B_AND_B_TO_A","persona":"PASS","rapidSwitch":"LATEST_ONLY","delayedResponses":"SUCCESS_AND_ERROR_DISCARDED","sessionFailure":"CLEARED_AND_BLOCKED","snapshotFailure":"CLEARED_BLOCKED_AND_RECOVERED","transitionRequests":0},"nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation (33044.372607ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33048.742142
+--- parity-after-parent · original SHA-256 024792274cf05b14f686a2cf943a59a715f127ae29c3cf1f38ff33f98bd331ec ---
+{"r0ParityBrowser":"PASS","browser":"Chromium CDP","knownAndNew":"DIRECT_NO_EXTRA_CONFIRMATION","clarification":"RELEVANT_ONLY","reschedule":"EXACT_ORIGINAL_EMPLOYEE","typedDateNavigation":"BOOK_AND_MOVE","human":"QUIET_MENU_EXIT","mobile":"390px PASS","tenantSwitch":{"directions":"A_TO_B_AND_B_TO_A","persona":"PASS","rapidSwitch":"LATEST_ONLY","delayedResponses":"SUCCESS_AND_ERROR_DISCARDED","sessionFailure":"CLEARED_AND_BLOCKED","snapshotFailure":"CLEARED_BLOCKED_AND_RECOVERED","transitionRequests":0},"nativeWindows":"NOT_EXECUTED","realProviders":false}
+✔ R0 G1/G2 browser natural intents, clarification, active date navigation, new name and tenant isolation (32603.188888ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32609.143554
